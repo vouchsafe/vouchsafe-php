@@ -55,6 +55,26 @@ final class VouchsafeClient
       throw new \InvalidArgumentException('client_id and client_secret are required');
     }
 
+    // e.g. https://localhost:3000, to run against a local server
+    if (isset($opts['base_url'])) {
+      $origin = rtrim((string) $opts['base_url'], '/');
+      $this->baseUri   = $origin . '/api/v1';
+      $this->baseUriV2 = $origin . '/api/v2';
+    }
+  }
+
+  /** The generated v1 client, signed in. Use it to pin v1. */
+  public function v1(): \Vouchsafe\OpenAPI\Client
+  {
+    $this->ensureAccessToken();
+    return $this->authedClient();
+  }
+
+  /** The generated v2 client, signed in. Every v2 endpoint is a method on it. */
+  public function v2(): \Vouchsafe\OpenAPI\V2\Client
+  {
+    $this->ensureAccessToken();
+    return $this->authedClientV2();
   }
 
   private function ensureAccessToken()
