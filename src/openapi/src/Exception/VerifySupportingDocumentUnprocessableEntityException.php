@@ -14,7 +14,7 @@ class VerifySupportingDocumentUnprocessableEntityException extends Unprocessable
     private $response;
     public function __construct(\Vouchsafe\OpenAPI\Model\ApiErrorResponse $apiErrorResponse, \Psr\Http\Message\ResponseInterface $response)
     {
-        parent::__construct('Unprocessable entity - empty file or file size exceeds limit');
+        parent::__construct('Unprocessable entity - empty file, file size exceeds limit, or the document couldn\'t be read');
         $this->apiErrorResponse = $apiErrorResponse;
         $this->response = $response;
     }
