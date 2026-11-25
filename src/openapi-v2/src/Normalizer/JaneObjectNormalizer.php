@@ -18,44 +18,6 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
     use ValidatorTrait;
     protected $normalizers = [
         
-        \Vouchsafe\OpenAPI\V2\Model\PublicAddress::class => \Vouchsafe\OpenAPI\V2\Normalizer\PublicAddressNormalizer::class,
-        
-        \Vouchsafe\OpenAPI\V2\Model\OfficialRecordsCheckResult::class => \Vouchsafe\OpenAPI\V2\Normalizer\OfficialRecordsCheckResultNormalizer::class,
-        
-        \Vouchsafe\OpenAPI\V2\Model\Risk2OfficialRecordsReport::class => \Vouchsafe\OpenAPI\V2\Normalizer\Risk2OfficialRecordsReportNormalizer::class,
-        
-        \Vouchsafe\OpenAPI\V2\Model\Risk2OfficialRecordsReportChecks::class => \Vouchsafe\OpenAPI\V2\Normalizer\Risk2OfficialRecordsReportChecksNormalizer::class,
-        
-        \Vouchsafe\OpenAPI\V2\Model\AmlCheckResult::class => \Vouchsafe\OpenAPI\V2\Normalizer\AmlCheckResultNormalizer::class,
-        
-        \Vouchsafe\OpenAPI\V2\Model\Risk2AmlReport::class => \Vouchsafe\OpenAPI\V2\Normalizer\Risk2AmlReportNormalizer::class,
-        
-        \Vouchsafe\OpenAPI\V2\Model\Risk2AmlReportChecks::class => \Vouchsafe\OpenAPI\V2\Normalizer\Risk2AmlReportChecksNormalizer::class,
-        
-        \Vouchsafe\OpenAPI\V2\Model\OnlineFootprintCheckResult::class => \Vouchsafe\OpenAPI\V2\Normalizer\OnlineFootprintCheckResultNormalizer::class,
-        
-        \Vouchsafe\OpenAPI\V2\Model\Risk2OnlineFootprintReport::class => \Vouchsafe\OpenAPI\V2\Normalizer\Risk2OnlineFootprintReportNormalizer::class,
-        
-        \Vouchsafe\OpenAPI\V2\Model\Risk2OnlineFootprintReportChecks::class => \Vouchsafe\OpenAPI\V2\Normalizer\Risk2OnlineFootprintReportChecksNormalizer::class,
-        
-        \Vouchsafe\OpenAPI\V2\Model\Risk2AdverseMediaArticle::class => \Vouchsafe\OpenAPI\V2\Normalizer\Risk2AdverseMediaArticleNormalizer::class,
-        
-        \Vouchsafe\OpenAPI\V2\Model\Risk2AdverseMediaReport::class => \Vouchsafe\OpenAPI\V2\Normalizer\Risk2AdverseMediaReportNormalizer::class,
-        
-        \Vouchsafe\OpenAPI\V2\Model\Risk2EnrichmentReports::class => \Vouchsafe\OpenAPI\V2\Normalizer\Risk2EnrichmentReportsNormalizer::class,
-        
-        \Vouchsafe\OpenAPI\V2\Model\Risk2Metadata::class => \Vouchsafe\OpenAPI\V2\Normalizer\Risk2MetadataNormalizer::class,
-        
-        \Vouchsafe\OpenAPI\V2\Model\Risk2MetadataThresholds::class => \Vouchsafe\OpenAPI\V2\Normalizer\Risk2MetadataThresholdsNormalizer::class,
-        
-        \Vouchsafe\OpenAPI\V2\Model\GetRisk2Response::class => \Vouchsafe\OpenAPI\V2\Normalizer\GetRisk2ResponseNormalizer::class,
-        
-        \Vouchsafe\OpenAPI\V2\Model\GetRisk2ResponseAddress::class => \Vouchsafe\OpenAPI\V2\Normalizer\GetRisk2ResponseAddressNormalizer::class,
-        
-        \Vouchsafe\OpenAPI\V2\Model\ApiErrorResponse::class => \Vouchsafe\OpenAPI\V2\Normalizer\ApiErrorResponseNormalizer::class,
-        
-        \Vouchsafe\OpenAPI\V2\Model\ListRisk2Response::class => \Vouchsafe\OpenAPI\V2\Normalizer\ListRisk2ResponseNormalizer::class,
-        
         \Vouchsafe\OpenAPI\V2\Model\PublicAddressV2::class => \Vouchsafe\OpenAPI\V2\Normalizer\PublicAddressV2Normalizer::class,
         
         \Vouchsafe\OpenAPI\V2\Model\CheckResult::class => \Vouchsafe\OpenAPI\V2\Normalizer\CheckResultNormalizer::class,
@@ -86,11 +48,7 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \Vouchsafe\OpenAPI\V2\Model\GetRiskResponseAddress::class => \Vouchsafe\OpenAPI\V2\Normalizer\GetRiskResponseAddressNormalizer::class,
         
-        \Vouchsafe\OpenAPI\V2\Model\AccountResponse::class => \Vouchsafe\OpenAPI\V2\Normalizer\AccountResponseNormalizer::class,
-        
-        \Vouchsafe\OpenAPI\V2\Model\CreateAccountRequest::class => \Vouchsafe\OpenAPI\V2\Normalizer\CreateAccountRequestNormalizer::class,
-        
-        \Vouchsafe\OpenAPI\V2\Model\PartialCreateAccountRequest::class => \Vouchsafe\OpenAPI\V2\Normalizer\PartialCreateAccountRequestNormalizer::class,
+        \Vouchsafe\OpenAPI\V2\Model\ApiErrorResponse::class => \Vouchsafe\OpenAPI\V2\Normalizer\ApiErrorResponseNormalizer::class,
         
         \Vouchsafe\OpenAPI\V2\Model\RiskPostBody::class => \Vouchsafe\OpenAPI\V2\Normalizer\RiskPostBodyNormalizer::class,
         

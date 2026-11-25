@@ -7,625 +7,6 @@
     "requestBodies": {},
     "responses": {},
     "schemas": {
-      "RiskEnrichment": {
-        "type": "string",
-        "enum": [
-          "OFFICIAL_RECORDS",
-          "AML",
-          "ONLINE_FOOTPRINT",
-          "ADVERSE_MEDIA"
-        ]
-      },
-      "PublicAddress": {
-        "properties": {
-          "residence_number": {
-            "type": "string",
-            "description": "The street number, with any flat or unit number in front, e.g. `\"10\"` or `\"Flat 2, 10\"`."
-          },
-          "building_name": {
-            "type": "string",
-            "description": "The name of the building, e.g. `\"Rose Cottage\"` or `\"Rose Court\"`."
-          },
-          "street": {
-            "type": "string"
-          },
-          "city": {
-            "type": "string"
-          },
-          "postcode": {
-            "type": "string"
-          },
-          "country": {
-            "type": "string"
-          },
-          "region": {
-            "type": "string",
-            "description": "State, province, or county."
-          },
-          "country_code": {
-            "type": "string",
-            "description": "ISO 3166-1 alpha-2 country code."
-          }
-        },
-        "type": "object",
-        "additionalProperties": false
-      },
-      "Risk2Recommendation": {
-        "type": "string",
-        "enum": [
-          "CLEAR",
-          "REVIEW",
-          "REJECT"
-        ]
-      },
-      "OfficialRecordsCheckState": {
-        "type": "string",
-        "enum": [
-          "PASS",
-          "FAIL",
-          "INCONCLUSIVE",
-          "PARTIAL",
-          "NOT_PERFORMED"
-        ]
-      },
-      "OfficialRecordsCheckResult": {
-        "properties": {
-          "reason": {
-            "type": "string",
-            "enum": [
-              "NO_IDENTITY_MATCH",
-              "NO_RESIDENCY_MATCH",
-              "PARTIAL_ADDRESS_MATCH",
-              "WEAK_IDENTITY_WITH_FULL_ADDRESS",
-              "DOB_NOT_MATCHED",
-              "DOB_FUZZY_MATCH",
-              "NO_DOB_DATA"
-            ]
-          },
-          "state": {
-            "$ref": "#/components/schemas/OfficialRecordsCheckState"
-          }
-        },
-        "required": [
-          "state"
-        ],
-        "type": "object"
-      },
-      "Risk2OfficialRecordsReport": {
-        "properties": {
-          "checks": {
-            "properties": {
-              "RESIDENCY_MATCH": {
-                "$ref": "#/components/schemas/OfficialRecordsCheckResult"
-              },
-              "IDENTITY_MATCH": {
-                "$ref": "#/components/schemas/OfficialRecordsCheckResult"
-              }
-            },
-            "required": [
-              "RESIDENCY_MATCH",
-              "IDENTITY_MATCH"
-            ],
-            "type": "object"
-          },
-          "state": {
-            "$ref": "#/components/schemas/OfficialRecordsCheckState"
-          }
-        },
-        "required": [
-          "checks",
-          "state"
-        ],
-        "type": "object"
-      },
-      "AmlCheckState": {
-        "type": "string",
-        "enum": [
-          "PASS",
-          "FAIL",
-          "INCONCLUSIVE",
-          "PARTIAL",
-          "NOT_PERFORMED"
-        ]
-      },
-      "AmlCheckResult": {
-        "properties": {
-          "state": {
-            "$ref": "#/components/schemas/AmlCheckState"
-          }
-        },
-        "required": [
-          "state"
-        ],
-        "type": "object"
-      },
-      "Risk2AmlReport": {
-        "properties": {
-          "checks": {
-            "properties": {
-              "AML_SANCTIONS_CHECK": {
-                "$ref": "#/components/schemas/AmlCheckResult"
-              }
-            },
-            "required": [
-              "AML_SANCTIONS_CHECK"
-            ],
-            "type": "object"
-          },
-          "state": {
-            "$ref": "#/components/schemas/AmlCheckState"
-          }
-        },
-        "required": [
-          "checks",
-          "state"
-        ],
-        "type": "object"
-      },
-      "OnlineFootprintCheckState": {
-        "type": "string",
-        "enum": [
-          "PASS",
-          "FAIL",
-          "INCONCLUSIVE",
-          "PARTIAL",
-          "NOT_PERFORMED"
-        ]
-      },
-      "OnlineFootprintCheckResult": {
-        "properties": {
-          "reason": {
-            "type": "string",
-            "enum": [
-              "INVALID_PHONE_FORMAT"
-            ],
-            "nullable": false
-          },
-          "state": {
-            "$ref": "#/components/schemas/OnlineFootprintCheckState"
-          }
-        },
-        "required": [
-          "state"
-        ],
-        "type": "object"
-      },
-      "Risk2OnlineFootprintReport": {
-        "properties": {
-          "checks": {
-            "properties": {
-              "PHONE_SCORE": {
-                "$ref": "#/components/schemas/OnlineFootprintCheckResult"
-              },
-              "EMAIL_SCORE": {
-                "$ref": "#/components/schemas/OnlineFootprintCheckResult"
-              }
-            },
-            "type": "object"
-          },
-          "state": {
-            "$ref": "#/components/schemas/OnlineFootprintCheckState"
-          }
-        },
-        "required": [
-          "checks",
-          "state"
-        ],
-        "type": "object"
-      },
-      "Risk2AdverseMediaArticle": {
-        "properties": {
-          "reason": {
-            "type": "string",
-            "description": "Why the article was given its level"
-          },
-          "level": {
-            "type": "string",
-            "enum": [
-              "PASS",
-              "REVIEW",
-              "FAIL"
-            ],
-            "description": "`FAIL` when the article accuses the person of wrongdoing that signals fraud, `REVIEW` when a person needs to check it, otherwise `PASS`"
-          },
-          "snippet": {
-            "type": "string",
-            "description": "Short excerpt from the article"
-          },
-          "published_at": {
-            "type": "string",
-            "nullable": true,
-            "description": "Publication date as an ISO 8601 timestamp, or null if the date could not be determined"
-          },
-          "source": {
-            "type": "string",
-            "description": "Name of the publication"
-          },
-          "link": {
-            "type": "string",
-            "description": "URL to the original article"
-          },
-          "title": {
-            "type": "string",
-            "description": "Headline of the news article"
-          }
-        },
-        "required": [
-          "reason",
-          "level",
-          "snippet",
-          "published_at",
-          "source",
-          "link",
-          "title"
-        ],
-        "type": "object"
-      },
-      "Risk2AdverseMediaReport": {
-        "properties": {
-          "articles": {
-            "items": {
-              "$ref": "#/components/schemas/Risk2AdverseMediaArticle"
-            },
-            "type": "array",
-            "description": "Every article the search found"
-          },
-          "state": {
-            "type": "string",
-            "enum": [
-              "PASS",
-              "REVIEW",
-              "FAIL",
-              "NOT_PERFORMED"
-            ],
-            "description": "The screening outcome, or `NOT_PERFORMED` when the search couldn't run"
-          }
-        },
-        "required": [
-          "articles",
-          "state"
-        ],
-        "type": "object"
-      },
-      "Risk2EnrichmentReports": {
-        "properties": {
-          "official_records": {
-            "$ref": "#/components/schemas/Risk2OfficialRecordsReport",
-            "description": "Official records check report. Present when `\"OFFICIAL_RECORDS\"` was requested."
-          },
-          "aml": {
-            "$ref": "#/components/schemas/Risk2AmlReport",
-            "description": "AML / sanctions check report. Present when `\"AML\"` was requested."
-          },
-          "online_footprint": {
-            "$ref": "#/components/schemas/Risk2OnlineFootprintReport",
-            "description": "Online footprint check report. Present when `\"ONLINE_FOOTPRINT\"` was requested."
-          },
-          "adverse_media": {
-            "$ref": "#/components/schemas/Risk2AdverseMediaReport",
-            "description": "Adverse media check report. Present when `\"ADVERSE_MEDIA\"` was requested."
-          }
-        },
-        "type": "object",
-        "additionalProperties": false
-      },
-      "Risk2Metadata": {
-        "properties": {
-          "thresholds": {
-            "properties": {
-              "aml": {
-                "type": "number",
-                "format": "double",
-                "description": "AML pass/fail threshold (0–100). Default: 96."
-              },
-              "online_footprint": {
-                "type": "number",
-                "format": "double",
-                "description": "Online footprint pass/fail threshold (0–100). Default: 50."
-              }
-            },
-            "required": [
-              "aml",
-              "online_footprint"
-            ],
-            "type": "object",
-            "description": "Effective score thresholds used for the optional enrichment checks."
-          }
-        },
-        "required": [
-          "thresholds"
-        ],
-        "type": "object",
-        "additionalProperties": false
-      },
-      "GetRisk2Response": {
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Unique identifier for this risk assessment."
-          },
-          "account": {
-            "type": "string",
-            "nullable": true,
-            "description": "The `acc_` ID of the account the check ran on, or `null` for checks made without one."
-          },
-          "team_id": {
-            "type": "string",
-            "description": "The team that performed this assessment."
-          },
-          "enrichments": {
-            "items": {
-              "$ref": "#/components/schemas/RiskEnrichment"
-            },
-            "type": "array",
-            "description": "The optional enrichment checks that were requested alongside Radar."
-          },
-          "first_name": {
-            "type": "string"
-          },
-          "last_name": {
-            "type": "string"
-          },
-          "address": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/PublicAddress"
-              }
-            ],
-            "nullable": true,
-            "description": "The address that was submitted, or null if none was provided."
-          },
-          "date_of_birth": {
-            "type": "string",
-            "description": "Date of birth in YYYY-MM-DD format."
-          },
-          "email": {
-            "type": "string",
-            "description": "Email address used as the primary Radar matching key."
-          },
-          "phone": {
-            "type": "string"
-          },
-          "risk_score": {
-            "type": "number",
-            "format": "double",
-            "description": "Risk score from 0 (highest risk) to 100 (lowest risk).\nDerived from the weighted sum of trust and fraud signals detected.",
-            "example": 72
-          },
-          "recommendation": {
-            "$ref": "#/components/schemas/Risk2Recommendation",
-            "description": "Recommended action based on `risk_score`.\n\n- `\"CLEAR\"` — low risk, proceed with confidence\n- `\"REVIEW\"` — elevated risk, consider further checks\n- `\"REJECT\"` — high risk, additional verification required"
-          },
-          "trust_signals": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "description": "Signals that contributed positively to the risk score."
-          },
-          "fraud_signals": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "description": "Signals that contributed negatively to the risk score."
-          },
-          "enrichment_reports": {
-            "$ref": "#/components/schemas/Risk2EnrichmentReports",
-            "description": "Enrichment check reports, keyed by enrichment name. Present when enrichments were requested."
-          },
-          "metadata": {
-            "$ref": "#/components/schemas/Risk2Metadata",
-            "description": "Supplementary data: effective thresholds used for the optional enrichment checks."
-          },
-          "billable": {
-            "type": "boolean",
-            "description": "Whether the check consumed billable credits."
-          },
-          "alerts_enabled_at": {
-            "type": "string",
-            "nullable": true,
-            "description": "When ongoing AML monitoring was enabled (ISO 8601), or `null` if not active. See [Alerts API](https://docs.vouchsafe.id/api/v1/toggle-alerts)."
-          },
-          "created_at": {
-            "type": "string",
-            "description": "ISO 8601 timestamp of when this risk assessment was created."
-          }
-        },
-        "required": [
-          "id",
-          "account",
-          "team_id",
-          "enrichments",
-          "first_name",
-          "last_name",
-          "address",
-          "date_of_birth",
-          "email",
-          "risk_score",
-          "recommendation",
-          "trust_signals",
-          "fraud_signals",
-          "metadata",
-          "billable",
-          "alerts_enabled_at",
-          "created_at"
-        ],
-        "type": "object",
-        "additionalProperties": false
-      },
-      "FailedReason": {
-        "enum": [
-          "REFEREE_UNDER_18",
-          "UNDER_18",
-          "EXPIRY_DATE_PASSED",
-          "DOCUMENT_PAST_EXPIRY_WINDOW",
-          "PHOTO_ID_MISSING_EXPIRY",
-          "ISSUER_NOT_ALLOWED",
-          "LOW_ID_FACE_MATCH",
-          "MEDIUM_ID_FACE_MATCH",
-          "LOW_LIVENESS_CONFIDENCE",
-          "LOW_DOC_TYPE_MATCH",
-          "MEDIUM_DOC_TYPE_MATCH",
-          "PARTIAL_EXTRACTION",
-          "NAME_MISMATCH",
-          "NAME_HARD_MISMATCH",
-          "ADDRESS_MISMATCH",
-          "NAME_CHECK_INCONCLUSIVE",
-          "ADDRESS_CHECK_INCONCLUSIVE",
-          "REFEREE_NAME_MATCHES_USER",
-          "REFEREE_SELFIE_MATCHES_USER",
-          "DATE_OF_BIRTH_MISMATCH",
-          "PHOTO_ID_FEATURE_MISSING",
-          "PHOTO_ID_SCAN_DETAILS_MISSING",
-          "PHOTO_ID_TYPE_NOT_ACCEPTED",
-          "COUNTRY_NOT_SUPPORTED",
-          "WATERMARK_TEXT_DETECTED",
-          "SAMPLE_DOCUMENT_NUMBER_DETECTED",
-          "SAMPLE_NAME_DETECTED",
-          "SAMPLE_MRZ_CODE_DETECTED",
-          "SAMPLE_DOCUMENT_DETECTED",
-          "INCOMPLETE_PASSPORT_IMAGE",
-          "MRZ_NOT_TD3",
-          "MRZ_NOT_TD1",
-          "INVALID_MRZ_CODE",
-          "INCOMPLETE_MRZ_DATA",
-          "ENCODED_ID_MISMATCH_WITH_VIZ",
-          "VIZ_MRZ_MISMATCH",
-          "INVALID_ID_FORMAT",
-          "CONTAINS_UNWANTED_PHRASES",
-          "INVALID_ISSUING_AUTHORITY",
-          "INVALID_NEC_FORMAT",
-          "INVALID_ITSO_FORMAT",
-          "DOCUMENT_FEATURE_MISSING",
-          "VIZ_DOES_NOT_MATCH_API",
-          "INVALID_CARD_NUMBER",
-          "ISSUER_MATCH_NOT_FOUND",
-          "DOCUMENT_DATE_EXCEEDS_VALIDITY_PERIOD",
-          "MULTIPLE_RECIPIENTS",
-          "EXTRACTION_FAILED",
-          "ENCRYPTED_FILE",
-          "CORRUPT_FILE",
-          "ORIGINAL_DOC_NOT_DETECTED",
-          "ORIGINAL_DOC_INCONCLUSIVE",
-          "DUPLICATE_DOC_DETECTED",
-          "DUPLICATE_DOC_INCONCLUSIVE",
-          "INVALID_DOB_FORMAT",
-          "INVALID_DOCUMENT_DATE_FORMAT",
-          "POSSIBLY_TAMPERED",
-          "DOCUMENT_TAMPERED_INCONCLUSIVE",
-          "DOCUMENT_CORNERS_NOT_DETECTED",
-          "DOCUMENT_LOOKS_LIKE_SCREENSHOT",
-          "DOCUMENT_TEXT_TAMPERED",
-          "DOCUMENT_LOOKS_LIKE_PRINT_COPY",
-          "DOCUMENT_COLOR_PROFILE_CHANGED",
-          "DOCUMENT_IS_GRAYSCALE",
-          "OWNER_NAME_NOT_FOUND",
-          "NO_RECENT_TRANSACTIONS",
-          "ZERO_BALANCE_ALERT",
-          "NO_VALID_ACCOUNT",
-          "SHARE_CODE_ERROR",
-          "INCORRECT_DETAILS",
-          "SHARE_CODE_LOCKED_OUT",
-          "EVISA_SERVICE_UNAVAILABLE",
-          "NETWORK_ERROR",
-          "EVISA_ROUTING_CHANGED",
-          "NO_REFERENCE_NUMBER_ON_PAGE",
-          "NO_IMAGE_URL_ON_PAGE",
-          "NO_NAME_ON_PAGE",
-          "NO_EXPIRY_DATE_ON_PAGE",
-          "NO_NATIONALITY_ON_PAGE",
-          "NO_STATUS_ON_PAGE",
-          "NO_VALID_FROM_ON_PAGE",
-          "INVALID_IMAGE_DATA",
-          "SELECTOR_NOT_FOUND",
-          "EVISA_UPLOAD_FAILED",
-          "EVISA_CONDITIONS_LLM_UNAVAILABLE",
-          "EVISA_CONDITIONS_INVALID_RESPONSE",
-          "PDF_DOWNLOAD_TIMEOUT",
-          "PDF_DOWNLOAD_ERROR",
-          "PDF_DOWNLOAD_DIRECTORY_ERROR",
-          "PUPPETEER_BROWSER_LAUNCH_FAILED",
-          "DOWNLOAD_DIRECTORY_SETUP_FAILED",
-          "INTERNAL_ERROR",
-          "IMAGE_PROCESSING_ERROR",
-          "EVISA_NOT_YET_VALID",
-          "UNRECOGNISED_INDEFINITE_STATUS",
-          "BLOCKED_FACE_DETECTED",
-          "NO_FACE_ON_DOCUMENT",
-          "SERVICE_UNAVAILABLE",
-          "SYSTEM_ISSUE",
-          "REQUIRED_DATA_UNAVAILABLE",
-          "DIGITAL_ID_SESSION_EXPIRED",
-          "DIGITAL_ID_VERIFICATION_FAILED",
-          "DIGITAL_ID_SESSION_NOT_FOUND",
-          "DIGITAL_ID_PROVIDER_ERROR",
-          "DIGITAL_ID_MISSING_SESSION_DATA",
-          "DIGITAL_ID_USER_ABANDONED",
-          "DIGITAL_ID_USER_CANCELLED",
-          "DIGITAL_ID_USER_TIMED_OUT",
-          "DIGITAL_ID_REQUIRED_DETAILS_MISSING",
-          "CRA_NO_RESIDENCY_MATCH"
-        ],
-        "type": "string"
-      },
-      "ApiErrorResponse": {
-        "properties": {
-          "status_code": {
-            "type": "number",
-            "format": "double"
-          },
-          "message": {
-            "type": "string"
-          },
-          "error_detail": {},
-          "failedReason": {
-            "$ref": "#/components/schemas/FailedReason"
-          },
-          "error_code": {
-            "type": "string"
-          },
-          "retry_after_seconds": {
-            "type": "number",
-            "format": "double"
-          }
-        },
-        "required": [
-          "status_code",
-          "message"
-        ],
-        "type": "object",
-        "additionalProperties": false
-      },
-      "ListRisk2Response": {
-        "properties": {
-          "object": {
-            "type": "string",
-            "enum": [
-              "list"
-            ],
-            "nullable": false
-          },
-          "data": {
-            "items": {
-              "$ref": "#/components/schemas/GetRisk2Response"
-            },
-            "type": "array",
-            "description": "Risk checks, newest first."
-          },
-          "has_more": {
-            "type": "boolean",
-            "description": "Whether more checks follow. Pass the last check's `id` as `starting_after` to fetch them."
-          }
-        },
-        "required": [
-          "object",
-          "data",
-          "has_more"
-        ],
-        "type": "object",
-        "additionalProperties": false
-      },
       "PublicAddressV2": {
         "properties": {
           "residence_number": {
@@ -1066,105 +447,148 @@
         "type": "object",
         "additionalProperties": false
       },
-      "AccountResponse": {
+      "FailedReason": {
+        "enum": [
+          "REFEREE_UNDER_18",
+          "UNDER_18",
+          "EXPIRY_DATE_PASSED",
+          "DOCUMENT_PAST_EXPIRY_WINDOW",
+          "PHOTO_ID_MISSING_EXPIRY",
+          "ISSUER_NOT_ALLOWED",
+          "LOW_ID_FACE_MATCH",
+          "MEDIUM_ID_FACE_MATCH",
+          "LOW_LIVENESS_CONFIDENCE",
+          "LOW_DOC_TYPE_MATCH",
+          "MEDIUM_DOC_TYPE_MATCH",
+          "PARTIAL_EXTRACTION",
+          "NAME_MISMATCH",
+          "NAME_HARD_MISMATCH",
+          "ADDRESS_MISMATCH",
+          "NAME_CHECK_INCONCLUSIVE",
+          "ADDRESS_CHECK_INCONCLUSIVE",
+          "REFEREE_NAME_MATCHES_USER",
+          "REFEREE_SELFIE_MATCHES_USER",
+          "DATE_OF_BIRTH_MISMATCH",
+          "PHOTO_ID_FEATURE_MISSING",
+          "PHOTO_ID_SCAN_DETAILS_MISSING",
+          "PHOTO_ID_TYPE_NOT_ACCEPTED",
+          "COUNTRY_NOT_SUPPORTED",
+          "WATERMARK_TEXT_DETECTED",
+          "SAMPLE_DOCUMENT_NUMBER_DETECTED",
+          "SAMPLE_NAME_DETECTED",
+          "SAMPLE_MRZ_CODE_DETECTED",
+          "SAMPLE_DOCUMENT_DETECTED",
+          "INCOMPLETE_PASSPORT_IMAGE",
+          "MRZ_NOT_TD3",
+          "MRZ_NOT_TD1",
+          "INVALID_MRZ_CODE",
+          "INCOMPLETE_MRZ_DATA",
+          "ENCODED_ID_MISMATCH_WITH_VIZ",
+          "VIZ_MRZ_MISMATCH",
+          "INVALID_ID_FORMAT",
+          "CONTAINS_UNWANTED_PHRASES",
+          "INVALID_ISSUING_AUTHORITY",
+          "INVALID_NEC_FORMAT",
+          "INVALID_ITSO_FORMAT",
+          "DOCUMENT_FEATURE_MISSING",
+          "VIZ_DOES_NOT_MATCH_API",
+          "INVALID_CARD_NUMBER",
+          "ISSUER_MATCH_NOT_FOUND",
+          "DOCUMENT_DATE_EXCEEDS_VALIDITY_PERIOD",
+          "MULTIPLE_RECIPIENTS",
+          "EXTRACTION_FAILED",
+          "ENCRYPTED_FILE",
+          "CORRUPT_FILE",
+          "ORIGINAL_DOC_NOT_DETECTED",
+          "ORIGINAL_DOC_INCONCLUSIVE",
+          "DUPLICATE_DOC_DETECTED",
+          "DUPLICATE_DOC_INCONCLUSIVE",
+          "INVALID_DOB_FORMAT",
+          "INVALID_DOCUMENT_DATE_FORMAT",
+          "POSSIBLY_TAMPERED",
+          "DOCUMENT_TAMPERED_INCONCLUSIVE",
+          "DOCUMENT_CORNERS_NOT_DETECTED",
+          "DOCUMENT_LOOKS_LIKE_SCREENSHOT",
+          "DOCUMENT_TEXT_TAMPERED",
+          "DOCUMENT_LOOKS_LIKE_PRINT_COPY",
+          "DOCUMENT_COLOR_PROFILE_CHANGED",
+          "DOCUMENT_IS_GRAYSCALE",
+          "OWNER_NAME_NOT_FOUND",
+          "NO_RECENT_TRANSACTIONS",
+          "ZERO_BALANCE_ALERT",
+          "NO_VALID_ACCOUNT",
+          "SHARE_CODE_ERROR",
+          "INCORRECT_DETAILS",
+          "SHARE_CODE_LOCKED_OUT",
+          "EVISA_SERVICE_UNAVAILABLE",
+          "NETWORK_ERROR",
+          "EVISA_ROUTING_CHANGED",
+          "NO_REFERENCE_NUMBER_ON_PAGE",
+          "NO_IMAGE_URL_ON_PAGE",
+          "NO_NAME_ON_PAGE",
+          "NO_EXPIRY_DATE_ON_PAGE",
+          "NO_NATIONALITY_ON_PAGE",
+          "NO_STATUS_ON_PAGE",
+          "NO_VALID_FROM_ON_PAGE",
+          "INVALID_IMAGE_DATA",
+          "SELECTOR_NOT_FOUND",
+          "EVISA_UPLOAD_FAILED",
+          "EVISA_CONDITIONS_LLM_UNAVAILABLE",
+          "EVISA_CONDITIONS_INVALID_RESPONSE",
+          "PDF_DOWNLOAD_TIMEOUT",
+          "PDF_DOWNLOAD_ERROR",
+          "PDF_DOWNLOAD_DIRECTORY_ERROR",
+          "PUPPETEER_BROWSER_LAUNCH_FAILED",
+          "DOWNLOAD_DIRECTORY_SETUP_FAILED",
+          "INTERNAL_ERROR",
+          "IMAGE_PROCESSING_ERROR",
+          "EVISA_NOT_YET_VALID",
+          "UNRECOGNISED_INDEFINITE_STATUS",
+          "BLOCKED_FACE_DETECTED",
+          "NO_FACE_ON_DOCUMENT",
+          "SERVICE_UNAVAILABLE",
+          "SYSTEM_ISSUE",
+          "REQUIRED_DATA_UNAVAILABLE",
+          "DIGITAL_ID_SESSION_EXPIRED",
+          "DIGITAL_ID_VERIFICATION_FAILED",
+          "DIGITAL_ID_SESSION_NOT_FOUND",
+          "DIGITAL_ID_PROVIDER_ERROR",
+          "DIGITAL_ID_MISSING_SESSION_DATA",
+          "DIGITAL_ID_USER_ABANDONED",
+          "DIGITAL_ID_USER_CANCELLED",
+          "DIGITAL_ID_USER_TIMED_OUT",
+          "DIGITAL_ID_REQUIRED_DETAILS_MISSING",
+          "CRA_NO_RESIDENCY_MATCH"
+        ],
+        "type": "string"
+      },
+      "ApiErrorResponse": {
         "properties": {
-          "id": {
-            "type": "string",
-            "description": "Unique identifier, prefixed with `acc_`."
+          "status_code": {
+            "type": "number",
+            "format": "double"
           },
-          "object": {
-            "type": "string",
-            "enum": [
-              "account"
-            ],
-            "nullable": false
-          },
-          "first_name": {
+          "message": {
             "type": "string"
           },
-          "last_name": {
+          "error_detail": {},
+          "failedReason": {
+            "$ref": "#/components/schemas/FailedReason"
+          },
+          "error_code": {
             "type": "string"
           },
-          "date_of_birth": {
-            "type": "string",
-            "description": "Date of birth in YYYY-MM-DD format."
-          },
-          "email": {
-            "type": "string"
-          },
-          "created_at": {
-            "type": "string",
-            "description": "ISO 8601 timestamp of when the account was created."
-          },
-          "updated_at": {
-            "type": "string",
-            "description": "ISO 8601 timestamp of when the account was last updated."
+          "retry_after_seconds": {
+            "type": "number",
+            "format": "double"
           }
         },
         "required": [
-          "id",
-          "object",
-          "first_name",
-          "last_name",
-          "date_of_birth",
-          "email",
-          "created_at",
-          "updated_at"
+          "status_code",
+          "message"
         ],
         "type": "object",
         "additionalProperties": false
-      },
-      "CreateAccountRequest": {
-        "properties": {
-          "first_name": {
-            "type": "string"
-          },
-          "last_name": {
-            "type": "string"
-          },
-          "date_of_birth": {
-            "type": "string",
-            "description": "Date of birth in YYYY-MM-DD format.",
-            "example": "1990-04-12"
-          },
-          "email": {
-            "type": "string",
-            "example": "emily.roberts@example.com"
-          }
-        },
-        "required": [
-          "first_name",
-          "last_name",
-          "date_of_birth",
-          "email"
-        ],
-        "type": "object",
-        "additionalProperties": false
-      },
-      "Partial_CreateAccountRequest_": {
-        "properties": {
-          "first_name": {
-            "type": "string"
-          },
-          "last_name": {
-            "type": "string"
-          },
-          "date_of_birth": {
-            "type": "string",
-            "description": "Date of birth in YYYY-MM-DD format.",
-            "example": "1990-04-12"
-          },
-          "email": {
-            "type": "string",
-            "example": "emily.roberts@example.com"
-          }
-        },
-        "type": "object",
-        "description": "Make all properties in T optional"
-      },
-      "UpdateAccountRequest": {
-        "$ref": "#/components/schemas/Partial_CreateAccountRequest_",
-        "description": "Omitted fields are left unchanged."
       }
     },
     "securitySchemes": {
@@ -1520,6 +944,10 @@
             }
           }
         },
+        "x-fern-sdk-group-name": [
+          "risk"
+        ],
+        "x-fern-sdk-method-name": "checkLegacy",
         "x-api-version": "v2",
         "x-sandbox": true
       }
