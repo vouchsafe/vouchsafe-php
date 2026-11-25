@@ -42,7 +42,8 @@
   "autoload": {
     "psr-4": {
       "Vouchsafe\\": "src/",
-      "Vouchsafe\\OpenAPI\\": "src/openapi/src/"
+      "Vouchsafe\\OpenAPI\\": "src/openapi/src/",
+      "Vouchsafe\\OpenAPI\\V2\\": "src/openapi-v2/src/"
     }
   },
   "autoload-dev": {

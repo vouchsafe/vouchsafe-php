@@ -1,0 +1,6 @@
+<?php
+return [
+  'openapi-file' => __DIR__ . '/open-api-v2.json',
+  'namespace'    => 'Vouchsafe\\OpenAPI\\V2',
+  'directory'    => __DIR__ . '/src/openapi-v2/src',
+];

@@ -54,6 +54,7 @@ final class VouchsafeClient
     if ($this->clientId === '' || $this->clientSecret === '') {
       throw new \InvalidArgumentException('client_id and client_secret are required');
     }
+
   }
 
   private function ensureAccessToken()
@@ -133,6 +134,11 @@ final class VouchsafeClient
   private function authedClient()
   {
     return OpenApiClientFactory::make($this->baseUri, $this->token);
+  }
+
+  private function authedClientV2()
+  {
+    return OpenApiClientFactory::make($this->baseUriV2, $this->token, \Vouchsafe\OpenAPI\V2\Client::class);
   }
 
   private function decodeResponse($response)
@@ -428,39 +434,33 @@ final class VouchsafeClient
               }
           }
 
-          $multipart = [
-              ['name' => 'first_name',    'contents' => (string) $input['first_name']],
-              ['name' => 'last_name',     'contents' => (string) $input['last_name']],
-              ['name' => 'email',         'contents' => (string) $input['email']],
-              ['name' => 'date_of_birth', 'contents' => (string) $input['date_of_birth']],
-          ];
-
           // JSON-encoded fields: accept arrays (encoded here) or JSON strings.
           foreach (['enrichments', 'address', 'thresholds'] as $jsonField) {
-              if (isset($input[$jsonField])) {
-                  $value = is_array($input[$jsonField])
-                      ? json_encode($input[$jsonField])
-                      : (string) $input[$jsonField];
-                  $multipart[] = ['name' => $jsonField, 'contents' => $value];
+              if (isset($input[$jsonField]) && is_array($input[$jsonField])) {
+                  $input[$jsonField] = json_encode($input[$jsonField]);
               }
           }
 
-          if (isset($input['phone'])) {
-              $multipart[] = ['name' => 'phone', 'contents' => (string) $input['phone']];
-          }
-
           $facePath = $input['face_scan'] ?? $input['faceScan'] ?? null;
+          unset($input['face_scan'], $input['faceScan']);
+
+          // Omitted optional fields are often passed as null; the generated setters reject null.
+          $input = array_filter($input, fn ($value) => $value !== null);
+
+          $body = $this->hydrateModel(new \Vouchsafe\OpenAPI\V2\Model\RiskPostBody(), $input);
           if ($facePath && file_exists($facePath)) {
-              $multipart[] = ['name' => 'face_scan', 'contents' => fopen($facePath, 'r'), 'filename' => basename($facePath)];
+              $body->setFaceScan(fopen($facePath, 'r'));
           }
 
-          $httpClient = new \GuzzleHttp\Client();
-          $response = $httpClient->post($this->baseUriV2 . '/risk', [
-              'headers'   => ['Authorization' => 'Bearer ' . $this->token],
-              'multipart' => $multipart,
-          ]);
+          $response = $this->authedClientV2()->checkRisk($body, \Vouchsafe\OpenAPI\V2\Client::FETCH_RESPONSE);
+          $json = $this->decodeResponse($response);
 
-          return json_decode((string) $response->getBody(), true);
+          // The generated client returns error responses rather than throwing.
+          if ($response->getStatusCode() >= 400) {
+              throw new VouchsafeApiError($response->getStatusCode(), $json, $json['message'] ?? 'Risk check failed');
+          }
+
+          return $json;
       });
   }
 }

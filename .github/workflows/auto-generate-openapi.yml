@@ -42,7 +42,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add open-api.json src/openapi
+          git add open-api.json open-api-v2.json src/openapi src/openapi-v2
 
           # Only commit if there are actually staged changes
           git diff --cached --exit-code || git commit -m "chore: regenerate SDK"

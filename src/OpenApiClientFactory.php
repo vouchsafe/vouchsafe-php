@@ -3,7 +3,7 @@ namespace Vouchsafe;
 
 final class OpenApiClientFactory
 {
-    public static function make($baseUri, $bearerToken = null)
+    public static function make($baseUri, $bearerToken = null, $clientClass = \Vouchsafe\OpenAPI\Client::class)
     {
         $plugins = [];
 
@@ -17,6 +17,6 @@ final class OpenApiClientFactory
             ]);
         }
 
-        return \Vouchsafe\OpenAPI\Client::create(null, $plugins);
+        return $clientClass::create(null, $plugins);
     }
 }
