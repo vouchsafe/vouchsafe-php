@@ -491,7 +491,7 @@ class Client extends \Vouchsafe\OpenAPI\Runtime\Client\Client
      *
      * You may also pass a **verification ID** in place of an artefact key. In that case
      * Vouchsafe returns a pre-signed URL to that verification's downloadable **PDF report**.
-     * Reports are only available for fully-decided verifications (`Verified`, `ManuallyReviewed`, or `Refused`); any other state returns
+     * Reports are only available for fully-decided verifications (`Verified`, `ManuallyReviewed`, `Refused`, or `Blocked`); any other state returns
      * `409 Report not available`.
      *
      * Vouchsafe will respond with:
