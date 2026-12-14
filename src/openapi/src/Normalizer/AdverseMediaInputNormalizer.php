@@ -41,35 +41,35 @@ class AdverseMediaInputNormalizer implements DenormalizerInterface, NormalizerIn
             $data['threshold'] = (float) $data['threshold'];
         }
         if (\array_key_exists('first_name', $data)) {
-            $object->setFirstName($data['first_name']);
+            $object->firstName = $data['first_name'];
         }
         if (\array_key_exists('middle_names', $data)) {
-            $object->setMiddleNames($data['middle_names']);
+            $object->middleNames = $data['middle_names'];
         }
         if (\array_key_exists('last_name', $data)) {
-            $object->setLastName($data['last_name']);
+            $object->lastName = $data['last_name'];
         }
         if (\array_key_exists('location', $data)) {
-            $object->setLocation($data['location']);
+            $object->location = $data['location'];
         }
         if (\array_key_exists('threshold', $data)) {
-            $object->setThreshold($data['threshold']);
+            $object->threshold = $data['threshold'];
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['first_name'] = $data->getFirstName();
-        if ($data->isInitialized('middleNames') && null !== $data->getMiddleNames()) {
-            $dataArray['middle_names'] = $data->getMiddleNames();
+        $dataArray['first_name'] = $data->firstName;
+        if (array_key_exists('middleNames', get_object_vars($data)) && null !== ($data->middleNames ?? null)) {
+            $dataArray['middle_names'] = $data->middleNames;
         }
-        $dataArray['last_name'] = $data->getLastName();
-        if ($data->isInitialized('location') && null !== $data->getLocation()) {
-            $dataArray['location'] = $data->getLocation();
+        $dataArray['last_name'] = $data->lastName;
+        if (array_key_exists('location', get_object_vars($data)) && null !== ($data->location ?? null)) {
+            $dataArray['location'] = $data->location;
         }
-        if ($data->isInitialized('threshold') && null !== $data->getThreshold()) {
-            $dataArray['threshold'] = $data->getThreshold();
+        if (array_key_exists('threshold', get_object_vars($data)) && null !== ($data->threshold ?? null)) {
+            $dataArray['threshold'] = $data->threshold;
         }
         return $dataArray;
     }

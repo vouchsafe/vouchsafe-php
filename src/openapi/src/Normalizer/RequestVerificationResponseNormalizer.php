@@ -38,32 +38,32 @@ class RequestVerificationResponseNormalizer implements DenormalizerInterface, No
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('url', $data)) {
-            $object->setUrl($data['url']);
+            $object->url = $data['url'];
         }
         if (\array_key_exists('id', $data)) {
-            $object->setId($data['id']);
+            $object->id = $data['id'];
         }
         if (\array_key_exists('flow_id', $data)) {
-            $object->setFlowId($data['flow_id']);
+            $object->flowId = $data['flow_id'];
         }
         if (\array_key_exists('workflow_id', $data)) {
-            $object->setWorkflowId($data['workflow_id']);
+            $object->workflowId = $data['workflow_id'];
         }
         if (\array_key_exists('expires_at', $data)) {
-            $object->setExpiresAt($data['expires_at']);
+            $object->expiresAt = $data['expires_at'];
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['url'] = $data->getUrl();
-        $dataArray['id'] = $data->getId();
-        $dataArray['flow_id'] = $data->getFlowId();
-        if ($data->isInitialized('workflowId') && null !== $data->getWorkflowId()) {
-            $dataArray['workflow_id'] = $data->getWorkflowId();
+        $dataArray['url'] = $data->url;
+        $dataArray['id'] = $data->id;
+        $dataArray['flow_id'] = $data->flowId;
+        if (array_key_exists('workflowId', get_object_vars($data)) && null !== ($data->workflowId ?? null)) {
+            $dataArray['workflow_id'] = $data->workflowId;
         }
-        $dataArray['expires_at'] = $data->getExpiresAt();
+        $dataArray['expires_at'] = $data->expiresAt;
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

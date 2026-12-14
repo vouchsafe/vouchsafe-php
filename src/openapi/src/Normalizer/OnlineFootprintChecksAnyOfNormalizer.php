@@ -38,11 +38,11 @@ class OnlineFootprintChecksAnyOfNormalizer implements DenormalizerInterface, Nor
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('EMAIL_SCORE', $data)) {
-            $object->setEMAILSCORE($this->denormalizer->denormalize($data['EMAIL_SCORE'], \Vouchsafe\OpenAPI\Model\CheckResult::class, 'json', $context));
+            $object->eMAILSCORE = $this->denormalizer->denormalize($data['EMAIL_SCORE'], \Vouchsafe\OpenAPI\Model\CheckResult::class, 'json', $context);
             unset($data['EMAIL_SCORE']);
         }
         if (\array_key_exists('PHONE_SCORE', $data)) {
-            $object->setPHONESCORE($this->denormalizer->denormalize($data['PHONE_SCORE'], \Vouchsafe\OpenAPI\Model\CheckResult::class, 'json', $context));
+            $object->pHONESCORE = $this->denormalizer->denormalize($data['PHONE_SCORE'], \Vouchsafe\OpenAPI\Model\CheckResult::class, 'json', $context);
             unset($data['PHONE_SCORE']);
         }
         foreach ($data as $key => $value) {
@@ -55,10 +55,12 @@ class OnlineFootprintChecksAnyOfNormalizer implements DenormalizerInterface, Nor
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('eMAILSCORE') && null !== $data->getEMAILSCORE()) {
-            $dataArray['EMAIL_SCORE'] = $data->getEMAILSCORE() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getEMAILSCORE(), 'json', $context));
+        if (array_key_exists('eMAILSCORE', get_object_vars($data)) && null !== ($data->eMAILSCORE ?? null)) {
+            $normalized = $this->normalizer->normalize($data->eMAILSCORE, 'json', $context);
+            $dataArray['EMAIL_SCORE'] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
         }
-        $dataArray['PHONE_SCORE'] = $data->getPHONESCORE() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getPHONESCORE(), 'json', $context));
+        $normalized_1 = $data->pHONESCORE === null ? null : $this->normalizer->normalize($data->pHONESCORE, 'json', $context);
+        $dataArray['PHONE_SCORE'] = \is_iterable($normalized_1) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_1) : $normalized_1;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;

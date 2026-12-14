@@ -38,33 +38,38 @@ class BankAccountValidationsApiNormalizer implements DenormalizerInterface, Norm
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('required_fields_extracted', $data)) {
-            $object->setRequiredFieldsExtracted($this->denormalizer->denormalize($data['required_fields_extracted'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context));
+            $object->requiredFieldsExtracted = $this->denormalizer->denormalize($data['required_fields_extracted'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context);
         }
         if (\array_key_exists('has_recent_transactions', $data)) {
-            $object->setHasRecentTransactions($this->denormalizer->denormalize($data['has_recent_transactions'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context));
+            $object->hasRecentTransactions = $this->denormalizer->denormalize($data['has_recent_transactions'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context);
         }
         if (\array_key_exists('non_zero_balance', $data)) {
-            $object->setNonZeroBalance($this->denormalizer->denormalize($data['non_zero_balance'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context));
+            $object->nonZeroBalance = $this->denormalizer->denormalize($data['non_zero_balance'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context);
         }
         if (\array_key_exists('names_consistent', $data)) {
-            $object->setNamesConsistent($this->denormalizer->denormalize($data['names_consistent'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context));
+            $object->namesConsistent = $this->denormalizer->denormalize($data['names_consistent'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context);
         }
         if (\array_key_exists('referee_biometrics_dissimilar', $data)) {
-            $object->setRefereeBiometricsDissimilar($this->denormalizer->denormalize($data['referee_biometrics_dissimilar'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context));
+            $object->refereeBiometricsDissimilar = $this->denormalizer->denormalize($data['referee_biometrics_dissimilar'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['required_fields_extracted'] = $data->getRequiredFieldsExtracted() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getRequiredFieldsExtracted(), 'json', $context));
-        $dataArray['has_recent_transactions'] = $data->getHasRecentTransactions() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getHasRecentTransactions(), 'json', $context));
-        $dataArray['non_zero_balance'] = $data->getNonZeroBalance() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getNonZeroBalance(), 'json', $context));
-        if ($data->isInitialized('namesConsistent') && null !== $data->getNamesConsistent()) {
-            $dataArray['names_consistent'] = $data->getNamesConsistent() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getNamesConsistent(), 'json', $context));
+        $normalized = $data->requiredFieldsExtracted === null ? null : $this->normalizer->normalize($data->requiredFieldsExtracted, 'json', $context);
+        $dataArray['required_fields_extracted'] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
+        $normalized_1 = $data->hasRecentTransactions === null ? null : $this->normalizer->normalize($data->hasRecentTransactions, 'json', $context);
+        $dataArray['has_recent_transactions'] = \is_iterable($normalized_1) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_1) : $normalized_1;
+        $normalized_2 = $data->nonZeroBalance === null ? null : $this->normalizer->normalize($data->nonZeroBalance, 'json', $context);
+        $dataArray['non_zero_balance'] = \is_iterable($normalized_2) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_2) : $normalized_2;
+        if (array_key_exists('namesConsistent', get_object_vars($data)) && null !== ($data->namesConsistent ?? null)) {
+            $normalized_3 = $this->normalizer->normalize($data->namesConsistent, 'json', $context);
+            $dataArray['names_consistent'] = \is_iterable($normalized_3) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
-        if ($data->isInitialized('refereeBiometricsDissimilar') && null !== $data->getRefereeBiometricsDissimilar()) {
-            $dataArray['referee_biometrics_dissimilar'] = $data->getRefereeBiometricsDissimilar() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getRefereeBiometricsDissimilar(), 'json', $context));
+        if (array_key_exists('refereeBiometricsDissimilar', get_object_vars($data)) && null !== ($data->refereeBiometricsDissimilar ?? null)) {
+            $normalized_4 = $this->normalizer->normalize($data->refereeBiometricsDissimilar, 'json', $context);
+            $dataArray['referee_biometrics_dissimilar'] = \is_iterable($normalized_4) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_4) : $normalized_4;
         }
         return $dataArray;
     }

@@ -38,39 +38,42 @@ class FraudBlocklistAlertResponseNormalizer implements DenormalizerInterface, No
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('id', $data)) {
-            $object->setId($data['id']);
+            $object->id = $data['id'];
         }
         if (\array_key_exists('created_at', $data)) {
-            $object->setCreatedAt($data['created_at']);
+            $object->createdAt = $data['created_at'];
         }
         if (\array_key_exists('acknowledged_at', $data) && $data['acknowledged_at'] !== null) {
-            $object->setAcknowledgedAt($data['acknowledged_at']);
+            $object->acknowledgedAt = $data['acknowledged_at'];
         }
-        elseif (\array_key_exists('acknowledged_at', $data) && $data['acknowledged_at'] === null) {
-            $object->setAcknowledgedAt(null);
+        elseif (\array_key_exists('acknowledged_at', $data)) {
+            $object->acknowledgedAt = null;
         }
         if (\array_key_exists('source', $data)) {
-            $object->setSource($data['source']);
+            $object->source = $data['source'];
         }
         if (\array_key_exists('matched_on', $data)) {
             $values = [];
             foreach ($data['matched_on'] as $value) {
                 $values[] = $value;
             }
-            $object->setMatchedOn($values);
+            $object->matchedOn = $values;
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['id'] = $data->getId();
-        $dataArray['created_at'] = $data->getCreatedAt();
-        $dataArray['acknowledged_at'] = $data->getAcknowledgedAt();
-        $dataArray['source'] = $data->getSource();
-        $values = [];
-        foreach ($data->getMatchedOn() as $value) {
-            $values[] = $value;
+        $dataArray['id'] = $data->id;
+        $dataArray['created_at'] = $data->createdAt;
+        $dataArray['acknowledged_at'] = $data->acknowledgedAt;
+        $dataArray['source'] = $data->source;
+        $values = null;
+        if (null !== $data->matchedOn) {
+            $values = [];
+            foreach ($data->matchedOn as $value) {
+                $values[] = $value;
+            }
         }
         $dataArray['matched_on'] = $values;
         return $dataArray;

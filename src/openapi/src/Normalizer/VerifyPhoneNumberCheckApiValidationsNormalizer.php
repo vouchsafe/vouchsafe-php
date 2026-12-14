@@ -38,7 +38,7 @@ class VerifyPhoneNumberCheckApiValidationsNormalizer implements DenormalizerInte
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('phone_verified', $data)) {
-            $object->setPhoneVerified($this->denormalizer->denormalize($data['phone_verified'], \Vouchsafe\OpenAPI\Model\VerifyPhoneNumberCheckApiValidationsPhoneVerified::class, 'json', $context));
+            $object->phoneVerified = $this->denormalizer->denormalize($data['phone_verified'], \Vouchsafe\OpenAPI\Model\VerifyPhoneNumberCheckApiValidationsPhoneVerified::class, 'json', $context);
             unset($data['phone_verified']);
         }
         foreach ($data as $key => $value) {
@@ -51,8 +51,9 @@ class VerifyPhoneNumberCheckApiValidationsNormalizer implements DenormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('phoneVerified') && null !== $data->getPhoneVerified()) {
-            $dataArray['phone_verified'] = $data->getPhoneVerified() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getPhoneVerified(), 'json', $context));
+        if (array_key_exists('phoneVerified', get_object_vars($data)) && null !== ($data->phoneVerified ?? null)) {
+            $normalized = $this->normalizer->normalize($data->phoneVerified, 'json', $context);
+            $dataArray['phone_verified'] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
         }
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

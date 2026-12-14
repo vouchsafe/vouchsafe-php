@@ -38,22 +38,23 @@ class AmlCheckApiNormalizer implements DenormalizerInterface, NormalizerInterfac
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('check', $data)) {
-            $object->setCheck($data['check']);
+            $object->check = $data['check'];
         }
         if (\array_key_exists('outcome', $data)) {
-            $object->setOutcome($data['outcome']);
+            $object->outcome = $data['outcome'];
         }
         if (\array_key_exists('details', $data)) {
-            $object->setDetails($this->denormalizer->denormalize($data['details'], \Vouchsafe\OpenAPI\Model\AmlCheckApiDetails::class, 'json', $context));
+            $object->details = $this->denormalizer->denormalize($data['details'], \Vouchsafe\OpenAPI\Model\AmlCheckApiDetails::class, 'json', $context);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['check'] = $data->getCheck();
-        $dataArray['outcome'] = $data->getOutcome();
-        $dataArray['details'] = $data->getDetails() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getDetails(), 'json', $context));
+        $dataArray['check'] = $data->check;
+        $dataArray['outcome'] = $data->outcome;
+        $normalized = $data->details === null ? null : $this->normalizer->normalize($data->details, 'json', $context);
+        $dataArray['details'] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

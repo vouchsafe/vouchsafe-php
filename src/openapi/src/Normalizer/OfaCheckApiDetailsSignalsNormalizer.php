@@ -42,7 +42,7 @@ class OfaCheckApiDetailsSignalsNormalizer implements DenormalizerInterface, Norm
             foreach ($data['negative'] as $value) {
                 $values[] = $value;
             }
-            $object->setNegative($values);
+            $object->negative = $values;
             unset($data['negative']);
         }
         if (\array_key_exists('positive', $data)) {
@@ -50,7 +50,7 @@ class OfaCheckApiDetailsSignalsNormalizer implements DenormalizerInterface, Norm
             foreach ($data['positive'] as $value_1) {
                 $values_1[] = $value_1;
             }
-            $object->setPositive($values_1);
+            $object->positive = $values_1;
             unset($data['positive']);
         }
         foreach ($data as $key => $value_2) {
@@ -63,14 +63,20 @@ class OfaCheckApiDetailsSignalsNormalizer implements DenormalizerInterface, Norm
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $values = [];
-        foreach ($data->getNegative() as $value) {
-            $values[] = $value;
+        $values = null;
+        if (null !== $data->negative) {
+            $values = [];
+            foreach ($data->negative as $value) {
+                $values[] = $value;
+            }
         }
         $dataArray['negative'] = $values;
-        $values_1 = [];
-        foreach ($data->getPositive() as $value_1) {
-            $values_1[] = $value_1;
+        $values_1 = null;
+        if (null !== $data->positive) {
+            $values_1 = [];
+            foreach ($data->positive as $value_1) {
+                $values_1[] = $value_1;
+            }
         }
         $dataArray['positive'] = $values_1;
         foreach ($data->additionalPropertyEntries() as $key => $value_2) {

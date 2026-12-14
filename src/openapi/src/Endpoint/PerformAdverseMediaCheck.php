@@ -6,13 +6,9 @@ class PerformAdverseMediaCheck extends \Vouchsafe\OpenAPI\Runtime\Client\BaseEnd
 {
     /**
      * **Experimental (beta):** This is a new endpoint. The interface or behaviour may change without notice.
-     *
      * Screen an individual against recent news coverage for adverse or negative reporting.
-     *
      * Each article returned by the search is scored from 0–100 by our AI screening model. Articles at or above the threshold are returned as `strong_matches` and cause the overall `status` to be `FAIL`.
-     *
      * All articles found are also returned in `all_results` for audit purposes, including those that scored below the threshold.
-     *
      * Providing a `location` is strongly recommended: it significantly improves search precision and reduces false positives for common names.
      * @param \Vouchsafe\OpenAPI\Model\AdverseMediaInput $requestBody
      */
@@ -29,7 +25,7 @@ class PerformAdverseMediaCheck extends \Vouchsafe\OpenAPI\Runtime\Client\BaseEnd
     {
         return '/adverse-media';
     }
-    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
+    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         if ($this->body instanceof \Vouchsafe\OpenAPI\Model\AdverseMediaInput) {
             return [['Content-Type' => ['application/json']], \Vouchsafe\OpenAPI\Runtime\Client\JsonPayload::encode($serializer, $this->body)];
@@ -45,25 +41,35 @@ class PerformAdverseMediaCheck extends \Vouchsafe\OpenAPI\Runtime\Client\BaseEnd
      *
      * @throws \Vouchsafe\OpenAPI\Exception\PerformAdverseMediaCheckBadRequestException
      * @throws \Vouchsafe\OpenAPI\Exception\PerformAdverseMediaCheckUnauthorizedException
+     * @throws \Vouchsafe\OpenAPI\Exception\BadResponseException
      *
-     * @return null|\Vouchsafe\OpenAPI\Model\AdverseMediaResponse
+     * @return \Vouchsafe\OpenAPI\Model\AdverseMediaResponse
      */
-    protected function transformResponseBody(\Psr\Http\Message\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
+    protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
         $status = $response->getStatusCode();
-        $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+        $body = $response->getContent(false);
+        if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             return $serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\AdverseMediaResponse', 'json');
         }
-        if (is_null($contentType) === false && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+        if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \Vouchsafe\OpenAPI\Exception\PerformAdverseMediaCheckBadRequestException($serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
         }
-        if (is_null($contentType) === false && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+        if ($contentType !== null && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \Vouchsafe\OpenAPI\Exception\PerformAdverseMediaCheckUnauthorizedException($serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
         }
+        throw new \Vouchsafe\OpenAPI\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
         return ['bearerAuth'];
+    }
+    public function getFetchMode(): string
+    {
+        return \Jane\Component\OpenApiRuntime\Client\FetchMode::Eager->value;
+    }
+    public function getTargetClass(): ?string
+    {
+        return null;
     }
 }

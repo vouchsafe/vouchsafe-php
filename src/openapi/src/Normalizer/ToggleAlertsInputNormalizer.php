@@ -41,14 +41,14 @@ class ToggleAlertsInputNormalizer implements DenormalizerInterface, NormalizerIn
             $data['alerts_enabled'] = (bool) $data['alerts_enabled'];
         }
         if (\array_key_exists('alerts_enabled', $data)) {
-            $object->setAlertsEnabled($data['alerts_enabled']);
+            $object->alertsEnabled = $data['alerts_enabled'];
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['alerts_enabled'] = $data->getAlertsEnabled();
+        $dataArray['alerts_enabled'] = $data->alertsEnabled;
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

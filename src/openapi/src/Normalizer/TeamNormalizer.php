@@ -38,38 +38,38 @@ class TeamNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('id', $data)) {
-            $object->setId($data['id']);
+            $object->id = $data['id'];
         }
         if (\array_key_exists('name', $data)) {
-            $object->setName($data['name']);
+            $object->name = $data['name'];
         }
         if (\array_key_exists('public_name', $data)) {
-            $object->setPublicName($data['public_name']);
+            $object->publicName = $data['public_name'];
         }
         if (\array_key_exists('plan', $data)) {
-            $object->setPlan($data['plan']);
+            $object->plan = $data['plan'];
         }
         if (\array_key_exists('logo_url', $data)) {
-            $object->setLogoUrl($data['logo_url']);
+            $object->logoUrl = $data['logo_url'];
         }
         if (\array_key_exists('updated_at', $data)) {
-            $object->setUpdatedAt($data['updated_at']);
+            $object->updatedAt = $data['updated_at'];
         }
         if (\array_key_exists('created_at', $data)) {
-            $object->setCreatedAt($data['created_at']);
+            $object->createdAt = $data['created_at'];
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['id'] = $data->getId();
-        $dataArray['name'] = $data->getName();
-        $dataArray['public_name'] = $data->getPublicName();
-        $dataArray['plan'] = $data->getPlan();
-        $dataArray['logo_url'] = $data->getLogoUrl();
-        $dataArray['updated_at'] = $data->getUpdatedAt();
-        $dataArray['created_at'] = $data->getCreatedAt();
+        $dataArray['id'] = $data->id;
+        $dataArray['name'] = $data->name;
+        $dataArray['public_name'] = $data->publicName;
+        $dataArray['plan'] = $data->plan;
+        $dataArray['logo_url'] = $data->logoUrl;
+        $dataArray['updated_at'] = $data->updatedAt;
+        $dataArray['created_at'] = $data->createdAt;
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

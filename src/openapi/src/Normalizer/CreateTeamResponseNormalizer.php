@@ -38,32 +38,33 @@ class CreateTeamResponseNormalizer implements DenormalizerInterface, NormalizerI
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('id', $data)) {
-            $object->setId($data['id']);
+            $object->id = $data['id'];
         }
         if (\array_key_exists('name', $data)) {
-            $object->setName($data['name']);
+            $object->name = $data['name'];
         }
         if (\array_key_exists('public_name', $data)) {
-            $object->setPublicName($data['public_name']);
+            $object->publicName = $data['public_name'];
         }
         if (\array_key_exists('created_at', $data)) {
-            $object->setCreatedAt($data['created_at']);
+            $object->createdAt = $data['created_at'];
         }
         if (\array_key_exists('credentials', $data)) {
-            $object->setCredentials($this->denormalizer->denormalize($data['credentials'], \Vouchsafe\OpenAPI\Model\CreateTeamResponseCredentials::class, 'json', $context));
+            $object->credentials = $this->denormalizer->denormalize($data['credentials'], \Vouchsafe\OpenAPI\Model\CreateTeamResponseCredentials::class, 'json', $context);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['id'] = $data->getId();
-        $dataArray['name'] = $data->getName();
-        if ($data->isInitialized('publicName') && null !== $data->getPublicName()) {
-            $dataArray['public_name'] = $data->getPublicName();
+        $dataArray['id'] = $data->id;
+        $dataArray['name'] = $data->name;
+        if (array_key_exists('publicName', get_object_vars($data)) && null !== ($data->publicName ?? null)) {
+            $dataArray['public_name'] = $data->publicName;
         }
-        $dataArray['created_at'] = $data->getCreatedAt();
-        $dataArray['credentials'] = $data->getCredentials() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getCredentials(), 'json', $context));
+        $dataArray['created_at'] = $data->createdAt;
+        $normalized = $data->credentials === null ? null : $this->normalizer->normalize($data->credentials, 'json', $context);
+        $dataArray['credentials'] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

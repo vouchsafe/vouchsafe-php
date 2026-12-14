@@ -67,14 +67,15 @@ final class VouchsafeClient
 
     $clientNoAuth = OpenApiClientFactory::make($this->baseUri, null);
 
-    $body = (new \Vouchsafe\OpenAPI\Model\AuthenticateInput())
-      ->setClientId($this->clientId)
-      ->setClientSecret($this->clientSecret);
+    // Jane v8 models expose public typed properties (no setters).
+    $body = new \Vouchsafe\OpenAPI\Model\AuthenticateInput();
+    $body->clientId     = $this->clientId;
+    $body->clientSecret = $this->clientSecret;
 
-    $response = $clientNoAuth->authenticate($body, \Vouchsafe\OpenAPI\Client::FETCH_RESPONSE);
+    $response = $clientNoAuth->executeRawEndpoint(new \Vouchsafe\OpenAPI\Endpoint\Authenticate($body));
 
     $status = $response->getStatusCode();
-    $raw    = (string) $response->getBody();
+    $raw    = $response->getContent(false);
     $json   = json_decode($raw, true);
 
     if ($status < 200 || $status >= 300) {
@@ -135,15 +136,23 @@ final class VouchsafeClient
     return OpenApiClientFactory::make($this->baseUri, $this->token);
   }
 
+  /**
+   * Decode a raw Symfony HttpClient response from executeRawEndpoint().
+   *
+   * Every raw response MUST be read (getContent/getStatusCode): Symfony throws
+   * a ClientException/ServerException when a 4xx/5xx response is destroyed
+   * unread. getContent(false) returns error bodies instead of throwing, which
+   * keeps the pre-v8 behaviour of returning decoded error payloads.
+   */
   private function decodeResponse($response)
   {
-    $raw = (string) $response->getBody();
-    return json_decode($raw, true);
+    return json_decode($response->getContent(false), true);
   }
 
   /**
    * Populate a Jane model from a camelCase input array.
-   * Calls set{Key}() for each key present in $input.
+   * Assigns the matching public property for each key present in $input
+   * (Jane v8 models have public typed properties, no setters).
    * For nested arrays, pass a $nestedModels map of key => class.
    */
   private function hydrateModel($model, array $input, array $nestedModels = [])
@@ -156,9 +165,8 @@ final class VouchsafeClient
         $nestedClass = $nestedModels[$camelKey];
         $value = $this->hydrateModel(new $nestedClass(), $value);
       }
-      $setter = 'set' . ucfirst($camelKey);
-      if (method_exists($model, $setter)) {
-        $model->$setter($value);
+      if (property_exists($model, $camelKey)) {
+        $model->$camelKey = $value;
       }
     }
     return $model;
@@ -170,7 +178,7 @@ final class VouchsafeClient
   {
     $id = isset($args['id']) ? (string) $args['id'] : '';
     return $this->withErrorHandling(function () use ($id) {
-      $response = $this->authedClient()->getVerification($id, \Vouchsafe\OpenAPI\Client::FETCH_RESPONSE);
+      $response = $this->authedClient()->executeRawEndpoint(new \Vouchsafe\OpenAPI\Endpoint\GetVerification($id));
       return $this->decodeResponse($response);
     });
   }
@@ -179,7 +187,7 @@ final class VouchsafeClient
   {
     $queryParameters = isset($args['status']) ? ['status' => $args['status']] : [];
     return $this->withErrorHandling(function () use ($queryParameters) {
-      $response = $this->authedClient()->listVerifications($queryParameters, \Vouchsafe\OpenAPI\Client::FETCH_RESPONSE);
+      $response = $this->authedClient()->executeRawEndpoint(new \Vouchsafe\OpenAPI\Endpoint\ListVerifications($queryParameters));
       return $this->decodeResponse($response);
     });
   }
@@ -188,7 +196,7 @@ final class VouchsafeClient
   {
     return $this->withErrorHandling(function () use ($input) {
       $body = $this->hydrateModel(new \Vouchsafe\OpenAPI\Model\RequestVerificationInput(), $input);
-      $response = $this->authedClient()->requestVerification($body, \Vouchsafe\OpenAPI\Client::FETCH_RESPONSE);
+      $response = $this->authedClient()->executeRawEndpoint(new \Vouchsafe\OpenAPI\Endpoint\RequestVerification($body));
       return $this->decodeResponse($response);
     });
   }
@@ -200,7 +208,7 @@ final class VouchsafeClient
   {
     $id = isset($args['id']) ? (string) $args['id'] : '';
     return $this->withErrorHandling(function () use ($id) {
-      $response = $this->authedClient()->cancelVerification($id, \Vouchsafe\OpenAPI\Client::FETCH_RESPONSE);
+      $response = $this->authedClient()->executeRawEndpoint(new \Vouchsafe\OpenAPI\Endpoint\CancelVerification($id));
       return $this->decodeResponse($response);
     });
   }
@@ -213,7 +221,7 @@ final class VouchsafeClient
         $input,
         ['thresholds' => \Vouchsafe\OpenAPI\Model\SmartLookupInputThresholds::class]
       );
-      $response = $this->authedClient()->performSmartLookup($body, \Vouchsafe\OpenAPI\Client::FETCH_RESPONSE);
+      $response = $this->authedClient()->executeRawEndpoint(new \Vouchsafe\OpenAPI\Endpoint\PerformSmartLookup($body));
       return $this->decodeResponse($response);
     });
   }
@@ -222,7 +230,7 @@ final class VouchsafeClient
   {
     $postcode = isset($args['postcode']) ? (string) $args['postcode'] : '';
     return $this->withErrorHandling(function () use ($postcode) {
-      $response = $this->authedClient()->searchPostcode(['postcode' => $postcode], \Vouchsafe\OpenAPI\Client::FETCH_RESPONSE);
+      $response = $this->authedClient()->executeRawEndpoint(new \Vouchsafe\OpenAPI\Endpoint\SearchPostcode(['postcode' => $postcode]));
       return $this->decodeResponse($response);
     });
   }
@@ -231,7 +239,7 @@ final class VouchsafeClient
   {
     $id = isset($args['id']) ? (string) $args['id'] : '';
     return $this->withErrorHandling(function () use ($id) {
-      $response = $this->authedClient()->getFlow($id, \Vouchsafe\OpenAPI\Client::FETCH_RESPONSE);
+      $response = $this->authedClient()->executeRawEndpoint(new \Vouchsafe\OpenAPI\Endpoint\GetFlow($id));
       return $this->decodeResponse($response);
     });
   }
@@ -239,7 +247,7 @@ final class VouchsafeClient
   public function listFlows()
   {
     return $this->withErrorHandling(function () {
-      $response = $this->authedClient()->listFlows(\Vouchsafe\OpenAPI\Client::FETCH_RESPONSE);
+      $response = $this->authedClient()->executeRawEndpoint(new \Vouchsafe\OpenAPI\Endpoint\ListFlows());
       return $this->decodeResponse($response);
     });
   }
@@ -248,7 +256,7 @@ final class VouchsafeClient
   {
     $artefactKey = isset($args['artefact_key']) ? (string) $args['artefact_key'] : '';
     return $this->withErrorHandling(function () use ($artefactKey) {
-      $response = $this->authedClient()->getArtefact($artefactKey, \Vouchsafe\OpenAPI\Client::FETCH_RESPONSE);
+      $response = $this->authedClient()->executeRawEndpoint(new \Vouchsafe\OpenAPI\Endpoint\GetArtefact($artefactKey));
       return $this->decodeResponse($response);
     });
   }
@@ -297,7 +305,7 @@ final class VouchsafeClient
         ['payload' => $payloadClassMap[$subType]]
       );
 
-      $response = $this->authedClient()->verifyEvisa($body, \Vouchsafe\OpenAPI\Client::FETCH_RESPONSE);
+      $response = $this->authedClient()->executeRawEndpoint(new \Vouchsafe\OpenAPI\Endpoint\VerifyEvisa($body));
       return $this->decodeResponse($response);
     });
   }

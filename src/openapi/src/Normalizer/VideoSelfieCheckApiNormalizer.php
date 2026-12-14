@@ -41,38 +41,43 @@ class VideoSelfieCheckApiNormalizer implements DenormalizerInterface, Normalizer
             $data['total_attempts'] = (float) $data['total_attempts'];
         }
         if (\array_key_exists('step', $data)) {
-            $object->setStep($data['step']);
+            $object->step = $data['step'];
         }
         if (\array_key_exists('outcome', $data)) {
-            $object->setOutcome($data['outcome']);
+            $object->outcome = $data['outcome'];
         }
         if (\array_key_exists('total_attempts', $data)) {
-            $object->setTotalAttempts($data['total_attempts']);
+            $object->totalAttempts = $data['total_attempts'];
         }
         if (\array_key_exists('artefacts', $data)) {
             $values = [];
             foreach ($data['artefacts'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \Vouchsafe\OpenAPI\Model\ArtefactApi::class, 'json', $context);
             }
-            $object->setArtefacts($values);
+            $object->artefacts = $values;
         }
         if (\array_key_exists('validations', $data)) {
-            $object->setValidations($this->denormalizer->denormalize($data['validations'], \Vouchsafe\OpenAPI\Model\VideoSelfieCheckApiValidations::class, 'json', $context));
+            $object->validations = $this->denormalizer->denormalize($data['validations'], \Vouchsafe\OpenAPI\Model\VideoSelfieCheckApiValidations::class, 'json', $context);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['step'] = $data->getStep();
-        $dataArray['outcome'] = $data->getOutcome();
-        $dataArray['total_attempts'] = $data->getTotalAttempts();
-        $values = [];
-        foreach ($data->getArtefacts() as $value) {
-            $values[] = $value === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($value, 'json', $context));
+        $dataArray['step'] = $data->step;
+        $dataArray['outcome'] = $data->outcome;
+        $dataArray['total_attempts'] = $data->totalAttempts;
+        $values = null;
+        if (null !== $data->artefacts) {
+            $values = [];
+            foreach ($data->artefacts as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
+            }
         }
         $dataArray['artefacts'] = $values;
-        $dataArray['validations'] = $data->getValidations() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getValidations(), 'json', $context));
+        $normalized_1 = $data->validations === null ? null : $this->normalizer->normalize($data->validations, 'json', $context);
+        $dataArray['validations'] = \is_iterable($normalized_1) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_1) : $normalized_1;
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

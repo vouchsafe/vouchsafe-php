@@ -38,7 +38,7 @@ class OnlineFootprintVerificationReportNormalizer implements DenormalizerInterfa
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('state', $data)) {
-            $object->setState($data['state']);
+            $object->state = $data['state'];
         }
         if (\array_key_exists('checks', $data)) {
             $value = $data['checks'];
@@ -47,19 +47,21 @@ class OnlineFootprintVerificationReportNormalizer implements DenormalizerInterfa
             } elseif (is_array($data['checks']) and \array_key_exists('PHONE_SCORE', $data['checks'])) {
                 $value = $this->denormalizer->denormalize($data['checks'], \Vouchsafe\OpenAPI\Model\OnlineFootprintChecksAnyOf::class, 'json', $context);
             }
-            $object->setChecks($value);
+            $object->checks = $value;
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['state'] = $data->getState();
-        $value = $data->getChecks();
-        if (is_object($data->getChecks())) {
-            $value = $data->getChecks() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getChecks(), 'json', $context));
-        } elseif (is_object($data->getChecks())) {
-            $value = $data->getChecks() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getChecks(), 'json', $context));
+        $dataArray['state'] = $data->state;
+        $value = $data->checks;
+        if (is_object($data->checks)) {
+            $normalized = $this->normalizer->normalize($data->checks, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
+        } elseif (is_object($data->checks)) {
+            $normalized_1 = $this->normalizer->normalize($data->checks, 'json', $context);
+            $value = \is_iterable($normalized_1) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         $dataArray['checks'] = $value;
         return $dataArray;

@@ -41,14 +41,14 @@ class EvisaConditionsFailedNormalizer implements DenormalizerInterface, Normaliz
             $data['extraction_success'] = (bool) $data['extraction_success'];
         }
         if (\array_key_exists('extraction_success', $data)) {
-            $object->setExtractionSuccess($data['extraction_success']);
+            $object->extractionSuccess = $data['extraction_success'];
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['extraction_success'] = $data->getExtractionSuccess();
+        $dataArray['extraction_success'] = $data->extractionSuccess;
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

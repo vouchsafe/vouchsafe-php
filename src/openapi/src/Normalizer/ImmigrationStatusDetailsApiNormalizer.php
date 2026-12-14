@@ -38,73 +38,73 @@ class ImmigrationStatusDetailsApiNormalizer implements DenormalizerInterface, No
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('first_name', $data) && $data['first_name'] !== null) {
-            $object->setFirstName($data['first_name']);
+            $object->firstName = $data['first_name'];
         }
-        elseif (\array_key_exists('first_name', $data) && $data['first_name'] === null) {
-            $object->setFirstName(null);
+        elseif (\array_key_exists('first_name', $data)) {
+            $object->firstName = null;
         }
         if (\array_key_exists('last_name', $data) && $data['last_name'] !== null) {
-            $object->setLastName($data['last_name']);
+            $object->lastName = $data['last_name'];
         }
-        elseif (\array_key_exists('last_name', $data) && $data['last_name'] === null) {
-            $object->setLastName(null);
+        elseif (\array_key_exists('last_name', $data)) {
+            $object->lastName = null;
         }
         if (\array_key_exists('date_of_birth', $data) && $data['date_of_birth'] !== null) {
-            $object->setDateOfBirth($data['date_of_birth']);
+            $object->dateOfBirth = $data['date_of_birth'];
         }
-        elseif (\array_key_exists('date_of_birth', $data) && $data['date_of_birth'] === null) {
-            $object->setDateOfBirth(null);
+        elseif (\array_key_exists('date_of_birth', $data)) {
+            $object->dateOfBirth = null;
         }
         if (\array_key_exists('share_code', $data) && $data['share_code'] !== null) {
-            $object->setShareCode($data['share_code']);
+            $object->shareCode = $data['share_code'];
         }
-        elseif (\array_key_exists('share_code', $data) && $data['share_code'] === null) {
-            $object->setShareCode(null);
+        elseif (\array_key_exists('share_code', $data)) {
+            $object->shareCode = null;
         }
         if (\array_key_exists('reference_number', $data) && $data['reference_number'] !== null) {
-            $object->setReferenceNumber($data['reference_number']);
+            $object->referenceNumber = $data['reference_number'];
         }
-        elseif (\array_key_exists('reference_number', $data) && $data['reference_number'] === null) {
-            $object->setReferenceNumber(null);
+        elseif (\array_key_exists('reference_number', $data)) {
+            $object->referenceNumber = null;
         }
         if (\array_key_exists('immigration_status', $data) && $data['immigration_status'] !== null) {
-            $object->setImmigrationStatus($data['immigration_status']);
+            $object->immigrationStatus = $data['immigration_status'];
         }
-        elseif (\array_key_exists('immigration_status', $data) && $data['immigration_status'] === null) {
-            $object->setImmigrationStatus(null);
+        elseif (\array_key_exists('immigration_status', $data)) {
+            $object->immigrationStatus = null;
         }
         if (\array_key_exists('nationality', $data) && $data['nationality'] !== null) {
-            $object->setNationality($data['nationality']);
+            $object->nationality = $data['nationality'];
         }
-        elseif (\array_key_exists('nationality', $data) && $data['nationality'] === null) {
-            $object->setNationality(null);
+        elseif (\array_key_exists('nationality', $data)) {
+            $object->nationality = null;
         }
         if (\array_key_exists('expiration_date', $data) && $data['expiration_date'] !== null) {
-            $object->setExpirationDate($data['expiration_date']);
+            $object->expirationDate = $data['expiration_date'];
         }
-        elseif (\array_key_exists('expiration_date', $data) && $data['expiration_date'] === null) {
-            $object->setExpirationDate(null);
+        elseif (\array_key_exists('expiration_date', $data)) {
+            $object->expirationDate = null;
         }
         if (\array_key_exists('issue_date', $data) && $data['issue_date'] !== null) {
-            $object->setIssueDate($data['issue_date']);
+            $object->issueDate = $data['issue_date'];
         }
-        elseif (\array_key_exists('issue_date', $data) && $data['issue_date'] === null) {
-            $object->setIssueDate(null);
+        elseif (\array_key_exists('issue_date', $data)) {
+            $object->issueDate = null;
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['first_name'] = $data->getFirstName();
-        $dataArray['last_name'] = $data->getLastName();
-        $dataArray['date_of_birth'] = $data->getDateOfBirth();
-        $dataArray['share_code'] = $data->getShareCode();
-        $dataArray['reference_number'] = $data->getReferenceNumber();
-        $dataArray['immigration_status'] = $data->getImmigrationStatus();
-        $dataArray['nationality'] = $data->getNationality();
-        $dataArray['expiration_date'] = $data->getExpirationDate();
-        $dataArray['issue_date'] = $data->getIssueDate();
+        $dataArray['first_name'] = $data->firstName;
+        $dataArray['last_name'] = $data->lastName;
+        $dataArray['date_of_birth'] = $data->dateOfBirth;
+        $dataArray['share_code'] = $data->shareCode;
+        $dataArray['reference_number'] = $data->referenceNumber;
+        $dataArray['immigration_status'] = $data->immigrationStatus;
+        $dataArray['nationality'] = $data->nationality;
+        $dataArray['expiration_date'] = $data->expirationDate;
+        $dataArray['issue_date'] = $data->issueDate;
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

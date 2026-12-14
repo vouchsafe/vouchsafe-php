@@ -38,23 +38,23 @@ class ArtefactApiNormalizer implements DenormalizerInterface, NormalizerInterfac
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('role', $data)) {
-            $object->setRole($data['role']);
+            $object->role = $data['role'];
         }
         if (\array_key_exists('key', $data)) {
-            $object->setKey($data['key']);
+            $object->key = $data['key'];
         }
         if (\array_key_exists('mime_type', $data)) {
-            $object->setMimeType($data['mime_type']);
+            $object->mimeType = $data['mime_type'];
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['role'] = $data->getRole();
-        $dataArray['key'] = $data->getKey();
-        if ($data->isInitialized('mimeType') && null !== $data->getMimeType()) {
-            $dataArray['mime_type'] = $data->getMimeType();
+        $dataArray['role'] = $data->role;
+        $dataArray['key'] = $data->key;
+        if (array_key_exists('mimeType', get_object_vars($data)) && null !== ($data->mimeType ?? null)) {
+            $dataArray['mime_type'] = $data->mimeType;
         }
         return $dataArray;
     }

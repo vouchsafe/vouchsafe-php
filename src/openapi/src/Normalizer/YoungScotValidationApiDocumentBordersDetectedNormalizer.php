@@ -41,15 +41,15 @@ class YoungScotValidationApiDocumentBordersDetectedNormalizer implements Denorma
             $data['score'] = (float) $data['score'];
         }
         if (\array_key_exists('score', $data) && $data['score'] !== null) {
-            $object->setScore($data['score']);
+            $object->score = $data['score'];
             unset($data['score']);
         }
-        elseif (\array_key_exists('score', $data) && $data['score'] === null) {
-            $object->setScore(null);
+        elseif (\array_key_exists('score', $data)) {
+            $object->score = null;
             unset($data['score']);
         }
         if (\array_key_exists('status', $data)) {
-            $object->setStatus($data['status']);
+            $object->status = $data['status'];
             unset($data['status']);
         }
         foreach ($data as $key => $value) {
@@ -62,8 +62,8 @@ class YoungScotValidationApiDocumentBordersDetectedNormalizer implements Denorma
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['score'] = $data->getScore();
-        $dataArray['status'] = $data->getStatus();
+        $dataArray['score'] = $data->score;
+        $dataArray['status'] = $data->status;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;

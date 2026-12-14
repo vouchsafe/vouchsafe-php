@@ -38,7 +38,7 @@ class VerifyEmailCheckApiValidationsNormalizer implements DenormalizerInterface,
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('email_verified', $data)) {
-            $object->setEmailVerified($this->denormalizer->denormalize($data['email_verified'], \Vouchsafe\OpenAPI\Model\VerifyEmailCheckApiValidationsEmailVerified::class, 'json', $context));
+            $object->emailVerified = $this->denormalizer->denormalize($data['email_verified'], \Vouchsafe\OpenAPI\Model\VerifyEmailCheckApiValidationsEmailVerified::class, 'json', $context);
             unset($data['email_verified']);
         }
         foreach ($data as $key => $value) {
@@ -51,8 +51,9 @@ class VerifyEmailCheckApiValidationsNormalizer implements DenormalizerInterface,
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('emailVerified') && null !== $data->getEmailVerified()) {
-            $dataArray['email_verified'] = $data->getEmailVerified() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getEmailVerified(), 'json', $context));
+        if (array_key_exists('emailVerified', get_object_vars($data)) && null !== ($data->emailVerified ?? null)) {
+            $normalized = $this->normalizer->normalize($data->emailVerified, 'json', $context);
+            $dataArray['email_verified'] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
         }
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

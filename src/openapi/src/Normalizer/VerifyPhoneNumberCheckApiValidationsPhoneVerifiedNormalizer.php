@@ -38,11 +38,11 @@ class VerifyPhoneNumberCheckApiValidationsPhoneVerifiedNormalizer implements Den
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('verified_at', $data)) {
-            $object->setVerifiedAt($data['verified_at']);
+            $object->verifiedAt = $data['verified_at'];
             unset($data['verified_at']);
         }
         if (\array_key_exists('status', $data)) {
-            $object->setStatus($data['status']);
+            $object->status = $data['status'];
             unset($data['status']);
         }
         foreach ($data as $key => $value) {
@@ -55,8 +55,8 @@ class VerifyPhoneNumberCheckApiValidationsPhoneVerifiedNormalizer implements Den
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['verified_at'] = $data->getVerifiedAt();
-        $dataArray['status'] = $data->getStatus();
+        $dataArray['verified_at'] = $data->verifiedAt;
+        $dataArray['status'] = $data->status;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;

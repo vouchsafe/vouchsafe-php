@@ -38,28 +38,29 @@ class ReviewUserCheckApiNormalizer implements DenormalizerInterface, NormalizerI
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('step', $data)) {
-            $object->setStep($data['step']);
+            $object->step = $data['step'];
         }
         if (\array_key_exists('outcome', $data)) {
-            $object->setOutcome($data['outcome']);
+            $object->outcome = $data['outcome'];
         }
         if (\array_key_exists('reason', $data)) {
-            $object->setReason($data['reason']);
+            $object->reason = $data['reason'];
         }
         if (\array_key_exists('validations', $data)) {
-            $object->setValidations($this->denormalizer->denormalize($data['validations'], \Vouchsafe\OpenAPI\Model\ReviewUserCheckApiValidations::class, 'json', $context));
+            $object->validations = $this->denormalizer->denormalize($data['validations'], \Vouchsafe\OpenAPI\Model\ReviewUserCheckApiValidations::class, 'json', $context);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['step'] = $data->getStep();
-        $dataArray['outcome'] = $data->getOutcome();
-        if ($data->isInitialized('reason') && null !== $data->getReason()) {
-            $dataArray['reason'] = $data->getReason();
+        $dataArray['step'] = $data->step;
+        $dataArray['outcome'] = $data->outcome;
+        if (array_key_exists('reason', get_object_vars($data)) && null !== ($data->reason ?? null)) {
+            $dataArray['reason'] = $data->reason;
         }
-        $dataArray['validations'] = $data->getValidations() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getValidations(), 'json', $context));
+        $normalized = $data->validations === null ? null : $this->normalizer->normalize($data->validations, 'json', $context);
+        $dataArray['validations'] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

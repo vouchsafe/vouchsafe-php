@@ -41,26 +41,26 @@ class EvisaArtefactNormalizer implements DenormalizerInterface, NormalizerInterf
             $data['expires_in_seconds'] = (float) $data['expires_in_seconds'];
         }
         if (\array_key_exists('role', $data)) {
-            $object->setRole($data['role']);
+            $object->role = $data['role'];
         }
         if (\array_key_exists('download_url', $data)) {
-            $object->setDownloadUrl($data['download_url']);
+            $object->downloadUrl = $data['download_url'];
         }
         if (\array_key_exists('expires_at', $data)) {
-            $object->setExpiresAt($data['expires_at']);
+            $object->expiresAt = $data['expires_at'];
         }
         if (\array_key_exists('expires_in_seconds', $data)) {
-            $object->setExpiresInSeconds($data['expires_in_seconds']);
+            $object->expiresInSeconds = $data['expires_in_seconds'];
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['role'] = $data->getRole();
-        $dataArray['download_url'] = $data->getDownloadUrl();
-        $dataArray['expires_at'] = $data->getExpiresAt();
-        $dataArray['expires_in_seconds'] = $data->getExpiresInSeconds();
+        $dataArray['role'] = $data->role;
+        $dataArray['download_url'] = $data->downloadUrl;
+        $dataArray['expires_at'] = $data->expiresAt;
+        $dataArray['expires_in_seconds'] = $data->expiresInSeconds;
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

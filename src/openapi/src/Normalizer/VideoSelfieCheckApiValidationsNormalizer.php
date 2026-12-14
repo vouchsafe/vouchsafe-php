@@ -38,15 +38,15 @@ class VideoSelfieCheckApiValidationsNormalizer implements DenormalizerInterface,
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('face_match', $data)) {
-            $object->setFaceMatch($this->denormalizer->denormalize($data['face_match'], \Vouchsafe\OpenAPI\Model\VideoSelfieCheckApiValidationsFaceMatch::class, 'json', $context));
+            $object->faceMatch = $this->denormalizer->denormalize($data['face_match'], \Vouchsafe\OpenAPI\Model\VideoSelfieCheckApiValidationsFaceMatch::class, 'json', $context);
             unset($data['face_match']);
         }
         if (\array_key_exists('referee_dissimilarity_check', $data)) {
-            $object->setRefereeDissimilarityCheck($this->denormalizer->denormalize($data['referee_dissimilarity_check'], \Vouchsafe\OpenAPI\Model\VideoSelfieCheckApiValidationsRefereeDissimilarityCheck::class, 'json', $context));
+            $object->refereeDissimilarityCheck = $this->denormalizer->denormalize($data['referee_dissimilarity_check'], \Vouchsafe\OpenAPI\Model\VideoSelfieCheckApiValidationsRefereeDissimilarityCheck::class, 'json', $context);
             unset($data['referee_dissimilarity_check']);
         }
         if (\array_key_exists('liveness_check', $data)) {
-            $object->setLivenessCheck($this->denormalizer->denormalize($data['liveness_check'], \Vouchsafe\OpenAPI\Model\VideoSelfieCheckApiValidationsLivenessCheck::class, 'json', $context));
+            $object->livenessCheck = $this->denormalizer->denormalize($data['liveness_check'], \Vouchsafe\OpenAPI\Model\VideoSelfieCheckApiValidationsLivenessCheck::class, 'json', $context);
             unset($data['liveness_check']);
         }
         foreach ($data as $key => $value) {
@@ -59,14 +59,17 @@ class VideoSelfieCheckApiValidationsNormalizer implements DenormalizerInterface,
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('faceMatch') && null !== $data->getFaceMatch()) {
-            $dataArray['face_match'] = $data->getFaceMatch() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getFaceMatch(), 'json', $context));
+        if (array_key_exists('faceMatch', get_object_vars($data)) && null !== ($data->faceMatch ?? null)) {
+            $normalized = $this->normalizer->normalize($data->faceMatch, 'json', $context);
+            $dataArray['face_match'] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('refereeDissimilarityCheck') && null !== $data->getRefereeDissimilarityCheck()) {
-            $dataArray['referee_dissimilarity_check'] = $data->getRefereeDissimilarityCheck() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getRefereeDissimilarityCheck(), 'json', $context));
+        if (array_key_exists('refereeDissimilarityCheck', get_object_vars($data)) && null !== ($data->refereeDissimilarityCheck ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->refereeDissimilarityCheck, 'json', $context);
+            $dataArray['referee_dissimilarity_check'] = \is_iterable($normalized_1) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        if ($data->isInitialized('livenessCheck') && null !== $data->getLivenessCheck()) {
-            $dataArray['liveness_check'] = $data->getLivenessCheck() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getLivenessCheck(), 'json', $context));
+        if (array_key_exists('livenessCheck', get_object_vars($data)) && null !== ($data->livenessCheck ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->livenessCheck, 'json', $context);
+            $dataArray['liveness_check'] = \is_iterable($normalized_2) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

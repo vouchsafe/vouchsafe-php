@@ -6,12 +6,9 @@ class ListAccounts extends \Vouchsafe\OpenAPI\Runtime\Client\BaseEndpoint implem
 {
     /**
      * List monitored accounts.
-     *
      * Returns accounts that have ongoing AML/sanctions monitoring enabled,
      * with summary info including current alert status.
-     *
      * Use cursor-based pagination to iterate through results.
-     *
      * > This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
      * @param array{
      *    "status"?: string, //Filter by alert status
@@ -31,7 +28,7 @@ class ListAccounts extends \Vouchsafe\OpenAPI\Runtime\Client\BaseEndpoint implem
     {
         return '/alerts/accounts';
     }
-    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
+    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         return [[], null];
     }
@@ -54,25 +51,35 @@ class ListAccounts extends \Vouchsafe\OpenAPI\Runtime\Client\BaseEndpoint implem
      *
      * @throws \Vouchsafe\OpenAPI\Exception\ListAccountsUnauthorizedException
      * @throws \Vouchsafe\OpenAPI\Exception\ListAccountsForbiddenException
+     * @throws \Vouchsafe\OpenAPI\Exception\BadResponseException
      *
-     * @return null|\Vouchsafe\OpenAPI\Model\ListAlertAccountsResponse
+     * @return \Vouchsafe\OpenAPI\Model\ListAlertAccountsResponse
      */
-    protected function transformResponseBody(\Psr\Http\Message\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
+    protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
         $status = $response->getStatusCode();
-        $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+        $body = $response->getContent(false);
+        if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             return $serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\ListAlertAccountsResponse', 'json');
         }
-        if (is_null($contentType) === false && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+        if ($contentType !== null && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \Vouchsafe\OpenAPI\Exception\ListAccountsUnauthorizedException($serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
         }
-        if (is_null($contentType) === false && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+        if ($contentType !== null && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \Vouchsafe\OpenAPI\Exception\ListAccountsForbiddenException($serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
         }
+        throw new \Vouchsafe\OpenAPI\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
         return ['bearerAuth'];
+    }
+    public function getFetchMode(): string
+    {
+        return \Jane\Component\OpenApiRuntime\Client\FetchMode::Lazy->value;
+    }
+    public function getTargetClass(): ?string
+    {
+        return \Vouchsafe\OpenAPI\Model\ListAlertAccountsResponse::class;
     }
 }

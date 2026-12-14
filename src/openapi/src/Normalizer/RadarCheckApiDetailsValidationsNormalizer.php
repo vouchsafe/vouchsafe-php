@@ -38,15 +38,15 @@ class RadarCheckApiDetailsValidationsNormalizer implements DenormalizerInterface
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('not_disposable_email', $data)) {
-            $object->setNotDisposableEmail($this->denormalizer->denormalize($data['not_disposable_email'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context));
+            $object->notDisposableEmail = $this->denormalizer->denormalize($data['not_disposable_email'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context);
             unset($data['not_disposable_email']);
         }
         if (\array_key_exists('no_known_fraudster_match', $data)) {
-            $object->setNoKnownFraudsterMatch($this->denormalizer->denormalize($data['no_known_fraudster_match'], \Vouchsafe\OpenAPI\Model\RadarCheckApiDetailsValidationsNoKnownFraudsterMatch::class, 'json', $context));
+            $object->noKnownFraudsterMatch = $this->denormalizer->denormalize($data['no_known_fraudster_match'], \Vouchsafe\OpenAPI\Model\RadarCheckApiDetailsValidationsNoKnownFraudsterMatch::class, 'json', $context);
             unset($data['no_known_fraudster_match']);
         }
         if (\array_key_exists('normal_velocity_detected', $data)) {
-            $object->setNormalVelocityDetected($this->denormalizer->denormalize($data['normal_velocity_detected'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context));
+            $object->normalVelocityDetected = $this->denormalizer->denormalize($data['normal_velocity_detected'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context);
             unset($data['normal_velocity_detected']);
         }
         foreach ($data as $key => $value) {
@@ -59,11 +59,14 @@ class RadarCheckApiDetailsValidationsNormalizer implements DenormalizerInterface
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('notDisposableEmail') && null !== $data->getNotDisposableEmail()) {
-            $dataArray['not_disposable_email'] = $data->getNotDisposableEmail() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getNotDisposableEmail(), 'json', $context));
+        if (array_key_exists('notDisposableEmail', get_object_vars($data)) && null !== ($data->notDisposableEmail ?? null)) {
+            $normalized = $this->normalizer->normalize($data->notDisposableEmail, 'json', $context);
+            $dataArray['not_disposable_email'] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
         }
-        $dataArray['no_known_fraudster_match'] = $data->getNoKnownFraudsterMatch() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getNoKnownFraudsterMatch(), 'json', $context));
-        $dataArray['normal_velocity_detected'] = $data->getNormalVelocityDetected() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getNormalVelocityDetected(), 'json', $context));
+        $normalized_1 = $data->noKnownFraudsterMatch === null ? null : $this->normalizer->normalize($data->noKnownFraudsterMatch, 'json', $context);
+        $dataArray['no_known_fraudster_match'] = \is_iterable($normalized_1) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_1) : $normalized_1;
+        $normalized_2 = $data->normalVelocityDetected === null ? null : $this->normalizer->normalize($data->normalVelocityDetected, 'json', $context);
+        $dataArray['normal_velocity_detected'] = \is_iterable($normalized_2) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_2) : $normalized_2;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;

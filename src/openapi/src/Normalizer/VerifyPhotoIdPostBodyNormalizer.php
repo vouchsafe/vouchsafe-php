@@ -38,23 +38,23 @@ class VerifyPhotoIdPostBodyNormalizer implements DenormalizerInterface, Normaliz
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('sub_type', $data)) {
-            $object->setSubType($data['sub_type']);
+            $object->subType = $data['sub_type'];
             unset($data['sub_type']);
         }
         if (\array_key_exists('front', $data)) {
-            $object->setFront($data['front']);
+            $object->front = $data['front'];
             unset($data['front']);
         }
         if (\array_key_exists('back', $data)) {
-            $object->setBack($data['back']);
+            $object->back = $data['back'];
             unset($data['back']);
         }
         if (\array_key_exists('country_code', $data)) {
-            $object->setCountryCode($data['country_code']);
+            $object->countryCode = $data['country_code'];
             unset($data['country_code']);
         }
         if (\array_key_exists('face_scan', $data)) {
-            $object->setFaceScan($data['face_scan']);
+            $object->faceScan = $data['face_scan'];
             unset($data['face_scan']);
         }
         foreach ($data as $key => $value) {
@@ -67,16 +67,16 @@ class VerifyPhotoIdPostBodyNormalizer implements DenormalizerInterface, Normaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['sub_type'] = $data->getSubType();
-        $dataArray['front'] = $data->getFront();
-        if ($data->isInitialized('back') && null !== $data->getBack()) {
-            $dataArray['back'] = $data->getBack();
+        $dataArray['sub_type'] = $data->subType;
+        $dataArray['front'] = $data->front;
+        if (array_key_exists('back', get_object_vars($data)) && null !== ($data->back ?? null)) {
+            $dataArray['back'] = $data->back;
         }
-        if ($data->isInitialized('countryCode') && null !== $data->getCountryCode()) {
-            $dataArray['country_code'] = $data->getCountryCode();
+        if (array_key_exists('countryCode', get_object_vars($data)) && null !== ($data->countryCode ?? null)) {
+            $dataArray['country_code'] = $data->countryCode;
         }
-        if ($data->isInitialized('faceScan') && null !== $data->getFaceScan()) {
-            $dataArray['face_scan'] = $data->getFaceScan();
+        if (array_key_exists('faceScan', get_object_vars($data)) && null !== ($data->faceScan ?? null)) {
+            $dataArray['face_scan'] = $data->faceScan;
         }
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

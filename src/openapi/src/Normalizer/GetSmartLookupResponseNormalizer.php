@@ -41,120 +41,128 @@ class GetSmartLookupResponseNormalizer implements DenormalizerInterface, Normali
             $data['billable'] = (bool) $data['billable'];
         }
         if (\array_key_exists('id', $data)) {
-            $object->setId($data['id']);
+            $object->id = $data['id'];
         }
         if (\array_key_exists('team_id', $data)) {
-            $object->setTeamId($data['team_id']);
+            $object->teamId = $data['team_id'];
         }
         if (\array_key_exists('checks', $data)) {
             $values = [];
             foreach ($data['checks'] as $value) {
                 $values[] = $value;
             }
-            $object->setChecks($values);
+            $object->checks = $values;
         }
         if (\array_key_exists('first_name', $data) && $data['first_name'] !== null) {
-            $object->setFirstName($data['first_name']);
+            $object->firstName = $data['first_name'];
         }
-        elseif (\array_key_exists('first_name', $data) && $data['first_name'] === null) {
-            $object->setFirstName(null);
+        elseif (\array_key_exists('first_name', $data)) {
+            $object->firstName = null;
         }
         if (\array_key_exists('last_name', $data) && $data['last_name'] !== null) {
-            $object->setLastName($data['last_name']);
+            $object->lastName = $data['last_name'];
         }
-        elseif (\array_key_exists('last_name', $data) && $data['last_name'] === null) {
-            $object->setLastName(null);
+        elseif (\array_key_exists('last_name', $data)) {
+            $object->lastName = null;
         }
         if (\array_key_exists('first_line_of_address', $data) && $data['first_line_of_address'] !== null) {
-            $object->setFirstLineOfAddress($data['first_line_of_address']);
+            $object->firstLineOfAddress = $data['first_line_of_address'];
         }
-        elseif (\array_key_exists('first_line_of_address', $data) && $data['first_line_of_address'] === null) {
-            $object->setFirstLineOfAddress(null);
+        elseif (\array_key_exists('first_line_of_address', $data)) {
+            $object->firstLineOfAddress = null;
         }
         if (\array_key_exists('postcode', $data) && $data['postcode'] !== null) {
-            $object->setPostcode($data['postcode']);
+            $object->postcode = $data['postcode'];
         }
-        elseif (\array_key_exists('postcode', $data) && $data['postcode'] === null) {
-            $object->setPostcode(null);
+        elseif (\array_key_exists('postcode', $data)) {
+            $object->postcode = null;
         }
         if (\array_key_exists('address', $data) && $data['address'] !== null) {
-            $object->setAddress($this->denormalizer->denormalize($data['address'], \Vouchsafe\OpenAPI\Model\GetSmartLookupResponseAddress::class, 'json', $context));
+            $object->address = $this->denormalizer->denormalize($data['address'], \Vouchsafe\OpenAPI\Model\GetSmartLookupResponseAddress::class, 'json', $context);
         }
-        elseif (\array_key_exists('address', $data) && $data['address'] === null) {
-            $object->setAddress(null);
+        elseif (\array_key_exists('address', $data)) {
+            $object->address = null;
         }
         if (\array_key_exists('date_of_birth', $data)) {
-            $object->setDateOfBirth($data['date_of_birth']);
+            $object->dateOfBirth = $data['date_of_birth'];
         }
         if (\array_key_exists('email', $data)) {
-            $object->setEmail($data['email']);
+            $object->email = $data['email'];
         }
         if (\array_key_exists('phone', $data)) {
-            $object->setPhone($data['phone']);
+            $object->phone = $data['phone'];
         }
         if (\array_key_exists('credit_bureau_verification_report', $data)) {
-            $object->setCreditBureauVerificationReport($this->denormalizer->denormalize($data['credit_bureau_verification_report'], \Vouchsafe\OpenAPI\Model\CreditBureauVerificationReport::class, 'json', $context));
+            $object->creditBureauVerificationReport = $this->denormalizer->denormalize($data['credit_bureau_verification_report'], \Vouchsafe\OpenAPI\Model\CreditBureauVerificationReport::class, 'json', $context);
         }
         if (\array_key_exists('online_footprint_verification_report', $data)) {
-            $object->setOnlineFootprintVerificationReport($this->denormalizer->denormalize($data['online_footprint_verification_report'], \Vouchsafe\OpenAPI\Model\OnlineFootprintVerificationReport::class, 'json', $context));
+            $object->onlineFootprintVerificationReport = $this->denormalizer->denormalize($data['online_footprint_verification_report'], \Vouchsafe\OpenAPI\Model\OnlineFootprintVerificationReport::class, 'json', $context);
         }
         if (\array_key_exists('aml_verification_report', $data)) {
-            $object->setAmlVerificationReport($this->denormalizer->denormalize($data['aml_verification_report'], \Vouchsafe\OpenAPI\Model\AmlVerificationReport::class, 'json', $context));
+            $object->amlVerificationReport = $this->denormalizer->denormalize($data['aml_verification_report'], \Vouchsafe\OpenAPI\Model\AmlVerificationReport::class, 'json', $context);
         }
         if (\array_key_exists('billable', $data)) {
-            $object->setBillable($data['billable']);
+            $object->billable = $data['billable'];
         }
         if (\array_key_exists('metadata', $data)) {
-            $object->setMetadata($this->denormalizer->denormalize($data['metadata'], \Vouchsafe\OpenAPI\Model\SmartLookupMetadataApi::class, 'json', $context));
+            $object->metadata = $this->denormalizer->denormalize($data['metadata'], \Vouchsafe\OpenAPI\Model\SmartLookupMetadataApi::class, 'json', $context);
         }
         if (\array_key_exists('alerts_enabled_at', $data) && $data['alerts_enabled_at'] !== null) {
-            $object->setAlertsEnabledAt($data['alerts_enabled_at']);
+            $object->alertsEnabledAt = $data['alerts_enabled_at'];
         }
-        elseif (\array_key_exists('alerts_enabled_at', $data) && $data['alerts_enabled_at'] === null) {
-            $object->setAlertsEnabledAt(null);
+        elseif (\array_key_exists('alerts_enabled_at', $data)) {
+            $object->alertsEnabledAt = null;
         }
         if (\array_key_exists('created_at', $data)) {
-            $object->setCreatedAt($data['created_at']);
+            $object->createdAt = $data['created_at'];
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['id'] = $data->getId();
-        $dataArray['team_id'] = $data->getTeamId();
-        $values = [];
-        foreach ($data->getChecks() as $value) {
-            $values[] = $value;
+        $dataArray['id'] = $data->id;
+        $dataArray['team_id'] = $data->teamId;
+        $values = null;
+        if (null !== $data->checks) {
+            $values = [];
+            foreach ($data->checks as $value) {
+                $values[] = $value;
+            }
         }
         $dataArray['checks'] = $values;
-        $dataArray['first_name'] = $data->getFirstName();
-        $dataArray['last_name'] = $data->getLastName();
-        $dataArray['first_line_of_address'] = $data->getFirstLineOfAddress();
-        $dataArray['postcode'] = $data->getPostcode();
-        $dataArray['address'] = $data->getAddress() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getAddress(), 'json', $context));
-        if ($data->isInitialized('dateOfBirth') && null !== $data->getDateOfBirth()) {
-            $dataArray['date_of_birth'] = $data->getDateOfBirth();
+        $dataArray['first_name'] = $data->firstName;
+        $dataArray['last_name'] = $data->lastName;
+        $dataArray['first_line_of_address'] = $data->firstLineOfAddress;
+        $dataArray['postcode'] = $data->postcode;
+        $normalized = $data->address === null ? null : $this->normalizer->normalize($data->address, 'json', $context);
+        $dataArray['address'] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
+        if (array_key_exists('dateOfBirth', get_object_vars($data)) && null !== ($data->dateOfBirth ?? null)) {
+            $dataArray['date_of_birth'] = $data->dateOfBirth;
         }
-        if ($data->isInitialized('email') && null !== $data->getEmail()) {
-            $dataArray['email'] = $data->getEmail();
+        if (array_key_exists('email', get_object_vars($data)) && null !== ($data->email ?? null)) {
+            $dataArray['email'] = $data->email;
         }
-        if ($data->isInitialized('phone') && null !== $data->getPhone()) {
-            $dataArray['phone'] = $data->getPhone();
+        if (array_key_exists('phone', get_object_vars($data)) && null !== ($data->phone ?? null)) {
+            $dataArray['phone'] = $data->phone;
         }
-        if ($data->isInitialized('creditBureauVerificationReport') && null !== $data->getCreditBureauVerificationReport()) {
-            $dataArray['credit_bureau_verification_report'] = $data->getCreditBureauVerificationReport() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getCreditBureauVerificationReport(), 'json', $context));
+        if (array_key_exists('creditBureauVerificationReport', get_object_vars($data)) && null !== ($data->creditBureauVerificationReport ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->creditBureauVerificationReport, 'json', $context);
+            $dataArray['credit_bureau_verification_report'] = \is_iterable($normalized_1) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        if ($data->isInitialized('onlineFootprintVerificationReport') && null !== $data->getOnlineFootprintVerificationReport()) {
-            $dataArray['online_footprint_verification_report'] = $data->getOnlineFootprintVerificationReport() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getOnlineFootprintVerificationReport(), 'json', $context));
+        if (array_key_exists('onlineFootprintVerificationReport', get_object_vars($data)) && null !== ($data->onlineFootprintVerificationReport ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->onlineFootprintVerificationReport, 'json', $context);
+            $dataArray['online_footprint_verification_report'] = \is_iterable($normalized_2) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
-        if ($data->isInitialized('amlVerificationReport') && null !== $data->getAmlVerificationReport()) {
-            $dataArray['aml_verification_report'] = $data->getAmlVerificationReport() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getAmlVerificationReport(), 'json', $context));
+        if (array_key_exists('amlVerificationReport', get_object_vars($data)) && null !== ($data->amlVerificationReport ?? null)) {
+            $normalized_3 = $this->normalizer->normalize($data->amlVerificationReport, 'json', $context);
+            $dataArray['aml_verification_report'] = \is_iterable($normalized_3) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
-        $dataArray['billable'] = $data->getBillable();
-        $dataArray['metadata'] = $data->getMetadata() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getMetadata(), 'json', $context));
-        $dataArray['alerts_enabled_at'] = $data->getAlertsEnabledAt();
-        $dataArray['created_at'] = $data->getCreatedAt();
+        $dataArray['billable'] = $data->billable;
+        $normalized_4 = $data->metadata === null ? null : $this->normalizer->normalize($data->metadata, 'json', $context);
+        $dataArray['metadata'] = \is_iterable($normalized_4) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_4) : $normalized_4;
+        $dataArray['alerts_enabled_at'] = $data->alertsEnabledAt;
+        $dataArray['created_at'] = $data->createdAt;
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

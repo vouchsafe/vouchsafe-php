@@ -41,77 +41,82 @@ class SmartLookupInputNormalizer implements DenormalizerInterface, NormalizerInt
             $data['alerts_enabled'] = (bool) $data['alerts_enabled'];
         }
         if (\array_key_exists('first_name', $data)) {
-            $object->setFirstName($data['first_name']);
+            $object->firstName = $data['first_name'];
         }
         if (\array_key_exists('last_name', $data)) {
-            $object->setLastName($data['last_name']);
+            $object->lastName = $data['last_name'];
         }
         if (\array_key_exists('checks', $data)) {
             $values = [];
             foreach ($data['checks'] as $value) {
                 $values[] = $value;
             }
-            $object->setChecks($values);
+            $object->checks = $values;
         }
         if (\array_key_exists('address', $data)) {
-            $object->setAddress($this->denormalizer->denormalize($data['address'], \Vouchsafe\OpenAPI\Model\AddressInput::class, 'json', $context));
+            $object->address = $this->denormalizer->denormalize($data['address'], \Vouchsafe\OpenAPI\Model\AddressInput::class, 'json', $context);
         }
         if (\array_key_exists('first_line_of_address', $data)) {
-            $object->setFirstLineOfAddress($data['first_line_of_address']);
+            $object->firstLineOfAddress = $data['first_line_of_address'];
         }
         if (\array_key_exists('postcode', $data)) {
-            $object->setPostcode($data['postcode']);
+            $object->postcode = $data['postcode'];
         }
         if (\array_key_exists('email', $data)) {
-            $object->setEmail($data['email']);
+            $object->email = $data['email'];
         }
         if (\array_key_exists('phone', $data)) {
-            $object->setPhone($data['phone']);
+            $object->phone = $data['phone'];
         }
         if (\array_key_exists('date_of_birth', $data)) {
-            $object->setDateOfBirth($data['date_of_birth']);
+            $object->dateOfBirth = $data['date_of_birth'];
         }
         if (\array_key_exists('thresholds', $data)) {
-            $object->setThresholds($this->denormalizer->denormalize($data['thresholds'], \Vouchsafe\OpenAPI\Model\SmartLookupInputThresholds::class, 'json', $context));
+            $object->thresholds = $this->denormalizer->denormalize($data['thresholds'], \Vouchsafe\OpenAPI\Model\SmartLookupInputThresholds::class, 'json', $context);
         }
         if (\array_key_exists('alerts_enabled', $data)) {
-            $object->setAlertsEnabled($data['alerts_enabled']);
+            $object->alertsEnabled = $data['alerts_enabled'];
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['first_name'] = $data->getFirstName();
-        $dataArray['last_name'] = $data->getLastName();
-        $values = [];
-        foreach ($data->getChecks() as $value) {
-            $values[] = $value;
+        $dataArray['first_name'] = $data->firstName;
+        $dataArray['last_name'] = $data->lastName;
+        $values = null;
+        if (null !== $data->checks) {
+            $values = [];
+            foreach ($data->checks as $value) {
+                $values[] = $value;
+            }
         }
         $dataArray['checks'] = $values;
-        if ($data->isInitialized('address') && null !== $data->getAddress()) {
-            $dataArray['address'] = $data->getAddress() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getAddress(), 'json', $context));
+        if (array_key_exists('address', get_object_vars($data)) && null !== ($data->address ?? null)) {
+            $normalized = $this->normalizer->normalize($data->address, 'json', $context);
+            $dataArray['address'] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('firstLineOfAddress') && null !== $data->getFirstLineOfAddress()) {
-            $dataArray['first_line_of_address'] = $data->getFirstLineOfAddress();
+        if (array_key_exists('firstLineOfAddress', get_object_vars($data)) && null !== ($data->firstLineOfAddress ?? null)) {
+            $dataArray['first_line_of_address'] = $data->firstLineOfAddress;
         }
-        if ($data->isInitialized('postcode') && null !== $data->getPostcode()) {
-            $dataArray['postcode'] = $data->getPostcode();
+        if (array_key_exists('postcode', get_object_vars($data)) && null !== ($data->postcode ?? null)) {
+            $dataArray['postcode'] = $data->postcode;
         }
-        if ($data->isInitialized('email') && null !== $data->getEmail()) {
-            $dataArray['email'] = $data->getEmail();
+        if (array_key_exists('email', get_object_vars($data)) && null !== ($data->email ?? null)) {
+            $dataArray['email'] = $data->email;
         }
-        if ($data->isInitialized('phone') && null !== $data->getPhone()) {
-            $dataArray['phone'] = $data->getPhone();
+        if (array_key_exists('phone', get_object_vars($data)) && null !== ($data->phone ?? null)) {
+            $dataArray['phone'] = $data->phone;
         }
-        if ($data->isInitialized('dateOfBirth') && null !== $data->getDateOfBirth()) {
-            $dataArray['date_of_birth'] = $data->getDateOfBirth();
+        if (array_key_exists('dateOfBirth', get_object_vars($data)) && null !== ($data->dateOfBirth ?? null)) {
+            $dataArray['date_of_birth'] = $data->dateOfBirth;
         }
-        if ($data->isInitialized('thresholds') && null !== $data->getThresholds()) {
-            $dataArray['thresholds'] = $data->getThresholds() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getThresholds(), 'json', $context));
+        if (array_key_exists('thresholds', get_object_vars($data)) && null !== ($data->thresholds ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->thresholds, 'json', $context);
+            $dataArray['thresholds'] = \is_iterable($normalized_1) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        if ($data->isInitialized('alertsEnabled') && null !== $data->getAlertsEnabled()) {
-            $dataArray['alerts_enabled'] = $data->getAlertsEnabled();
+        if (array_key_exists('alertsEnabled', get_object_vars($data)) && null !== ($data->alertsEnabled ?? null)) {
+            $dataArray['alerts_enabled'] = $data->alertsEnabled;
         }
         return $dataArray;
     }

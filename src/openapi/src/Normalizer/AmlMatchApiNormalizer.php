@@ -41,38 +41,39 @@ class AmlMatchApiNormalizer implements DenormalizerInterface, NormalizerInterfac
             $data['score'] = (float) $data['score'];
         }
         if (\array_key_exists('id', $data)) {
-            $object->setId($data['id']);
+            $object->id = $data['id'];
         }
         if (\array_key_exists('caption', $data)) {
-            $object->setCaption($data['caption']);
+            $object->caption = $data['caption'];
         }
         if (\array_key_exists('score', $data)) {
-            $object->setScore($data['score']);
+            $object->score = $data['score'];
         }
         if (\array_key_exists('first_seen', $data)) {
-            $object->setFirstSeen($data['first_seen']);
+            $object->firstSeen = $data['first_seen'];
         }
         if (\array_key_exists('last_seen', $data)) {
-            $object->setLastSeen($data['last_seen']);
+            $object->lastSeen = $data['last_seen'];
         }
         if (\array_key_exists('properties', $data)) {
-            $object->setProperties($this->denormalizer->denormalize($data['properties'], \Vouchsafe\OpenAPI\Model\AmlMatchApiProperties::class, 'json', $context));
+            $object->properties = $this->denormalizer->denormalize($data['properties'], \Vouchsafe\OpenAPI\Model\AmlMatchApiProperties::class, 'json', $context);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['id'] = $data->getId();
-        $dataArray['caption'] = $data->getCaption();
-        $dataArray['score'] = $data->getScore();
-        if ($data->isInitialized('firstSeen') && null !== $data->getFirstSeen()) {
-            $dataArray['first_seen'] = $data->getFirstSeen();
+        $dataArray['id'] = $data->id;
+        $dataArray['caption'] = $data->caption;
+        $dataArray['score'] = $data->score;
+        if (array_key_exists('firstSeen', get_object_vars($data)) && null !== ($data->firstSeen ?? null)) {
+            $dataArray['first_seen'] = $data->firstSeen;
         }
-        if ($data->isInitialized('lastSeen') && null !== $data->getLastSeen()) {
-            $dataArray['last_seen'] = $data->getLastSeen();
+        if (array_key_exists('lastSeen', get_object_vars($data)) && null !== ($data->lastSeen ?? null)) {
+            $dataArray['last_seen'] = $data->lastSeen;
         }
-        $dataArray['properties'] = $data->getProperties() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getProperties(), 'json', $context));
+        $normalized = $data->properties === null ? null : $this->normalizer->normalize($data->properties, 'json', $context);
+        $dataArray['properties'] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

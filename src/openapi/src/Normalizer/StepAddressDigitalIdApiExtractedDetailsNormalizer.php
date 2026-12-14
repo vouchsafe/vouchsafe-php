@@ -38,27 +38,27 @@ class StepAddressDigitalIdApiExtractedDetailsNormalizer implements DenormalizerI
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('address', $data) && $data['address'] !== null) {
-            $object->setAddress($this->denormalizer->denormalize($data['address'], \Vouchsafe\OpenAPI\Model\StepAddressDigitalIdApiExtractedDetailsAddress::class, 'json', $context));
+            $object->address = $this->denormalizer->denormalize($data['address'], \Vouchsafe\OpenAPI\Model\StepAddressDigitalIdApiExtractedDetailsAddress::class, 'json', $context);
             unset($data['address']);
         }
-        elseif (\array_key_exists('address', $data) && $data['address'] === null) {
-            $object->setAddress(null);
+        elseif (\array_key_exists('address', $data)) {
+            $object->address = null;
             unset($data['address']);
         }
         if (\array_key_exists('postcode', $data) && $data['postcode'] !== null) {
-            $object->setPostcode($data['postcode']);
+            $object->postcode = $data['postcode'];
             unset($data['postcode']);
         }
-        elseif (\array_key_exists('postcode', $data) && $data['postcode'] === null) {
-            $object->setPostcode(null);
+        elseif (\array_key_exists('postcode', $data)) {
+            $object->postcode = null;
             unset($data['postcode']);
         }
         if (\array_key_exists('first_line_of_address', $data) && $data['first_line_of_address'] !== null) {
-            $object->setFirstLineOfAddress($data['first_line_of_address']);
+            $object->firstLineOfAddress = $data['first_line_of_address'];
             unset($data['first_line_of_address']);
         }
-        elseif (\array_key_exists('first_line_of_address', $data) && $data['first_line_of_address'] === null) {
-            $object->setFirstLineOfAddress(null);
+        elseif (\array_key_exists('first_line_of_address', $data)) {
+            $object->firstLineOfAddress = null;
             unset($data['first_line_of_address']);
         }
         foreach ($data as $key => $value) {
@@ -71,9 +71,10 @@ class StepAddressDigitalIdApiExtractedDetailsNormalizer implements DenormalizerI
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['address'] = $data->getAddress() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getAddress(), 'json', $context));
-        $dataArray['postcode'] = $data->getPostcode();
-        $dataArray['first_line_of_address'] = $data->getFirstLineOfAddress();
+        $normalized = $data->address === null ? null : $this->normalizer->normalize($data->address, 'json', $context);
+        $dataArray['address'] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
+        $dataArray['postcode'] = $data->postcode;
+        $dataArray['first_line_of_address'] = $data->firstLineOfAddress;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;

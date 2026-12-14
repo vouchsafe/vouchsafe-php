@@ -38,7 +38,7 @@ class RadarCheckApiDetailsNormalizer implements DenormalizerInterface, Normalize
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('validations', $data)) {
-            $object->setValidations($this->denormalizer->denormalize($data['validations'], \Vouchsafe\OpenAPI\Model\RadarCheckApiDetailsValidations::class, 'json', $context));
+            $object->validations = $this->denormalizer->denormalize($data['validations'], \Vouchsafe\OpenAPI\Model\RadarCheckApiDetailsValidations::class, 'json', $context);
             unset($data['validations']);
         }
         foreach ($data as $key => $value) {
@@ -51,7 +51,8 @@ class RadarCheckApiDetailsNormalizer implements DenormalizerInterface, Normalize
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['validations'] = $data->getValidations() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getValidations(), 'json', $context));
+        $normalized = $data->validations === null ? null : $this->normalizer->normalize($data->validations, 'json', $context);
+        $dataArray['validations'] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;

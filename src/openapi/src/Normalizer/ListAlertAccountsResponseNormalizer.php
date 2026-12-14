@@ -42,25 +42,29 @@ class ListAlertAccountsResponseNormalizer implements DenormalizerInterface, Norm
             foreach ($data['accounts'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \Vouchsafe\OpenAPI\Model\AlertAccountResponse::class, 'json', $context);
             }
-            $object->setAccounts($values);
+            $object->accounts = $values;
         }
         if (\array_key_exists('next_cursor', $data) && $data['next_cursor'] !== null) {
-            $object->setNextCursor($data['next_cursor']);
+            $object->nextCursor = $data['next_cursor'];
         }
-        elseif (\array_key_exists('next_cursor', $data) && $data['next_cursor'] === null) {
-            $object->setNextCursor(null);
+        elseif (\array_key_exists('next_cursor', $data)) {
+            $object->nextCursor = null;
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $values = [];
-        foreach ($data->getAccounts() as $value) {
-            $values[] = $value === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($value, 'json', $context));
+        $values = null;
+        if (null !== $data->accounts) {
+            $values = [];
+            foreach ($data->accounts as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
+            }
         }
         $dataArray['accounts'] = $values;
-        $dataArray['next_cursor'] = $data->getNextCursor();
+        $dataArray['next_cursor'] = $data->nextCursor;
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

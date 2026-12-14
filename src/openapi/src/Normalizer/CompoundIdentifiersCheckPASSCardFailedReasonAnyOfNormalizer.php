@@ -38,7 +38,7 @@ class CompoundIdentifiersCheckPASSCardFailedReasonAnyOfNormalizer implements Den
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('metadata', $data)) {
-            $object->setMetadata($this->denormalizer->denormalize($data['metadata'], \Vouchsafe\OpenAPI\Model\CompoundIdentifiersCheckPASSCardFailedReasonAnyOfMetadata::class, 'json', $context));
+            $object->metadata = $this->denormalizer->denormalize($data['metadata'], \Vouchsafe\OpenAPI\Model\CompoundIdentifiersCheckPASSCardFailedReasonAnyOfMetadata::class, 'json', $context);
             unset($data['metadata']);
         }
         if (\array_key_exists('failed_reasons', $data)) {
@@ -62,11 +62,11 @@ class CompoundIdentifiersCheckPASSCardFailedReasonAnyOfNormalizer implements Den
                 }
                 $values[] = $value_1;
             }
-            $object->setFailedReasons($values);
+            $object->failedReasons = $values;
             unset($data['failed_reasons']);
         }
         if (\array_key_exists('status', $data)) {
-            $object->setStatus($data['status']);
+            $object->status = $data['status'];
             unset($data['status']);
         }
         foreach ($data as $key => $value_2) {
@@ -79,31 +79,35 @@ class CompoundIdentifiersCheckPASSCardFailedReasonAnyOfNormalizer implements Den
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('metadata') && null !== $data->getMetadata()) {
-            $dataArray['metadata'] = $data->getMetadata() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getMetadata(), 'json', $context));
+        if (array_key_exists('metadata', get_object_vars($data)) && null !== ($data->metadata ?? null)) {
+            $normalized = $this->normalizer->normalize($data->metadata, 'json', $context);
+            $dataArray['metadata'] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
         }
-        $values = [];
-        foreach ($data->getFailedReasons() as $value) {
-            $value_1 = $value;
-            if (is_string($value)) {
+        $values = null;
+        if (null !== $data->failedReasons) {
+            $values = [];
+            foreach ($data->failedReasons as $value) {
                 $value_1 = $value;
-            } elseif (is_string($value)) {
-                $value_1 = $value;
-            } elseif (is_string($value)) {
-                $value_1 = $value;
-            } elseif (is_string($value)) {
-                $value_1 = $value;
-            } elseif (is_string($value)) {
-                $value_1 = $value;
-            } elseif (is_string($value)) {
-                $value_1 = $value;
-            } elseif (is_string($value)) {
-                $value_1 = $value;
+                if (is_string($value)) {
+                    $value_1 = $value;
+                } elseif (is_string($value)) {
+                    $value_1 = $value;
+                } elseif (is_string($value)) {
+                    $value_1 = $value;
+                } elseif (is_string($value)) {
+                    $value_1 = $value;
+                } elseif (is_string($value)) {
+                    $value_1 = $value;
+                } elseif (is_string($value)) {
+                    $value_1 = $value;
+                } elseif (is_string($value)) {
+                    $value_1 = $value;
+                }
+                $values[] = $value_1;
             }
-            $values[] = $value_1;
         }
         $dataArray['failed_reasons'] = $values;
-        $dataArray['status'] = $data->getStatus();
+        $dataArray['status'] = $data->status;
         foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_2;

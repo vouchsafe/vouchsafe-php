@@ -38,15 +38,15 @@ class VerifySupportingDocumentsPostBodyNormalizer implements DenormalizerInterfa
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('document', $data)) {
-            $object->setDocument($data['document']);
+            $object->document = $data['document'];
             unset($data['document']);
         }
         if (\array_key_exists('sub_type', $data)) {
-            $object->setSubType($data['sub_type']);
+            $object->subType = $data['sub_type'];
             unset($data['sub_type']);
         }
         if (\array_key_exists('minimum_document_length', $data)) {
-            $object->setMinimumDocumentLength($data['minimum_document_length']);
+            $object->minimumDocumentLength = $data['minimum_document_length'];
             unset($data['minimum_document_length']);
         }
         foreach ($data as $key => $value) {
@@ -59,10 +59,10 @@ class VerifySupportingDocumentsPostBodyNormalizer implements DenormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['document'] = $data->getDocument();
-        $dataArray['sub_type'] = $data->getSubType();
-        if ($data->isInitialized('minimumDocumentLength') && null !== $data->getMinimumDocumentLength()) {
-            $dataArray['minimum_document_length'] = $data->getMinimumDocumentLength();
+        $dataArray['document'] = $data->document;
+        $dataArray['sub_type'] = $data->subType;
+        if (array_key_exists('minimumDocumentLength', get_object_vars($data)) && null !== ($data->minimumDocumentLength ?? null)) {
+            $dataArray['minimum_document_length'] = $data->minimumDocumentLength;
         }
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

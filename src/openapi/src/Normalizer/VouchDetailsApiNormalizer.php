@@ -38,31 +38,31 @@ class VouchDetailsApiNormalizer implements DenormalizerInterface, NormalizerInte
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('referee_verification_id', $data)) {
-            $object->setRefereeVerificationId($data['referee_verification_id']);
+            $object->refereeVerificationId = $data['referee_verification_id'];
         }
         if (\array_key_exists('relationship', $data) && $data['relationship'] !== null) {
-            $object->setRelationship($data['relationship']);
+            $object->relationship = $data['relationship'];
         }
-        elseif (\array_key_exists('relationship', $data) && $data['relationship'] === null) {
-            $object->setRelationship(null);
+        elseif (\array_key_exists('relationship', $data)) {
+            $object->relationship = null;
         }
         if (\array_key_exists('organisation', $data) && $data['organisation'] !== null) {
-            $object->setOrganisation($data['organisation']);
+            $object->organisation = $data['organisation'];
         }
-        elseif (\array_key_exists('organisation', $data) && $data['organisation'] === null) {
-            $object->setOrganisation(null);
+        elseif (\array_key_exists('organisation', $data)) {
+            $object->organisation = null;
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['referee_verification_id'] = $data->getRefereeVerificationId();
-        if ($data->isInitialized('relationship') && null !== $data->getRelationship()) {
-            $dataArray['relationship'] = $data->getRelationship();
+        $dataArray['referee_verification_id'] = $data->refereeVerificationId;
+        if (array_key_exists('relationship', get_object_vars($data)) && null !== ($data->relationship ?? null)) {
+            $dataArray['relationship'] = $data->relationship;
         }
-        if ($data->isInitialized('organisation') && null !== $data->getOrganisation()) {
-            $dataArray['organisation'] = $data->getOrganisation();
+        if (array_key_exists('organisation', get_object_vars($data)) && null !== ($data->organisation ?? null)) {
+            $dataArray['organisation'] = $data->organisation;
         }
         return $dataArray;
     }

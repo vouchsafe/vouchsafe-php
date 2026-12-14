@@ -38,38 +38,40 @@ class StepIdentityVouchApiNormalizer implements DenormalizerInterface, Normalize
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('step', $data)) {
-            $object->setStep($data['step']);
+            $object->step = $data['step'];
         }
         if (\array_key_exists('created_at', $data)) {
-            $object->setCreatedAt($data['created_at']);
+            $object->createdAt = $data['created_at'];
         }
         if (\array_key_exists('outcome', $data)) {
-            $object->setOutcome($data['outcome']);
+            $object->outcome = $data['outcome'];
         }
         if (\array_key_exists('method', $data)) {
-            $object->setMethod($data['method']);
+            $object->method = $data['method'];
         }
         if (\array_key_exists('evidence_type', $data)) {
-            $object->setEvidenceType($data['evidence_type']);
+            $object->evidenceType = $data['evidence_type'];
         }
         if (\array_key_exists('extracted_details', $data)) {
-            $object->setExtractedDetails($this->denormalizer->denormalize($data['extracted_details'], \Vouchsafe\OpenAPI\Model\VouchDetailsApi::class, 'json', $context));
+            $object->extractedDetails = $this->denormalizer->denormalize($data['extracted_details'], \Vouchsafe\OpenAPI\Model\VouchDetailsApi::class, 'json', $context);
         }
         if (\array_key_exists('validations', $data)) {
-            $object->setValidations($this->denormalizer->denormalize($data['validations'], \Vouchsafe\OpenAPI\Model\VouchValidationsApi::class, 'json', $context));
+            $object->validations = $this->denormalizer->denormalize($data['validations'], \Vouchsafe\OpenAPI\Model\VouchValidationsApi::class, 'json', $context);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['step'] = $data->getStep();
-        $dataArray['created_at'] = $data->getCreatedAt();
-        $dataArray['outcome'] = $data->getOutcome();
-        $dataArray['method'] = $data->getMethod();
-        $dataArray['evidence_type'] = $data->getEvidenceType();
-        $dataArray['extracted_details'] = $data->getExtractedDetails() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getExtractedDetails(), 'json', $context));
-        $dataArray['validations'] = $data->getValidations() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getValidations(), 'json', $context));
+        $dataArray['step'] = $data->step;
+        $dataArray['created_at'] = $data->createdAt;
+        $dataArray['outcome'] = $data->outcome;
+        $dataArray['method'] = $data->method;
+        $dataArray['evidence_type'] = $data->evidenceType;
+        $normalized = $data->extractedDetails === null ? null : $this->normalizer->normalize($data->extractedDetails, 'json', $context);
+        $dataArray['extracted_details'] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
+        $normalized_1 = $data->validations === null ? null : $this->normalizer->normalize($data->validations, 'json', $context);
+        $dataArray['validations'] = \is_iterable($normalized_1) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_1) : $normalized_1;
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

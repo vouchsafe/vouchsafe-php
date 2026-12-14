@@ -38,7 +38,7 @@ class RecordAmlVerificationChecksCheckResultNormalizer implements DenormalizerIn
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('AML_SANCTIONS_CHECK', $data)) {
-            $object->setAMLSANCTIONSCHECK($this->denormalizer->denormalize($data['AML_SANCTIONS_CHECK'], \Vouchsafe\OpenAPI\Model\CheckResult::class, 'json', $context));
+            $object->aMLSANCTIONSCHECK = $this->denormalizer->denormalize($data['AML_SANCTIONS_CHECK'], \Vouchsafe\OpenAPI\Model\CheckResult::class, 'json', $context);
             unset($data['AML_SANCTIONS_CHECK']);
         }
         foreach ($data as $key => $value) {
@@ -51,7 +51,8 @@ class RecordAmlVerificationChecksCheckResultNormalizer implements DenormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['AML_SANCTIONS_CHECK'] = $data->getAMLSANCTIONSCHECK() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getAMLSANCTIONSCHECK(), 'json', $context));
+        $normalized = $data->aMLSANCTIONSCHECK === null ? null : $this->normalizer->normalize($data->aMLSANCTIONSCHECK, 'json', $context);
+        $dataArray['AML_SANCTIONS_CHECK'] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;

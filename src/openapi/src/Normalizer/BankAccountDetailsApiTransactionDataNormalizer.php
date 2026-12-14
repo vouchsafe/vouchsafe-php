@@ -41,15 +41,15 @@ class BankAccountDetailsApiTransactionDataNormalizer implements DenormalizerInte
             $data['count'] = (float) $data['count'];
         }
         if (\array_key_exists('count', $data)) {
-            $object->setCount($data['count']);
+            $object->count = $data['count'];
             unset($data['count']);
         }
         if (\array_key_exists('last_date', $data)) {
-            $object->setLastDate($data['last_date']);
+            $object->lastDate = $data['last_date'];
             unset($data['last_date']);
         }
         if (\array_key_exists('earliest_date', $data)) {
-            $object->setEarliestDate($data['earliest_date']);
+            $object->earliestDate = $data['earliest_date'];
             unset($data['earliest_date']);
         }
         foreach ($data as $key => $value) {
@@ -62,12 +62,12 @@ class BankAccountDetailsApiTransactionDataNormalizer implements DenormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['count'] = $data->getCount();
-        if ($data->isInitialized('lastDate') && null !== $data->getLastDate()) {
-            $dataArray['last_date'] = $data->getLastDate();
+        $dataArray['count'] = $data->count;
+        if (array_key_exists('lastDate', get_object_vars($data)) && null !== ($data->lastDate ?? null)) {
+            $dataArray['last_date'] = $data->lastDate;
         }
-        if ($data->isInitialized('earliestDate') && null !== $data->getEarliestDate()) {
-            $dataArray['earliest_date'] = $data->getEarliestDate();
+        if (array_key_exists('earliestDate', get_object_vars($data)) && null !== ($data->earliestDate ?? null)) {
+            $dataArray['earliest_date'] = $data->earliestDate;
         }
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

@@ -38,23 +38,23 @@ class ImmigrationStatusInputPayloadNormalizer implements DenormalizerInterface, 
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('reason', $data)) {
-            $object->setReason($data['reason']);
+            $object->reason = $data['reason'];
             unset($data['reason']);
         }
         if (\array_key_exists('job_title', $data)) {
-            $object->setJobTitle($data['job_title']);
+            $object->jobTitle = $data['job_title'];
             unset($data['job_title']);
         }
         if (\array_key_exists('company_name', $data)) {
-            $object->setCompanyName($data['company_name']);
+            $object->companyName = $data['company_name'];
             unset($data['company_name']);
         }
         if (\array_key_exists('date_of_birth', $data)) {
-            $object->setDateOfBirth($data['date_of_birth']);
+            $object->dateOfBirth = $data['date_of_birth'];
             unset($data['date_of_birth']);
         }
         if (\array_key_exists('share_code', $data)) {
-            $object->setShareCode($data['share_code']);
+            $object->shareCode = $data['share_code'];
             unset($data['share_code']);
         }
         foreach ($data as $key => $value) {
@@ -67,11 +67,11 @@ class ImmigrationStatusInputPayloadNormalizer implements DenormalizerInterface, 
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['reason'] = $data->getReason();
-        $dataArray['job_title'] = $data->getJobTitle();
-        $dataArray['company_name'] = $data->getCompanyName();
-        $dataArray['date_of_birth'] = $data->getDateOfBirth();
-        $dataArray['share_code'] = $data->getShareCode();
+        $dataArray['reason'] = $data->reason;
+        $dataArray['job_title'] = $data->jobTitle;
+        $dataArray['company_name'] = $data->companyName;
+        $dataArray['date_of_birth'] = $data->dateOfBirth;
+        $dataArray['share_code'] = $data->shareCode;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;

@@ -38,91 +38,92 @@ class RequestVerificationInputNormalizer implements DenormalizerInterface, Norma
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('email', $data)) {
-            $object->setEmail($data['email']);
+            $object->email = $data['email'];
         }
         if (\array_key_exists('first_name', $data)) {
-            $object->setFirstName($data['first_name']);
+            $object->firstName = $data['first_name'];
         }
         if (\array_key_exists('last_name', $data)) {
-            $object->setLastName($data['last_name']);
+            $object->lastName = $data['last_name'];
         }
         if (\array_key_exists('address', $data)) {
-            $object->setAddress($this->denormalizer->denormalize($data['address'], \Vouchsafe\OpenAPI\Model\AddressClaimInput::class, 'json', $context));
+            $object->address = $this->denormalizer->denormalize($data['address'], \Vouchsafe\OpenAPI\Model\AddressClaimInput::class, 'json', $context);
         }
         if (\array_key_exists('street_address', $data)) {
-            $object->setStreetAddress($data['street_address']);
+            $object->streetAddress = $data['street_address'];
         }
         if (\array_key_exists('postcode', $data)) {
-            $object->setPostcode($data['postcode']);
+            $object->postcode = $data['postcode'];
         }
         if (\array_key_exists('date_of_birth', $data)) {
-            $object->setDateOfBirth($data['date_of_birth']);
+            $object->dateOfBirth = $data['date_of_birth'];
         }
         if (\array_key_exists('flow_id', $data)) {
-            $object->setFlowId($data['flow_id']);
+            $object->flowId = $data['flow_id'];
         }
         if (\array_key_exists('workflow_id', $data)) {
-            $object->setWorkflowId($data['workflow_id']);
+            $object->workflowId = $data['workflow_id'];
         }
         if (\array_key_exists('external_id', $data)) {
-            $object->setExternalId($data['external_id']);
+            $object->externalId = $data['external_id'];
         }
         if (\array_key_exists('redirect_url', $data)) {
-            $object->setRedirectUrl($data['redirect_url']);
+            $object->redirectUrl = $data['redirect_url'];
         }
         if (\array_key_exists('pending_redirect_url', $data)) {
-            $object->setPendingRedirectUrl($data['pending_redirect_url']);
+            $object->pendingRedirectUrl = $data['pending_redirect_url'];
         }
         if (\array_key_exists('failure_redirect_url', $data)) {
-            $object->setFailureRedirectUrl($data['failure_redirect_url']);
+            $object->failureRedirectUrl = $data['failure_redirect_url'];
         }
         if (\array_key_exists('expires_at', $data)) {
-            $object->setExpiresAt($data['expires_at']);
+            $object->expiresAt = $data['expires_at'];
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['email'] = $data->getEmail();
-        if ($data->isInitialized('firstName') && null !== $data->getFirstName()) {
-            $dataArray['first_name'] = $data->getFirstName();
+        $dataArray['email'] = $data->email;
+        if (array_key_exists('firstName', get_object_vars($data)) && null !== ($data->firstName ?? null)) {
+            $dataArray['first_name'] = $data->firstName;
         }
-        if ($data->isInitialized('lastName') && null !== $data->getLastName()) {
-            $dataArray['last_name'] = $data->getLastName();
+        if (array_key_exists('lastName', get_object_vars($data)) && null !== ($data->lastName ?? null)) {
+            $dataArray['last_name'] = $data->lastName;
         }
-        if ($data->isInitialized('address') && null !== $data->getAddress()) {
-            $dataArray['address'] = $data->getAddress() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getAddress(), 'json', $context));
+        if (array_key_exists('address', get_object_vars($data)) && null !== ($data->address ?? null)) {
+            $normalized = $this->normalizer->normalize($data->address, 'json', $context);
+            $dataArray['address'] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('streetAddress') && null !== $data->getStreetAddress()) {
-            $dataArray['street_address'] = $data->getStreetAddress();
+        if (array_key_exists('streetAddress', get_object_vars($data)) && null !== ($data->streetAddress ?? null)) {
+            $dataArray['street_address'] = $data->streetAddress;
         }
-        if ($data->isInitialized('postcode') && null !== $data->getPostcode()) {
-            $dataArray['postcode'] = $data->getPostcode();
+        if (array_key_exists('postcode', get_object_vars($data)) && null !== ($data->postcode ?? null)) {
+            $dataArray['postcode'] = $data->postcode;
         }
-        if ($data->isInitialized('dateOfBirth') && null !== $data->getDateOfBirth()) {
-            $dataArray['date_of_birth'] = $data->getDateOfBirth();
+        if (array_key_exists('dateOfBirth', get_object_vars($data)) && null !== ($data->dateOfBirth ?? null)) {
+            $dataArray['date_of_birth'] = $data->dateOfBirth;
         }
-        if ($data->isInitialized('flowId') && null !== $data->getFlowId()) {
-            $dataArray['flow_id'] = $data->getFlowId();
+        if (array_key_exists('flowId', get_object_vars($data)) && null !== ($data->flowId ?? null)) {
+            $dataArray['flow_id'] = $data->flowId;
         }
-        if ($data->isInitialized('workflowId') && null !== $data->getWorkflowId()) {
-            $dataArray['workflow_id'] = $data->getWorkflowId();
+        if (array_key_exists('workflowId', get_object_vars($data)) && null !== ($data->workflowId ?? null)) {
+            $dataArray['workflow_id'] = $data->workflowId;
         }
-        if ($data->isInitialized('externalId') && null !== $data->getExternalId()) {
-            $dataArray['external_id'] = $data->getExternalId();
+        if (array_key_exists('externalId', get_object_vars($data)) && null !== ($data->externalId ?? null)) {
+            $dataArray['external_id'] = $data->externalId;
         }
-        if ($data->isInitialized('redirectUrl') && null !== $data->getRedirectUrl()) {
-            $dataArray['redirect_url'] = $data->getRedirectUrl();
+        if (array_key_exists('redirectUrl', get_object_vars($data)) && null !== ($data->redirectUrl ?? null)) {
+            $dataArray['redirect_url'] = $data->redirectUrl;
         }
-        if ($data->isInitialized('pendingRedirectUrl') && null !== $data->getPendingRedirectUrl()) {
-            $dataArray['pending_redirect_url'] = $data->getPendingRedirectUrl();
+        if (array_key_exists('pendingRedirectUrl', get_object_vars($data)) && null !== ($data->pendingRedirectUrl ?? null)) {
+            $dataArray['pending_redirect_url'] = $data->pendingRedirectUrl;
         }
-        if ($data->isInitialized('failureRedirectUrl') && null !== $data->getFailureRedirectUrl()) {
-            $dataArray['failure_redirect_url'] = $data->getFailureRedirectUrl();
+        if (array_key_exists('failureRedirectUrl', get_object_vars($data)) && null !== ($data->failureRedirectUrl ?? null)) {
+            $dataArray['failure_redirect_url'] = $data->failureRedirectUrl;
         }
-        if ($data->isInitialized('expiresAt') && null !== $data->getExpiresAt()) {
-            $dataArray['expires_at'] = $data->getExpiresAt();
+        if (array_key_exists('expiresAt', get_object_vars($data)) && null !== ($data->expiresAt ?? null)) {
+            $dataArray['expires_at'] = $data->expiresAt;
         }
         return $dataArray;
     }
