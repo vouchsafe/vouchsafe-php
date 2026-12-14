@@ -8,59 +8,15 @@ class RecordCreditBureauVerificationChecksCheckResult implements AdditionalPrope
 {
     use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var CheckResult
      */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    public CheckResult $iDENTITYMATCH;
     /**
      * @var CheckResult
      */
-    protected $iDENTITYMATCH;
-    /**
-     * @var CheckResult
-     */
-    protected $rESIDENCYMATCH;
-    /**
-     * @return CheckResult
-     */
-    public function getIDENTITYMATCH(): CheckResult
-    {
-        return $this->iDENTITYMATCH;
-    }
-    /**
-     * @param CheckResult $iDENTITYMATCH
-     *
-     * @return self
-     */
-    public function setIDENTITYMATCH(CheckResult $iDENTITYMATCH): self
-    {
-        $this->initialized['iDENTITYMATCH'] = true;
-        $this->iDENTITYMATCH = $iDENTITYMATCH;
-        return $this;
-    }
-    /**
-     * @return CheckResult
-     */
-    public function getRESIDENCYMATCH(): CheckResult
-    {
-        return $this->rESIDENCYMATCH;
-    }
-    /**
-     * @param CheckResult $rESIDENCYMATCH
-     *
-     * @return self
-     */
-    public function setRESIDENCYMATCH(CheckResult $rESIDENCYMATCH): self
-    {
-        $this->initialized['rESIDENCYMATCH'] = true;
-        $this->rESIDENCYMATCH = $rESIDENCYMATCH;
-        return $this;
-    }
+    public CheckResult $rESIDENCYMATCH;
     public function definedProperties(): array
     {
-        return ['iDENTITYMATCH' => ['IDENTITY_MATCH', 'getIDENTITYMATCH', 'setIDENTITYMATCH'], 'rESIDENCYMATCH' => ['RESIDENCY_MATCH', 'getRESIDENCYMATCH', 'setRESIDENCYMATCH']];
+        return ['iDENTITYMATCH' => 'IDENTITY_MATCH', 'rESIDENCYMATCH' => 'RESIDENCY_MATCH'];
     }
 }

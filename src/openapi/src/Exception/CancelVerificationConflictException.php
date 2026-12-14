@@ -4,25 +4,24 @@ namespace Vouchsafe\OpenAPI\Exception;
 
 class CancelVerificationConflictException extends ConflictException
 {
-    /**
-     * @var \Vouchsafe\OpenAPI\Model\ApiErrorResponse
-     */
-    private $apiErrorResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-    public function __construct(\Vouchsafe\OpenAPI\Model\ApiErrorResponse $apiErrorResponse, \Psr\Http\Message\ResponseInterface $response)
+    public function __construct(
+        /**
+         * @var \Vouchsafe\OpenAPI\Model\ApiErrorResponse
+         */
+        private readonly \Vouchsafe\OpenAPI\Model\ApiErrorResponse $apiErrorResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response
+    )
     {
         parent::__construct('Conflict - the verification is not in progress');
-        $this->apiErrorResponse = $apiErrorResponse;
-        $this->response = $response;
     }
     public function getApiErrorResponse(): \Vouchsafe\OpenAPI\Model\ApiErrorResponse
     {
         return $this->apiErrorResponse;
     }
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

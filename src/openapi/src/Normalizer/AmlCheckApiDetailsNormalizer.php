@@ -45,15 +45,15 @@ class AmlCheckApiDetailsNormalizer implements DenormalizerInterface, NormalizerI
             foreach ($data['matches'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \Vouchsafe\OpenAPI\Model\AmlMatchApi::class, 'json', $context);
             }
-            $object->setMatches($values);
+            $object->matches = $values;
             unset($data['matches']);
         }
         if (\array_key_exists('threshold', $data) && $data['threshold'] !== null) {
-            $object->setThreshold($data['threshold']);
+            $object->threshold = $data['threshold'];
             unset($data['threshold']);
         }
-        elseif (\array_key_exists('threshold', $data) && $data['threshold'] === null) {
-            $object->setThreshold(null);
+        elseif (\array_key_exists('threshold', $data)) {
+            $object->threshold = null;
             unset($data['threshold']);
         }
         foreach ($data as $key => $value_1) {
@@ -66,12 +66,16 @@ class AmlCheckApiDetailsNormalizer implements DenormalizerInterface, NormalizerI
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $values = [];
-        foreach ($data->getMatches() as $value) {
-            $values[] = $value === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($value, 'json', $context));
+        $values = null;
+        if (null !== $data->matches) {
+            $values = [];
+            foreach ($data->matches as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
+            }
         }
         $dataArray['matches'] = $values;
-        $dataArray['threshold'] = $data->getThreshold();
+        $dataArray['threshold'] = $data->threshold;
         foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;

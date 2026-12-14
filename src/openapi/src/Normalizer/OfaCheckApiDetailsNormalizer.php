@@ -44,23 +44,23 @@ class OfaCheckApiDetailsNormalizer implements DenormalizerInterface, NormalizerI
             $data['threshold'] = (float) $data['threshold'];
         }
         if (\array_key_exists('signals', $data)) {
-            $object->setSignals($this->denormalizer->denormalize($data['signals'], \Vouchsafe\OpenAPI\Model\OfaCheckApiDetailsSignals::class, 'json', $context));
+            $object->signals = $this->denormalizer->denormalize($data['signals'], \Vouchsafe\OpenAPI\Model\OfaCheckApiDetailsSignals::class, 'json', $context);
             unset($data['signals']);
         }
         if (\array_key_exists('score', $data) && $data['score'] !== null) {
-            $object->setScore($data['score']);
+            $object->score = $data['score'];
             unset($data['score']);
         }
-        elseif (\array_key_exists('score', $data) && $data['score'] === null) {
-            $object->setScore(null);
+        elseif (\array_key_exists('score', $data)) {
+            $object->score = null;
             unset($data['score']);
         }
         if (\array_key_exists('threshold', $data) && $data['threshold'] !== null) {
-            $object->setThreshold($data['threshold']);
+            $object->threshold = $data['threshold'];
             unset($data['threshold']);
         }
-        elseif (\array_key_exists('threshold', $data) && $data['threshold'] === null) {
-            $object->setThreshold(null);
+        elseif (\array_key_exists('threshold', $data)) {
+            $object->threshold = null;
             unset($data['threshold']);
         }
         foreach ($data as $key => $value) {
@@ -73,9 +73,10 @@ class OfaCheckApiDetailsNormalizer implements DenormalizerInterface, NormalizerI
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['signals'] = $data->getSignals() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getSignals(), 'json', $context));
-        $dataArray['score'] = $data->getScore();
-        $dataArray['threshold'] = $data->getThreshold();
+        $normalized = $data->signals === null ? null : $this->normalizer->normalize($data->signals, 'json', $context);
+        $dataArray['signals'] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
+        $dataArray['score'] = $data->score;
+        $dataArray['threshold'] = $data->threshold;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;

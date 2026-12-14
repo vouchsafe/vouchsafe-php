@@ -41,14 +41,14 @@ class ToggleAlertsResponseNormalizer implements DenormalizerInterface, Normalize
             $data['success'] = (bool) $data['success'];
         }
         if (\array_key_exists('success', $data)) {
-            $object->setSuccess($data['success']);
+            $object->success = $data['success'];
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['success'] = $data->getSuccess();
+        $dataArray['success'] = $data->success;
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

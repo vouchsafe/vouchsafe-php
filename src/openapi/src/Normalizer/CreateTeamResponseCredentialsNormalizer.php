@@ -38,19 +38,19 @@ class CreateTeamResponseCredentialsNormalizer implements DenormalizerInterface, 
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('client_secret', $data)) {
-            $object->setClientSecret($data['client_secret']);
+            $object->clientSecret = $data['client_secret'];
             unset($data['client_secret']);
         }
         if (\array_key_exists('client_id', $data)) {
-            $object->setClientId($data['client_id']);
+            $object->clientId = $data['client_id'];
             unset($data['client_id']);
         }
         if (\array_key_exists('environment', $data)) {
-            $object->setEnvironment($data['environment']);
+            $object->environment = $data['environment'];
             unset($data['environment']);
         }
         if (\array_key_exists('name', $data)) {
-            $object->setName($data['name']);
+            $object->name = $data['name'];
             unset($data['name']);
         }
         foreach ($data as $key => $value) {
@@ -63,10 +63,10 @@ class CreateTeamResponseCredentialsNormalizer implements DenormalizerInterface, 
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['client_secret'] = $data->getClientSecret();
-        $dataArray['client_id'] = $data->getClientId();
-        $dataArray['environment'] = $data->getEnvironment();
-        $dataArray['name'] = $data->getName();
+        $dataArray['client_secret'] = $data->clientSecret;
+        $dataArray['client_id'] = $data->clientId;
+        $dataArray['environment'] = $data->environment;
+        $dataArray['name'] = $data->name;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;

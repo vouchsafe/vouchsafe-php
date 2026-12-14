@@ -41,37 +41,37 @@ class AdverseMediaArticleNormalizer implements DenormalizerInterface, Normalizer
             $data['score'] = (float) $data['score'];
         }
         if (\array_key_exists('title', $data)) {
-            $object->setTitle($data['title']);
+            $object->title = $data['title'];
         }
         if (\array_key_exists('link', $data)) {
-            $object->setLink($data['link']);
+            $object->link = $data['link'];
         }
         if (\array_key_exists('source', $data)) {
-            $object->setSource($data['source']);
+            $object->source = $data['source'];
         }
         if (\array_key_exists('published_at', $data) && $data['published_at'] !== null) {
-            $object->setPublishedAt($data['published_at']);
+            $object->publishedAt = $data['published_at'];
         }
-        elseif (\array_key_exists('published_at', $data) && $data['published_at'] === null) {
-            $object->setPublishedAt(null);
+        elseif (\array_key_exists('published_at', $data)) {
+            $object->publishedAt = null;
         }
         if (\array_key_exists('snippet', $data)) {
-            $object->setSnippet($data['snippet']);
+            $object->snippet = $data['snippet'];
         }
         if (\array_key_exists('score', $data)) {
-            $object->setScore($data['score']);
+            $object->score = $data['score'];
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['title'] = $data->getTitle();
-        $dataArray['link'] = $data->getLink();
-        $dataArray['source'] = $data->getSource();
-        $dataArray['published_at'] = $data->getPublishedAt();
-        $dataArray['snippet'] = $data->getSnippet();
-        $dataArray['score'] = $data->getScore();
+        $dataArray['title'] = $data->title;
+        $dataArray['link'] = $data->link;
+        $dataArray['source'] = $data->source;
+        $dataArray['published_at'] = $data->publishedAt;
+        $dataArray['snippet'] = $data->snippet;
+        $dataArray['score'] = $data->score;
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

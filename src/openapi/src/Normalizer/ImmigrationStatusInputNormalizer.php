@@ -38,18 +38,19 @@ class ImmigrationStatusInputNormalizer implements DenormalizerInterface, Normali
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('sub_type', $data)) {
-            $object->setSubType($data['sub_type']);
+            $object->subType = $data['sub_type'];
         }
         if (\array_key_exists('payload', $data)) {
-            $object->setPayload($this->denormalizer->denormalize($data['payload'], \Vouchsafe\OpenAPI\Model\ImmigrationStatusInputPayload::class, 'json', $context));
+            $object->payload = $this->denormalizer->denormalize($data['payload'], \Vouchsafe\OpenAPI\Model\ImmigrationStatusInputPayload::class, 'json', $context);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['sub_type'] = $data->getSubType();
-        $dataArray['payload'] = $data->getPayload() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getPayload(), 'json', $context));
+        $dataArray['sub_type'] = $data->subType;
+        $normalized = $data->payload === null ? null : $this->normalizer->normalize($data->payload, 'json', $context);
+        $dataArray['payload'] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

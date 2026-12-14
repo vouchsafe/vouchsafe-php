@@ -44,11 +44,11 @@ class SmartLookupInputThresholdsNormalizer implements DenormalizerInterface, Nor
             $data['onlineFootprint'] = (float) $data['onlineFootprint'];
         }
         if (\array_key_exists('aml', $data)) {
-            $object->setAml($data['aml']);
+            $object->aml = $data['aml'];
             unset($data['aml']);
         }
         if (\array_key_exists('onlineFootprint', $data)) {
-            $object->setOnlineFootprint($data['onlineFootprint']);
+            $object->onlineFootprint = $data['onlineFootprint'];
             unset($data['onlineFootprint']);
         }
         foreach ($data as $key => $value) {
@@ -61,11 +61,11 @@ class SmartLookupInputThresholdsNormalizer implements DenormalizerInterface, Nor
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('aml') && null !== $data->getAml()) {
-            $dataArray['aml'] = $data->getAml();
+        if (array_key_exists('aml', get_object_vars($data)) && null !== ($data->aml ?? null)) {
+            $dataArray['aml'] = $data->aml;
         }
-        if ($data->isInitialized('onlineFootprint') && null !== $data->getOnlineFootprint()) {
-            $dataArray['onlineFootprint'] = $data->getOnlineFootprint();
+        if (array_key_exists('onlineFootprint', get_object_vars($data)) && null !== ($data->onlineFootprint ?? null)) {
+            $dataArray['onlineFootprint'] = $data->onlineFootprint;
         }
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

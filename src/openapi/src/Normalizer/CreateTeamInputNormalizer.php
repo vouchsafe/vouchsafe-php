@@ -38,43 +38,46 @@ class CreateTeamInputNormalizer implements DenormalizerInterface, NormalizerInte
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('name', $data)) {
-            $object->setName($data['name']);
+            $object->name = $data['name'];
         }
         if (\array_key_exists('public_name', $data)) {
-            $object->setPublicName($data['public_name']);
+            $object->publicName = $data['public_name'];
         }
         if (\array_key_exists('logo_url', $data)) {
-            $object->setLogoUrl($data['logo_url']);
+            $object->logoUrl = $data['logo_url'];
         }
         if (\array_key_exists('team_admin_emails', $data)) {
             $values = [];
             foreach ($data['team_admin_emails'] as $value) {
                 $values[] = $value;
             }
-            $object->setTeamAdminEmails($values);
+            $object->teamAdminEmails = $values;
         }
         if (\array_key_exists('flow_template', $data)) {
-            $object->setFlowTemplate($data['flow_template']);
+            $object->flowTemplate = $data['flow_template'];
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['name'] = $data->getName();
-        if ($data->isInitialized('publicName') && null !== $data->getPublicName()) {
-            $dataArray['public_name'] = $data->getPublicName();
+        $dataArray['name'] = $data->name;
+        if (array_key_exists('publicName', get_object_vars($data)) && null !== ($data->publicName ?? null)) {
+            $dataArray['public_name'] = $data->publicName;
         }
-        if ($data->isInitialized('logoUrl') && null !== $data->getLogoUrl()) {
-            $dataArray['logo_url'] = $data->getLogoUrl();
+        if (array_key_exists('logoUrl', get_object_vars($data)) && null !== ($data->logoUrl ?? null)) {
+            $dataArray['logo_url'] = $data->logoUrl;
         }
-        $values = [];
-        foreach ($data->getTeamAdminEmails() as $value) {
-            $values[] = $value;
+        $values = null;
+        if (null !== $data->teamAdminEmails) {
+            $values = [];
+            foreach ($data->teamAdminEmails as $value) {
+                $values[] = $value;
+            }
         }
         $dataArray['team_admin_emails'] = $values;
-        if ($data->isInitialized('flowTemplate') && null !== $data->getFlowTemplate()) {
-            $dataArray['flow_template'] = $data->getFlowTemplate();
+        if (array_key_exists('flowTemplate', get_object_vars($data)) && null !== ($data->flowTemplate ?? null)) {
+            $dataArray['flow_template'] = $data->flowTemplate;
         }
         return $dataArray;
     }

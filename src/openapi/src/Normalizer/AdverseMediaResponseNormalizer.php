@@ -41,40 +41,48 @@ class AdverseMediaResponseNormalizer implements DenormalizerInterface, Normalize
             $data['threshold'] = (float) $data['threshold'];
         }
         if (\array_key_exists('status', $data)) {
-            $object->setStatus($data['status']);
+            $object->status = $data['status'];
         }
         if (\array_key_exists('threshold', $data)) {
-            $object->setThreshold($data['threshold']);
+            $object->threshold = $data['threshold'];
         }
         if (\array_key_exists('strong_matches', $data)) {
             $values = [];
             foreach ($data['strong_matches'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \Vouchsafe\OpenAPI\Model\AdverseMediaArticle::class, 'json', $context);
             }
-            $object->setStrongMatches($values);
+            $object->strongMatches = $values;
         }
         if (\array_key_exists('all_results', $data)) {
             $values_1 = [];
             foreach ($data['all_results'] as $value_1) {
                 $values_1[] = $this->denormalizer->denormalize($value_1, \Vouchsafe\OpenAPI\Model\AdverseMediaArticle::class, 'json', $context);
             }
-            $object->setAllResults($values_1);
+            $object->allResults = $values_1;
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['status'] = $data->getStatus();
-        $dataArray['threshold'] = $data->getThreshold();
-        $values = [];
-        foreach ($data->getStrongMatches() as $value) {
-            $values[] = $value === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($value, 'json', $context));
+        $dataArray['status'] = $data->status;
+        $dataArray['threshold'] = $data->threshold;
+        $values = null;
+        if (null !== $data->strongMatches) {
+            $values = [];
+            foreach ($data->strongMatches as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
+            }
         }
         $dataArray['strong_matches'] = $values;
-        $values_1 = [];
-        foreach ($data->getAllResults() as $value_1) {
-            $values_1[] = $value_1 === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($value_1, 'json', $context));
+        $values_1 = null;
+        if (null !== $data->allResults) {
+            $values_1 = [];
+            foreach ($data->allResults as $value_1) {
+                $normalized_1 = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $context);
+                $values_1[] = \is_iterable($normalized_1) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_1) : $normalized_1;
+            }
         }
         $dataArray['all_results'] = $values_1;
         return $dataArray;

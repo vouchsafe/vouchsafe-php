@@ -38,76 +38,76 @@ class GetVerificationResponseNormalizer implements DenormalizerInterface, Normal
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('id', $data)) {
-            $object->setId($data['id']);
+            $object->id = $data['id'];
         }
         if (\array_key_exists('status', $data)) {
-            $object->setStatus($data['status']);
+            $object->status = $data['status'];
         }
         if (\array_key_exists('created_at', $data)) {
-            $object->setCreatedAt($data['created_at']);
+            $object->createdAt = $data['created_at'];
         }
         if (\array_key_exists('erased_at', $data) && $data['erased_at'] !== null) {
-            $object->setErasedAt($data['erased_at']);
+            $object->erasedAt = $data['erased_at'];
         }
-        elseif (\array_key_exists('erased_at', $data) && $data['erased_at'] === null) {
-            $object->setErasedAt(null);
+        elseif (\array_key_exists('erased_at', $data)) {
+            $object->erasedAt = null;
         }
         if (\array_key_exists('erased_by', $data) && $data['erased_by'] !== null) {
-            $object->setErasedBy($data['erased_by']);
+            $object->erasedBy = $data['erased_by'];
         }
-        elseif (\array_key_exists('erased_by', $data) && $data['erased_by'] === null) {
-            $object->setErasedBy(null);
+        elseif (\array_key_exists('erased_by', $data)) {
+            $object->erasedBy = null;
         }
         if (\array_key_exists('expires_at', $data)) {
-            $object->setExpiresAt($data['expires_at']);
+            $object->expiresAt = $data['expires_at'];
         }
         if (\array_key_exists('email', $data) && $data['email'] !== null) {
-            $object->setEmail($data['email']);
+            $object->email = $data['email'];
         }
-        elseif (\array_key_exists('email', $data) && $data['email'] === null) {
-            $object->setEmail(null);
+        elseif (\array_key_exists('email', $data)) {
+            $object->email = null;
         }
         if (\array_key_exists('redirect_url', $data) && $data['redirect_url'] !== null) {
-            $object->setRedirectUrl($data['redirect_url']);
+            $object->redirectUrl = $data['redirect_url'];
         }
-        elseif (\array_key_exists('redirect_url', $data) && $data['redirect_url'] === null) {
-            $object->setRedirectUrl(null);
+        elseif (\array_key_exists('redirect_url', $data)) {
+            $object->redirectUrl = null;
         }
         if (\array_key_exists('pending_redirect_url', $data) && $data['pending_redirect_url'] !== null) {
-            $object->setPendingRedirectUrl($data['pending_redirect_url']);
+            $object->pendingRedirectUrl = $data['pending_redirect_url'];
         }
-        elseif (\array_key_exists('pending_redirect_url', $data) && $data['pending_redirect_url'] === null) {
-            $object->setPendingRedirectUrl(null);
+        elseif (\array_key_exists('pending_redirect_url', $data)) {
+            $object->pendingRedirectUrl = null;
         }
         if (\array_key_exists('failure_redirect_url', $data) && $data['failure_redirect_url'] !== null) {
-            $object->setFailureRedirectUrl($data['failure_redirect_url']);
+            $object->failureRedirectUrl = $data['failure_redirect_url'];
         }
-        elseif (\array_key_exists('failure_redirect_url', $data) && $data['failure_redirect_url'] === null) {
-            $object->setFailureRedirectUrl(null);
+        elseif (\array_key_exists('failure_redirect_url', $data)) {
+            $object->failureRedirectUrl = null;
         }
         if (\array_key_exists('flow_id', $data) && $data['flow_id'] !== null) {
-            $object->setFlowId($data['flow_id']);
+            $object->flowId = $data['flow_id'];
         }
-        elseif (\array_key_exists('flow_id', $data) && $data['flow_id'] === null) {
-            $object->setFlowId(null);
+        elseif (\array_key_exists('flow_id', $data)) {
+            $object->flowId = null;
         }
         if (\array_key_exists('workflow_id', $data) && $data['workflow_id'] !== null) {
-            $object->setWorkflowId($data['workflow_id']);
+            $object->workflowId = $data['workflow_id'];
         }
-        elseif (\array_key_exists('workflow_id', $data) && $data['workflow_id'] === null) {
-            $object->setWorkflowId(null);
+        elseif (\array_key_exists('workflow_id', $data)) {
+            $object->workflowId = null;
         }
         if (\array_key_exists('external_id', $data) && $data['external_id'] !== null) {
-            $object->setExternalId($data['external_id']);
+            $object->externalId = $data['external_id'];
         }
-        elseif (\array_key_exists('external_id', $data) && $data['external_id'] === null) {
-            $object->setExternalId(null);
+        elseif (\array_key_exists('external_id', $data)) {
+            $object->externalId = null;
         }
         if (\array_key_exists('identity_profile', $data)) {
-            $object->setIdentityProfile($data['identity_profile']);
+            $object->identityProfile = $data['identity_profile'];
         }
         if (\array_key_exists('claim_details', $data)) {
-            $object->setClaimDetails($this->denormalizer->denormalize($data['claim_details'], \Vouchsafe\OpenAPI\Model\ClaimDetails::class, 'json', $context));
+            $object->claimDetails = $this->denormalizer->denormalize($data['claim_details'], \Vouchsafe\OpenAPI\Model\ClaimDetails::class, 'json', $context);
         }
         if (\array_key_exists('checks', $data)) {
             $values = [];
@@ -146,7 +146,7 @@ class GetVerificationResponseNormalizer implements DenormalizerInterface, Normal
                 }
                 $values[] = $value_1;
             }
-            $object->setChecks($values);
+            $object->checks = $values;
         }
         if (\array_key_exists('enrichments', $data)) {
             $values_1 = [];
@@ -161,93 +161,119 @@ class GetVerificationResponseNormalizer implements DenormalizerInterface, Normal
                 }
                 $values_1[] = $value_3;
             }
-            $object->setEnrichments($values_1);
+            $object->enrichments = $values_1;
         }
         if (\array_key_exists('certified_details', $data)) {
-            $object->setCertifiedDetails($this->denormalizer->denormalize($data['certified_details'], \Vouchsafe\OpenAPI\Model\CertifiedDetails::class, 'json', $context));
+            $object->certifiedDetails = $this->denormalizer->denormalize($data['certified_details'], \Vouchsafe\OpenAPI\Model\CertifiedDetails::class, 'json', $context);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['id'] = $data->getId();
-        $dataArray['status'] = $data->getStatus();
-        $dataArray['created_at'] = $data->getCreatedAt();
-        if ($data->isInitialized('erasedAt') && null !== $data->getErasedAt()) {
-            $dataArray['erased_at'] = $data->getErasedAt();
+        $dataArray['id'] = $data->id;
+        $dataArray['status'] = $data->status;
+        $dataArray['created_at'] = $data->createdAt;
+        if (array_key_exists('erasedAt', get_object_vars($data)) && null !== ($data->erasedAt ?? null)) {
+            $dataArray['erased_at'] = $data->erasedAt;
         }
-        if ($data->isInitialized('erasedBy') && null !== $data->getErasedBy()) {
-            $dataArray['erased_by'] = $data->getErasedBy();
+        if (array_key_exists('erasedBy', get_object_vars($data)) && null !== ($data->erasedBy ?? null)) {
+            $dataArray['erased_by'] = $data->erasedBy;
         }
-        $dataArray['expires_at'] = $data->getExpiresAt();
-        $dataArray['email'] = $data->getEmail();
-        $dataArray['redirect_url'] = $data->getRedirectUrl();
-        $dataArray['pending_redirect_url'] = $data->getPendingRedirectUrl();
-        $dataArray['failure_redirect_url'] = $data->getFailureRedirectUrl();
-        if ($data->isInitialized('flowId') && null !== $data->getFlowId()) {
-            $dataArray['flow_id'] = $data->getFlowId();
+        $dataArray['expires_at'] = $data->expiresAt;
+        $dataArray['email'] = $data->email;
+        $dataArray['redirect_url'] = $data->redirectUrl;
+        $dataArray['pending_redirect_url'] = $data->pendingRedirectUrl;
+        $dataArray['failure_redirect_url'] = $data->failureRedirectUrl;
+        if (array_key_exists('flowId', get_object_vars($data)) && null !== ($data->flowId ?? null)) {
+            $dataArray['flow_id'] = $data->flowId;
         }
-        if ($data->isInitialized('workflowId') && null !== $data->getWorkflowId()) {
-            $dataArray['workflow_id'] = $data->getWorkflowId();
+        if (array_key_exists('workflowId', get_object_vars($data)) && null !== ($data->workflowId ?? null)) {
+            $dataArray['workflow_id'] = $data->workflowId;
         }
-        $dataArray['external_id'] = $data->getExternalId();
-        if ($data->isInitialized('identityProfile') && null !== $data->getIdentityProfile()) {
-            $dataArray['identity_profile'] = $data->getIdentityProfile();
+        $dataArray['external_id'] = $data->externalId;
+        if (array_key_exists('identityProfile', get_object_vars($data)) && null !== ($data->identityProfile ?? null)) {
+            $dataArray['identity_profile'] = $data->identityProfile;
         }
-        $dataArray['claim_details'] = $data->getClaimDetails() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getClaimDetails(), 'json', $context));
-        $values = [];
-        foreach ($data->getChecks() as $value) {
-            $value_1 = $value;
-            if (is_object($value)) {
-                $value_1 = $value === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($value, 'json', $context));
-            } elseif (is_object($value)) {
-                $value_1 = $value === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($value, 'json', $context));
-            } elseif (is_object($value)) {
-                $value_1 = $value === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($value, 'json', $context));
-            } elseif (is_object($value)) {
-                $value_1 = $value === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($value, 'json', $context));
-            } elseif (is_object($value)) {
-                $value_1 = $value === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($value, 'json', $context));
-            } elseif (is_object($value)) {
-                $value_1 = $value === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($value, 'json', $context));
-            } elseif (is_object($value)) {
-                $value_1 = $value === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($value, 'json', $context));
-            } elseif (is_object($value)) {
-                $value_1 = $value === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($value, 'json', $context));
-            } elseif (is_object($value)) {
-                $value_1 = $value === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($value, 'json', $context));
-            } elseif (is_object($value)) {
-                $value_1 = $value === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($value, 'json', $context));
-            } elseif (is_object($value)) {
-                $value_1 = $value === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($value, 'json', $context));
-            } elseif (is_object($value)) {
-                $value_1 = $value === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($value, 'json', $context));
-            } elseif (is_object($value)) {
-                $value_1 = $value === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($value, 'json', $context));
-            } elseif (is_object($value)) {
-                $value_1 = $value === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($value, 'json', $context));
-            } elseif (is_object($value)) {
-                $value_1 = $value === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($value, 'json', $context));
+        $normalized = $data->claimDetails === null ? null : $this->normalizer->normalize($data->claimDetails, 'json', $context);
+        $dataArray['claim_details'] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
+        $values = null;
+        if (null !== $data->checks) {
+            $values = [];
+            foreach ($data->checks as $value) {
+                $value_1 = $value;
+                if (is_object($value)) {
+                    $normalized_1 = $this->normalizer->normalize($value, 'json', $context);
+                    $value_1 = \is_iterable($normalized_1) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_1) : $normalized_1;
+                } elseif (is_object($value)) {
+                    $normalized_2 = $this->normalizer->normalize($value, 'json', $context);
+                    $value_1 = \is_iterable($normalized_2) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_2) : $normalized_2;
+                } elseif (is_object($value)) {
+                    $normalized_3 = $this->normalizer->normalize($value, 'json', $context);
+                    $value_1 = \is_iterable($normalized_3) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_3) : $normalized_3;
+                } elseif (is_object($value)) {
+                    $normalized_4 = $this->normalizer->normalize($value, 'json', $context);
+                    $value_1 = \is_iterable($normalized_4) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_4) : $normalized_4;
+                } elseif (is_object($value)) {
+                    $normalized_5 = $this->normalizer->normalize($value, 'json', $context);
+                    $value_1 = \is_iterable($normalized_5) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_5) : $normalized_5;
+                } elseif (is_object($value)) {
+                    $normalized_6 = $this->normalizer->normalize($value, 'json', $context);
+                    $value_1 = \is_iterable($normalized_6) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_6) : $normalized_6;
+                } elseif (is_object($value)) {
+                    $normalized_7 = $this->normalizer->normalize($value, 'json', $context);
+                    $value_1 = \is_iterable($normalized_7) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_7) : $normalized_7;
+                } elseif (is_object($value)) {
+                    $normalized_8 = $this->normalizer->normalize($value, 'json', $context);
+                    $value_1 = \is_iterable($normalized_8) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_8) : $normalized_8;
+                } elseif (is_object($value)) {
+                    $normalized_9 = $this->normalizer->normalize($value, 'json', $context);
+                    $value_1 = \is_iterable($normalized_9) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_9) : $normalized_9;
+                } elseif (is_object($value)) {
+                    $normalized_10 = $this->normalizer->normalize($value, 'json', $context);
+                    $value_1 = \is_iterable($normalized_10) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_10) : $normalized_10;
+                } elseif (is_object($value)) {
+                    $normalized_11 = $this->normalizer->normalize($value, 'json', $context);
+                    $value_1 = \is_iterable($normalized_11) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_11) : $normalized_11;
+                } elseif (is_object($value)) {
+                    $normalized_12 = $this->normalizer->normalize($value, 'json', $context);
+                    $value_1 = \is_iterable($normalized_12) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_12) : $normalized_12;
+                } elseif (is_object($value)) {
+                    $normalized_13 = $this->normalizer->normalize($value, 'json', $context);
+                    $value_1 = \is_iterable($normalized_13) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_13) : $normalized_13;
+                } elseif (is_object($value)) {
+                    $normalized_14 = $this->normalizer->normalize($value, 'json', $context);
+                    $value_1 = \is_iterable($normalized_14) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_14) : $normalized_14;
+                } elseif (is_object($value)) {
+                    $normalized_15 = $this->normalizer->normalize($value, 'json', $context);
+                    $value_1 = \is_iterable($normalized_15) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_15) : $normalized_15;
+                }
+                $values[] = $value_1;
             }
-            $values[] = $value_1;
         }
         $dataArray['checks'] = $values;
-        $values_1 = [];
-        foreach ($data->getEnrichments() as $value_2) {
-            $value_3 = $value_2;
-            if (is_object($value_2)) {
-                $value_3 = $value_2 === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($value_2, 'json', $context));
-            } elseif (is_object($value_2)) {
-                $value_3 = $value_2 === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($value_2, 'json', $context));
-            } elseif (is_object($value_2)) {
-                $value_3 = $value_2 === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($value_2, 'json', $context));
+        $values_1 = null;
+        if (null !== $data->enrichments) {
+            $values_1 = [];
+            foreach ($data->enrichments as $value_2) {
+                $value_3 = $value_2;
+                if (is_object($value_2)) {
+                    $normalized_16 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_16) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_16) : $normalized_16;
+                } elseif (is_object($value_2)) {
+                    $normalized_17 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_17) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_17) : $normalized_17;
+                } elseif (is_object($value_2)) {
+                    $normalized_18 = $this->normalizer->normalize($value_2, 'json', $context);
+                    $value_3 = \is_iterable($normalized_18) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_18) : $normalized_18;
+                }
+                $values_1[] = $value_3;
             }
-            $values_1[] = $value_3;
         }
         $dataArray['enrichments'] = $values_1;
-        if ($data->isInitialized('certifiedDetails') && null !== $data->getCertifiedDetails()) {
-            $dataArray['certified_details'] = $data->getCertifiedDetails() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getCertifiedDetails(), 'json', $context));
+        if (array_key_exists('certifiedDetails', get_object_vars($data)) && null !== ($data->certifiedDetails ?? null)) {
+            $normalized_19 = $this->normalizer->normalize($data->certifiedDetails, 'json', $context);
+            $dataArray['certified_details'] = \is_iterable($normalized_19) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_19) : $normalized_19;
         }
         return $dataArray;
     }

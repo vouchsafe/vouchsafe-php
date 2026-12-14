@@ -38,18 +38,19 @@ class AmlVerificationReportNormalizer implements DenormalizerInterface, Normaliz
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('state', $data)) {
-            $object->setState($data['state']);
+            $object->state = $data['state'];
         }
         if (\array_key_exists('checks', $data)) {
-            $object->setChecks($this->denormalizer->denormalize($data['checks'], \Vouchsafe\OpenAPI\Model\RecordAmlVerificationChecksCheckResult::class, 'json', $context));
+            $object->checks = $this->denormalizer->denormalize($data['checks'], \Vouchsafe\OpenAPI\Model\RecordAmlVerificationChecksCheckResult::class, 'json', $context);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['state'] = $data->getState();
-        $dataArray['checks'] = $data->getChecks() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getChecks(), 'json', $context));
+        $dataArray['state'] = $data->state;
+        $normalized = $data->checks === null ? null : $this->normalizer->normalize($data->checks, 'json', $context);
+        $dataArray['checks'] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

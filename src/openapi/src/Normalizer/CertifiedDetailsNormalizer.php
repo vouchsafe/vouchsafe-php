@@ -50,60 +50,60 @@ class CertifiedDetailsNormalizer implements DenormalizerInterface, NormalizerInt
             $data['registration_confirmed'] = (bool) $data['registration_confirmed'];
         }
         if (\array_key_exists('check_type', $data)) {
-            $object->setCheckType($data['check_type']);
+            $object->checkType = $data['check_type'];
         }
         if (\array_key_exists('identity_profile_state', $data)) {
-            $object->setIdentityProfileState($data['identity_profile_state']);
+            $object->identityProfileState = $data['identity_profile_state'];
         }
         if (\array_key_exists('supplementary_code_compliant', $data)) {
-            $object->setSupplementaryCodeCompliant($data['supplementary_code_compliant']);
+            $object->supplementaryCodeCompliant = $data['supplementary_code_compliant'];
         }
         if (\array_key_exists('trust_framework_version', $data)) {
-            $object->setTrustFrameworkVersion($data['trust_framework_version']);
+            $object->trustFrameworkVersion = $data['trust_framework_version'];
         }
         if (\array_key_exists('identity_verified', $data)) {
-            $object->setIdentityVerified($data['identity_verified']);
+            $object->identityVerified = $data['identity_verified'];
         }
         if (\array_key_exists('date_of_identity_check', $data)) {
-            $object->setDateOfIdentityCheck($data['date_of_identity_check']);
+            $object->dateOfIdentityCheck = $data['date_of_identity_check'];
         }
         if (\array_key_exists('address_verified', $data)) {
-            $object->setAddressVerified($data['address_verified']);
+            $object->addressVerified = $data['address_verified'];
         }
         if (\array_key_exists('date_of_address_check', $data)) {
-            $object->setDateOfAddressCheck($data['date_of_address_check']);
+            $object->dateOfAddressCheck = $data['date_of_address_check'];
         }
         if (\array_key_exists('evidence_checked_by', $data)) {
-            $object->setEvidenceCheckedBy($data['evidence_checked_by']);
+            $object->evidenceCheckedBy = $data['evidence_checked_by'];
         }
         if (\array_key_exists('registration_confirmed', $data)) {
-            $object->setRegistrationConfirmed($data['registration_confirmed']);
+            $object->registrationConfirmed = $data['registration_confirmed'];
         }
         if (\array_key_exists('registration_entry', $data)) {
-            $object->setRegistrationEntry($data['registration_entry']);
+            $object->registrationEntry = $data['registration_entry'];
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['check_type'] = $data->getCheckType();
-        $dataArray['identity_profile_state'] = $data->getIdentityProfileState();
-        $dataArray['supplementary_code_compliant'] = $data->getSupplementaryCodeCompliant();
-        $dataArray['trust_framework_version'] = $data->getTrustFrameworkVersion();
-        $dataArray['identity_verified'] = $data->getIdentityVerified();
-        if ($data->isInitialized('dateOfIdentityCheck') && null !== $data->getDateOfIdentityCheck()) {
-            $dataArray['date_of_identity_check'] = $data->getDateOfIdentityCheck();
+        $dataArray['check_type'] = $data->checkType;
+        $dataArray['identity_profile_state'] = $data->identityProfileState;
+        $dataArray['supplementary_code_compliant'] = $data->supplementaryCodeCompliant;
+        $dataArray['trust_framework_version'] = $data->trustFrameworkVersion;
+        $dataArray['identity_verified'] = $data->identityVerified;
+        if (array_key_exists('dateOfIdentityCheck', get_object_vars($data)) && null !== ($data->dateOfIdentityCheck ?? null)) {
+            $dataArray['date_of_identity_check'] = $data->dateOfIdentityCheck;
         }
-        if ($data->isInitialized('addressVerified') && null !== $data->getAddressVerified()) {
-            $dataArray['address_verified'] = $data->getAddressVerified();
+        if (array_key_exists('addressVerified', get_object_vars($data)) && null !== ($data->addressVerified ?? null)) {
+            $dataArray['address_verified'] = $data->addressVerified;
         }
-        if ($data->isInitialized('dateOfAddressCheck') && null !== $data->getDateOfAddressCheck()) {
-            $dataArray['date_of_address_check'] = $data->getDateOfAddressCheck();
+        if (array_key_exists('dateOfAddressCheck', get_object_vars($data)) && null !== ($data->dateOfAddressCheck ?? null)) {
+            $dataArray['date_of_address_check'] = $data->dateOfAddressCheck;
         }
-        $dataArray['evidence_checked_by'] = $data->getEvidenceCheckedBy();
-        $dataArray['registration_confirmed'] = $data->getRegistrationConfirmed();
-        $dataArray['registration_entry'] = $data->getRegistrationEntry();
+        $dataArray['evidence_checked_by'] = $data->evidenceCheckedBy;
+        $dataArray['registration_confirmed'] = $data->registrationConfirmed;
+        $dataArray['registration_entry'] = $data->registrationEntry;
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

@@ -44,41 +44,41 @@ class ApiErrorResponseNormalizer implements DenormalizerInterface, NormalizerInt
             $data['retry_after_seconds'] = (float) $data['retry_after_seconds'];
         }
         if (\array_key_exists('status_code', $data)) {
-            $object->setStatusCode($data['status_code']);
+            $object->statusCode = $data['status_code'];
         }
         if (\array_key_exists('message', $data)) {
-            $object->setMessage($data['message']);
+            $object->message = $data['message'];
         }
         if (\array_key_exists('error_detail', $data)) {
-            $object->setErrorDetail($data['error_detail']);
+            $object->errorDetail = $data['error_detail'];
         }
         if (\array_key_exists('failedReason', $data)) {
-            $object->setFailedReason($data['failedReason']);
+            $object->failedReason = $data['failedReason'];
         }
         if (\array_key_exists('error_code', $data)) {
-            $object->setErrorCode($data['error_code']);
+            $object->errorCode = $data['error_code'];
         }
         if (\array_key_exists('retry_after_seconds', $data)) {
-            $object->setRetryAfterSeconds($data['retry_after_seconds']);
+            $object->retryAfterSeconds = $data['retry_after_seconds'];
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['status_code'] = $data->getStatusCode();
-        $dataArray['message'] = $data->getMessage();
-        if ($data->isInitialized('errorDetail') && null !== $data->getErrorDetail()) {
-            $dataArray['error_detail'] = $data->getErrorDetail();
+        $dataArray['status_code'] = $data->statusCode;
+        $dataArray['message'] = $data->message;
+        if (array_key_exists('errorDetail', get_object_vars($data)) && null !== ($data->errorDetail ?? null)) {
+            $dataArray['error_detail'] = $data->errorDetail;
         }
-        if ($data->isInitialized('failedReason') && null !== $data->getFailedReason()) {
-            $dataArray['failedReason'] = $data->getFailedReason();
+        if (array_key_exists('failedReason', get_object_vars($data)) && null !== ($data->failedReason ?? null)) {
+            $dataArray['failedReason'] = $data->failedReason;
         }
-        if ($data->isInitialized('errorCode') && null !== $data->getErrorCode()) {
-            $dataArray['error_code'] = $data->getErrorCode();
+        if (array_key_exists('errorCode', get_object_vars($data)) && null !== ($data->errorCode ?? null)) {
+            $dataArray['error_code'] = $data->errorCode;
         }
-        if ($data->isInitialized('retryAfterSeconds') && null !== $data->getRetryAfterSeconds()) {
-            $dataArray['retry_after_seconds'] = $data->getRetryAfterSeconds();
+        if (array_key_exists('retryAfterSeconds', get_object_vars($data)) && null !== ($data->retryAfterSeconds ?? null)) {
+            $dataArray['retry_after_seconds'] = $data->retryAfterSeconds;
         }
         return $dataArray;
     }

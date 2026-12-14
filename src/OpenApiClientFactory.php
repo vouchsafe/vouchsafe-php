@@ -5,18 +5,15 @@ final class OpenApiClientFactory
 {
     public static function make($baseUri, $bearerToken = null)
     {
-        $plugins = [];
+        $httpClient = \Symfony\Component\HttpClient\HttpClient::create(
+            $bearerToken ? ['auth_bearer' => (string) $bearerToken] : []
+        );
 
-        $uri = \Http\Discovery\Psr17FactoryDiscovery::findUriFactory()->createUri($baseUri);
-        $plugins[] = new \Http\Client\Common\Plugin\AddHostPlugin($uri, ['replace' => true]);
-        $plugins[] = new \Http\Client\Common\Plugin\BaseUriPlugin($uri, ['replace' => true]);
-
-        if ($bearerToken) {
-            $plugins[] = new \Http\Client\Common\Plugin\HeaderAppendPlugin([
-                'Authorization' => 'Bearer ' . $bearerToken,
-            ]);
-        }
-
-        return \Vouchsafe\OpenAPI\Client::create(null, $plugins);
+        return \Vouchsafe\OpenAPI\Client::create(
+            $httpClient,
+            [new \Jane\Component\OpenApiRuntime\Client\Plugin\ServerUrlHttpClient($baseUri)],
+            [],
+            false // skip the generated default server plugin; $baseUri is applied above
+        );
     }
 }

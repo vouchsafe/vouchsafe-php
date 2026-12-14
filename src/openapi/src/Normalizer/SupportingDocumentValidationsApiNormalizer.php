@@ -38,73 +38,84 @@ class SupportingDocumentValidationsApiNormalizer implements DenormalizerInterfac
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('required_fields_extracted', $data)) {
-            $object->setRequiredFieldsExtracted($this->denormalizer->denormalize($data['required_fields_extracted'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context));
+            $object->requiredFieldsExtracted = $this->denormalizer->denormalize($data['required_fields_extracted'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context);
         }
         if (\array_key_exists('category_match', $data)) {
-            $object->setCategoryMatch($this->denormalizer->denormalize($data['category_match'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context));
+            $object->categoryMatch = $this->denormalizer->denormalize($data['category_match'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context);
         }
         if (\array_key_exists('document_age_valid', $data)) {
-            $object->setDocumentAgeValid($this->denormalizer->denormalize($data['document_age_valid'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context));
+            $object->documentAgeValid = $this->denormalizer->denormalize($data['document_age_valid'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context);
         }
         if (\array_key_exists('document_unique', $data)) {
-            $object->setDocumentUnique($this->denormalizer->denormalize($data['document_unique'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context));
+            $object->documentUnique = $this->denormalizer->denormalize($data['document_unique'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context);
         }
         if (\array_key_exists('date_fields_valid', $data)) {
-            $object->setDateFieldsValid($this->denormalizer->denormalize($data['date_fields_valid'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context));
+            $object->dateFieldsValid = $this->denormalizer->denormalize($data['date_fields_valid'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context);
         }
         if (\array_key_exists('names_consistent', $data)) {
-            $object->setNamesConsistent($this->denormalizer->denormalize($data['names_consistent'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context));
+            $object->namesConsistent = $this->denormalizer->denormalize($data['names_consistent'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context);
         }
         if (\array_key_exists('addresses_consistent', $data)) {
-            $object->setAddressesConsistent($this->denormalizer->denormalize($data['addresses_consistent'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context));
+            $object->addressesConsistent = $this->denormalizer->denormalize($data['addresses_consistent'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context);
         }
         if (\array_key_exists('dates_of_birth_consistent', $data)) {
-            $object->setDatesOfBirthConsistent($this->denormalizer->denormalize($data['dates_of_birth_consistent'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context));
+            $object->datesOfBirthConsistent = $this->denormalizer->denormalize($data['dates_of_birth_consistent'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context);
         }
         if (\array_key_exists('referee_biometrics_dissimilar', $data)) {
-            $object->setRefereeBiometricsDissimilar($this->denormalizer->denormalize($data['referee_biometrics_dissimilar'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context));
+            $object->refereeBiometricsDissimilar = $this->denormalizer->denormalize($data['referee_biometrics_dissimilar'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context);
         }
         if (\array_key_exists('document_complete_and_legible', $data)) {
-            $object->setDocumentCompleteAndLegible($this->denormalizer->denormalize($data['document_complete_and_legible'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context));
+            $object->documentCompleteAndLegible = $this->denormalizer->denormalize($data['document_complete_and_legible'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context);
         }
         if (\array_key_exists('tampering_signals_check', $data)) {
-            $object->setTamperingSignalsCheck($this->denormalizer->denormalize($data['tampering_signals_check'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context));
+            $object->tamperingSignalsCheck = $this->denormalizer->denormalize($data['tampering_signals_check'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['required_fields_extracted'] = $data->getRequiredFieldsExtracted() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getRequiredFieldsExtracted(), 'json', $context));
-        if ($data->isInitialized('categoryMatch') && null !== $data->getCategoryMatch()) {
-            $dataArray['category_match'] = $data->getCategoryMatch() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getCategoryMatch(), 'json', $context));
+        $normalized = $data->requiredFieldsExtracted === null ? null : $this->normalizer->normalize($data->requiredFieldsExtracted, 'json', $context);
+        $dataArray['required_fields_extracted'] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
+        if (array_key_exists('categoryMatch', get_object_vars($data)) && null !== ($data->categoryMatch ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->categoryMatch, 'json', $context);
+            $dataArray['category_match'] = \is_iterable($normalized_1) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        if ($data->isInitialized('documentAgeValid') && null !== $data->getDocumentAgeValid()) {
-            $dataArray['document_age_valid'] = $data->getDocumentAgeValid() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getDocumentAgeValid(), 'json', $context));
+        if (array_key_exists('documentAgeValid', get_object_vars($data)) && null !== ($data->documentAgeValid ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->documentAgeValid, 'json', $context);
+            $dataArray['document_age_valid'] = \is_iterable($normalized_2) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
-        if ($data->isInitialized('documentUnique') && null !== $data->getDocumentUnique()) {
-            $dataArray['document_unique'] = $data->getDocumentUnique() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getDocumentUnique(), 'json', $context));
+        if (array_key_exists('documentUnique', get_object_vars($data)) && null !== ($data->documentUnique ?? null)) {
+            $normalized_3 = $this->normalizer->normalize($data->documentUnique, 'json', $context);
+            $dataArray['document_unique'] = \is_iterable($normalized_3) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
-        if ($data->isInitialized('dateFieldsValid') && null !== $data->getDateFieldsValid()) {
-            $dataArray['date_fields_valid'] = $data->getDateFieldsValid() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getDateFieldsValid(), 'json', $context));
+        if (array_key_exists('dateFieldsValid', get_object_vars($data)) && null !== ($data->dateFieldsValid ?? null)) {
+            $normalized_4 = $this->normalizer->normalize($data->dateFieldsValid, 'json', $context);
+            $dataArray['date_fields_valid'] = \is_iterable($normalized_4) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_4) : $normalized_4;
         }
-        if ($data->isInitialized('namesConsistent') && null !== $data->getNamesConsistent()) {
-            $dataArray['names_consistent'] = $data->getNamesConsistent() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getNamesConsistent(), 'json', $context));
+        if (array_key_exists('namesConsistent', get_object_vars($data)) && null !== ($data->namesConsistent ?? null)) {
+            $normalized_5 = $this->normalizer->normalize($data->namesConsistent, 'json', $context);
+            $dataArray['names_consistent'] = \is_iterable($normalized_5) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_5) : $normalized_5;
         }
-        if ($data->isInitialized('addressesConsistent') && null !== $data->getAddressesConsistent()) {
-            $dataArray['addresses_consistent'] = $data->getAddressesConsistent() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getAddressesConsistent(), 'json', $context));
+        if (array_key_exists('addressesConsistent', get_object_vars($data)) && null !== ($data->addressesConsistent ?? null)) {
+            $normalized_6 = $this->normalizer->normalize($data->addressesConsistent, 'json', $context);
+            $dataArray['addresses_consistent'] = \is_iterable($normalized_6) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_6) : $normalized_6;
         }
-        if ($data->isInitialized('datesOfBirthConsistent') && null !== $data->getDatesOfBirthConsistent()) {
-            $dataArray['dates_of_birth_consistent'] = $data->getDatesOfBirthConsistent() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getDatesOfBirthConsistent(), 'json', $context));
+        if (array_key_exists('datesOfBirthConsistent', get_object_vars($data)) && null !== ($data->datesOfBirthConsistent ?? null)) {
+            $normalized_7 = $this->normalizer->normalize($data->datesOfBirthConsistent, 'json', $context);
+            $dataArray['dates_of_birth_consistent'] = \is_iterable($normalized_7) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_7) : $normalized_7;
         }
-        if ($data->isInitialized('refereeBiometricsDissimilar') && null !== $data->getRefereeBiometricsDissimilar()) {
-            $dataArray['referee_biometrics_dissimilar'] = $data->getRefereeBiometricsDissimilar() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getRefereeBiometricsDissimilar(), 'json', $context));
+        if (array_key_exists('refereeBiometricsDissimilar', get_object_vars($data)) && null !== ($data->refereeBiometricsDissimilar ?? null)) {
+            $normalized_8 = $this->normalizer->normalize($data->refereeBiometricsDissimilar, 'json', $context);
+            $dataArray['referee_biometrics_dissimilar'] = \is_iterable($normalized_8) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_8) : $normalized_8;
         }
-        if ($data->isInitialized('documentCompleteAndLegible') && null !== $data->getDocumentCompleteAndLegible()) {
-            $dataArray['document_complete_and_legible'] = $data->getDocumentCompleteAndLegible() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getDocumentCompleteAndLegible(), 'json', $context));
+        if (array_key_exists('documentCompleteAndLegible', get_object_vars($data)) && null !== ($data->documentCompleteAndLegible ?? null)) {
+            $normalized_9 = $this->normalizer->normalize($data->documentCompleteAndLegible, 'json', $context);
+            $dataArray['document_complete_and_legible'] = \is_iterable($normalized_9) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_9) : $normalized_9;
         }
-        if ($data->isInitialized('tamperingSignalsCheck') && null !== $data->getTamperingSignalsCheck()) {
-            $dataArray['tampering_signals_check'] = $data->getTamperingSignalsCheck() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getTamperingSignalsCheck(), 'json', $context));
+        if (array_key_exists('tamperingSignalsCheck', get_object_vars($data)) && null !== ($data->tamperingSignalsCheck ?? null)) {
+            $normalized_10 = $this->normalizer->normalize($data->tamperingSignalsCheck, 'json', $context);
+            $dataArray['tampering_signals_check'] = \is_iterable($normalized_10) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_10) : $normalized_10;
         }
         return $dataArray;
     }

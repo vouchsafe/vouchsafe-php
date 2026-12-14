@@ -38,46 +38,46 @@ class AlertAccountDetailResponseNormalizer implements DenormalizerInterface, Nor
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('id', $data)) {
-            $object->setId($data['id']);
+            $object->id = $data['id'];
         }
         if (\array_key_exists('first_name', $data) && $data['first_name'] !== null) {
-            $object->setFirstName($data['first_name']);
+            $object->firstName = $data['first_name'];
         }
-        elseif (\array_key_exists('first_name', $data) && $data['first_name'] === null) {
-            $object->setFirstName(null);
+        elseif (\array_key_exists('first_name', $data)) {
+            $object->firstName = null;
         }
         if (\array_key_exists('last_name', $data) && $data['last_name'] !== null) {
-            $object->setLastName($data['last_name']);
+            $object->lastName = $data['last_name'];
         }
-        elseif (\array_key_exists('last_name', $data) && $data['last_name'] === null) {
-            $object->setLastName(null);
+        elseif (\array_key_exists('last_name', $data)) {
+            $object->lastName = null;
         }
         if (\array_key_exists('email', $data) && $data['email'] !== null) {
-            $object->setEmail($data['email']);
+            $object->email = $data['email'];
         }
-        elseif (\array_key_exists('email', $data) && $data['email'] === null) {
-            $object->setEmail(null);
+        elseif (\array_key_exists('email', $data)) {
+            $object->email = null;
         }
         if (\array_key_exists('date_of_birth', $data) && $data['date_of_birth'] !== null) {
-            $object->setDateOfBirth($data['date_of_birth']);
+            $object->dateOfBirth = $data['date_of_birth'];
         }
-        elseif (\array_key_exists('date_of_birth', $data) && $data['date_of_birth'] === null) {
-            $object->setDateOfBirth(null);
+        elseif (\array_key_exists('date_of_birth', $data)) {
+            $object->dateOfBirth = null;
         }
         if (\array_key_exists('alerts_enabled_at', $data) && $data['alerts_enabled_at'] !== null) {
-            $object->setAlertsEnabledAt($data['alerts_enabled_at']);
+            $object->alertsEnabledAt = $data['alerts_enabled_at'];
         }
-        elseif (\array_key_exists('alerts_enabled_at', $data) && $data['alerts_enabled_at'] === null) {
-            $object->setAlertsEnabledAt(null);
+        elseif (\array_key_exists('alerts_enabled_at', $data)) {
+            $object->alertsEnabledAt = null;
         }
         if (\array_key_exists('last_screened_at', $data) && $data['last_screened_at'] !== null) {
-            $object->setLastScreenedAt($data['last_screened_at']);
+            $object->lastScreenedAt = $data['last_screened_at'];
         }
-        elseif (\array_key_exists('last_screened_at', $data) && $data['last_screened_at'] === null) {
-            $object->setLastScreenedAt(null);
+        elseif (\array_key_exists('last_screened_at', $data)) {
+            $object->lastScreenedAt = null;
         }
         if (\array_key_exists('created_at', $data)) {
-            $object->setCreatedAt($data['created_at']);
+            $object->createdAt = $data['created_at'];
         }
         if (\array_key_exists('alerts', $data)) {
             $values = [];
@@ -90,30 +90,35 @@ class AlertAccountDetailResponseNormalizer implements DenormalizerInterface, Nor
                 }
                 $values[] = $value_1;
             }
-            $object->setAlerts($values);
+            $object->alerts = $values;
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['id'] = $data->getId();
-        $dataArray['first_name'] = $data->getFirstName();
-        $dataArray['last_name'] = $data->getLastName();
-        $dataArray['email'] = $data->getEmail();
-        $dataArray['date_of_birth'] = $data->getDateOfBirth();
-        $dataArray['alerts_enabled_at'] = $data->getAlertsEnabledAt();
-        $dataArray['last_screened_at'] = $data->getLastScreenedAt();
-        $dataArray['created_at'] = $data->getCreatedAt();
-        $values = [];
-        foreach ($data->getAlerts() as $value) {
-            $value_1 = $value;
-            if (is_object($value)) {
-                $value_1 = $value === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($value, 'json', $context));
-            } elseif (is_object($value)) {
-                $value_1 = $value === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($value, 'json', $context));
+        $dataArray['id'] = $data->id;
+        $dataArray['first_name'] = $data->firstName;
+        $dataArray['last_name'] = $data->lastName;
+        $dataArray['email'] = $data->email;
+        $dataArray['date_of_birth'] = $data->dateOfBirth;
+        $dataArray['alerts_enabled_at'] = $data->alertsEnabledAt;
+        $dataArray['last_screened_at'] = $data->lastScreenedAt;
+        $dataArray['created_at'] = $data->createdAt;
+        $values = null;
+        if (null !== $data->alerts) {
+            $values = [];
+            foreach ($data->alerts as $value) {
+                $value_1 = $value;
+                if (is_object($value)) {
+                    $normalized = $this->normalizer->normalize($value, 'json', $context);
+                    $value_1 = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
+                } elseif (is_object($value)) {
+                    $normalized_1 = $this->normalizer->normalize($value, 'json', $context);
+                    $value_1 = \is_iterable($normalized_1) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_1) : $normalized_1;
+                }
+                $values[] = $value_1;
             }
-            $values[] = $value_1;
         }
         $dataArray['alerts'] = $values;
         return $dataArray;

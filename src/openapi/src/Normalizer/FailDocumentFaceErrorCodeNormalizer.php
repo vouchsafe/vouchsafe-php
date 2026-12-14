@@ -38,24 +38,27 @@ class FailDocumentFaceErrorCodeNormalizer implements DenormalizerInterface, Norm
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('status', $data)) {
-            $object->setStatus($data['status']);
+            $object->status = $data['status'];
         }
         if (\array_key_exists('failed_reasons', $data)) {
             $values = [];
             foreach ($data['failed_reasons'] as $value) {
                 $values[] = $value;
             }
-            $object->setFailedReasons($values);
+            $object->failedReasons = $values;
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['status'] = $data->getStatus();
-        $values = [];
-        foreach ($data->getFailedReasons() as $value) {
-            $values[] = $value;
+        $dataArray['status'] = $data->status;
+        $values = null;
+        if (null !== $data->failedReasons) {
+            $values = [];
+            foreach ($data->failedReasons as $value) {
+                $values[] = $value;
+            }
         }
         $dataArray['failed_reasons'] = $values;
         return $dataArray;

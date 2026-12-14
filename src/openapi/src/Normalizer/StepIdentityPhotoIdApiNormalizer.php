@@ -38,26 +38,26 @@ class StepIdentityPhotoIdApiNormalizer implements DenormalizerInterface, Normali
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('step', $data)) {
-            $object->setStep($data['step']);
+            $object->step = $data['step'];
         }
         if (\array_key_exists('created_at', $data)) {
-            $object->setCreatedAt($data['created_at']);
+            $object->createdAt = $data['created_at'];
         }
         if (\array_key_exists('outcome', $data)) {
-            $object->setOutcome($data['outcome']);
+            $object->outcome = $data['outcome'];
         }
         if (\array_key_exists('method', $data)) {
-            $object->setMethod($data['method']);
+            $object->method = $data['method'];
         }
         if (\array_key_exists('evidence_type', $data)) {
-            $object->setEvidenceType($data['evidence_type']);
+            $object->evidenceType = $data['evidence_type'];
         }
         if (\array_key_exists('artefacts', $data)) {
             $values = [];
             foreach ($data['artefacts'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \Vouchsafe\OpenAPI\Model\ArtefactApi::class, 'json', $context);
             }
-            $object->setArtefacts($values);
+            $object->artefacts = $values;
         }
         if (\array_key_exists('extracted_details', $data)) {
             $value_1 = $data['extracted_details'];
@@ -76,50 +76,62 @@ class StepIdentityPhotoIdApiNormalizer implements DenormalizerInterface, Normali
             } elseif (is_array($data['extracted_details']) and \array_key_exists('first_name', $data['extracted_details']) and \array_key_exists('last_name', $data['extracted_details']) and \array_key_exists('date_of_birth', $data['extracted_details']) and \array_key_exists('document_number', $data['extracted_details']) and \array_key_exists('expiration_date', $data['extracted_details'])) {
                 $value_1 = $this->denormalizer->denormalize($data['extracted_details'], \Vouchsafe\OpenAPI\Model\UnfamiliarPhotoIdDetailsApi::class, 'json', $context);
             }
-            $object->setExtractedDetails($value_1);
+            $object->extractedDetails = $value_1;
         }
         if (\array_key_exists('validations', $data)) {
             $value_2 = $data['validations'];
             if (is_array($data['validations'])) {
                 $value_2 = $this->denormalizer->denormalize($data['validations'], \Vouchsafe\OpenAPI\Model\RecordStringNever::class, 'json', $context);
             }
-            $object->setValidations($value_2);
+            $object->validations = $value_2;
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['step'] = $data->getStep();
-        $dataArray['created_at'] = $data->getCreatedAt();
-        $dataArray['outcome'] = $data->getOutcome();
-        $dataArray['method'] = $data->getMethod();
-        $dataArray['evidence_type'] = $data->getEvidenceType();
-        $values = [];
-        foreach ($data->getArtefacts() as $value) {
-            $values[] = $value === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($value, 'json', $context));
+        $dataArray['step'] = $data->step;
+        $dataArray['created_at'] = $data->createdAt;
+        $dataArray['outcome'] = $data->outcome;
+        $dataArray['method'] = $data->method;
+        $dataArray['evidence_type'] = $data->evidenceType;
+        $values = null;
+        if (null !== $data->artefacts) {
+            $values = [];
+            foreach ($data->artefacts as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
+            }
         }
         $dataArray['artefacts'] = $values;
-        $value_1 = $data->getExtractedDetails();
-        if (is_object($data->getExtractedDetails())) {
-            $value_1 = $data->getExtractedDetails() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getExtractedDetails(), 'json', $context));
-        } elseif (is_object($data->getExtractedDetails())) {
-            $value_1 = $data->getExtractedDetails() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getExtractedDetails(), 'json', $context));
-        } elseif (is_object($data->getExtractedDetails())) {
-            $value_1 = $data->getExtractedDetails() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getExtractedDetails(), 'json', $context));
-        } elseif (is_object($data->getExtractedDetails())) {
-            $value_1 = $data->getExtractedDetails() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getExtractedDetails(), 'json', $context));
-        } elseif (is_object($data->getExtractedDetails())) {
-            $value_1 = $data->getExtractedDetails() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getExtractedDetails(), 'json', $context));
-        } elseif (is_object($data->getExtractedDetails())) {
-            $value_1 = $data->getExtractedDetails() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getExtractedDetails(), 'json', $context));
-        } elseif (is_object($data->getExtractedDetails())) {
-            $value_1 = $data->getExtractedDetails() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getExtractedDetails(), 'json', $context));
+        $value_1 = $data->extractedDetails;
+        if (is_object($data->extractedDetails)) {
+            $normalized_1 = $this->normalizer->normalize($data->extractedDetails, 'json', $context);
+            $value_1 = \is_iterable($normalized_1) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_1) : $normalized_1;
+        } elseif (is_object($data->extractedDetails)) {
+            $normalized_2 = $this->normalizer->normalize($data->extractedDetails, 'json', $context);
+            $value_1 = \is_iterable($normalized_2) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_2) : $normalized_2;
+        } elseif (is_object($data->extractedDetails)) {
+            $normalized_3 = $this->normalizer->normalize($data->extractedDetails, 'json', $context);
+            $value_1 = \is_iterable($normalized_3) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_3) : $normalized_3;
+        } elseif (is_object($data->extractedDetails)) {
+            $normalized_4 = $this->normalizer->normalize($data->extractedDetails, 'json', $context);
+            $value_1 = \is_iterable($normalized_4) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_4) : $normalized_4;
+        } elseif (is_object($data->extractedDetails)) {
+            $normalized_5 = $this->normalizer->normalize($data->extractedDetails, 'json', $context);
+            $value_1 = \is_iterable($normalized_5) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_5) : $normalized_5;
+        } elseif (is_object($data->extractedDetails)) {
+            $normalized_6 = $this->normalizer->normalize($data->extractedDetails, 'json', $context);
+            $value_1 = \is_iterable($normalized_6) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_6) : $normalized_6;
+        } elseif (is_object($data->extractedDetails)) {
+            $normalized_7 = $this->normalizer->normalize($data->extractedDetails, 'json', $context);
+            $value_1 = \is_iterable($normalized_7) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_7) : $normalized_7;
         }
         $dataArray['extracted_details'] = $value_1;
-        $value_2 = $data->getValidations();
-        if (is_object($data->getValidations())) {
-            $value_2 = $data->getValidations() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getValidations(), 'json', $context));
+        $value_2 = $data->validations;
+        if (is_object($data->validations)) {
+            $normalized_8 = $this->normalizer->normalize($data->validations, 'json', $context);
+            $value_2 = \is_iterable($normalized_8) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_8) : $normalized_8;
         }
         $dataArray['validations'] = $value_2;
         return $dataArray;

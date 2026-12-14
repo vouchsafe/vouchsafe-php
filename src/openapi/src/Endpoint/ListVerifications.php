@@ -6,9 +6,7 @@ class ListVerifications extends \Vouchsafe\OpenAPI\Runtime\Client\BaseEndpoint i
 {
     /**
      * List all verifications for your team.
-     *
      * This can be a long list, so filtering by status is recommended.
-     *
      * > This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
      * @param array{
      *    "status"?: string, //Optional status filter.
@@ -27,7 +25,7 @@ class ListVerifications extends \Vouchsafe\OpenAPI\Runtime\Client\BaseEndpoint i
     {
         return '/verifications';
     }
-    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
+    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         return [[], null];
     }
@@ -49,25 +47,35 @@ class ListVerifications extends \Vouchsafe\OpenAPI\Runtime\Client\BaseEndpoint i
      *
      * @throws \Vouchsafe\OpenAPI\Exception\ListVerificationsBadRequestException
      * @throws \Vouchsafe\OpenAPI\Exception\ListVerificationsUnauthorizedException
+     * @throws \Vouchsafe\OpenAPI\Exception\BadResponseException
      *
-     * @return null|\Vouchsafe\OpenAPI\Model\Verification[]
+     * @return \Vouchsafe\OpenAPI\Model\Verification[]
      */
-    protected function transformResponseBody(\Psr\Http\Message\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
+    protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
         $status = $response->getStatusCode();
-        $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\Verification[]', 'json');
+        $body = $response->getContent(false);
+        if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            return $this->deserializeListResponse($serializer, $body, 'Vouchsafe\OpenAPI\Model\Verification[]', 'json');
         }
-        if (is_null($contentType) === false && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+        if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \Vouchsafe\OpenAPI\Exception\ListVerificationsBadRequestException($serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
         }
-        if (is_null($contentType) === false && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+        if ($contentType !== null && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \Vouchsafe\OpenAPI\Exception\ListVerificationsUnauthorizedException($serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
         }
+        throw new \Vouchsafe\OpenAPI\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
         return ['bearerAuth'];
+    }
+    public function getFetchMode(): string
+    {
+        return \Jane\Component\OpenApiRuntime\Client\FetchMode::Lazy->value;
+    }
+    public function getTargetClass(): ?string
+    {
+        return null;
     }
 }

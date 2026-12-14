@@ -38,39 +38,43 @@ class AMLAlertResponseNormalizer implements DenormalizerInterface, NormalizerInt
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('id', $data)) {
-            $object->setId($data['id']);
+            $object->id = $data['id'];
         }
         if (\array_key_exists('created_at', $data)) {
-            $object->setCreatedAt($data['created_at']);
+            $object->createdAt = $data['created_at'];
         }
         if (\array_key_exists('acknowledged_at', $data) && $data['acknowledged_at'] !== null) {
-            $object->setAcknowledgedAt($data['acknowledged_at']);
+            $object->acknowledgedAt = $data['acknowledged_at'];
         }
-        elseif (\array_key_exists('acknowledged_at', $data) && $data['acknowledged_at'] === null) {
-            $object->setAcknowledgedAt(null);
+        elseif (\array_key_exists('acknowledged_at', $data)) {
+            $object->acknowledgedAt = null;
         }
         if (\array_key_exists('source', $data)) {
-            $object->setSource($data['source']);
+            $object->source = $data['source'];
         }
         if (\array_key_exists('matches', $data)) {
             $values = [];
             foreach ($data['matches'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \Vouchsafe\OpenAPI\Model\AlertMatchResponse::class, 'json', $context);
             }
-            $object->setMatches($values);
+            $object->matches = $values;
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['id'] = $data->getId();
-        $dataArray['created_at'] = $data->getCreatedAt();
-        $dataArray['acknowledged_at'] = $data->getAcknowledgedAt();
-        $dataArray['source'] = $data->getSource();
-        $values = [];
-        foreach ($data->getMatches() as $value) {
-            $values[] = $value === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($value, 'json', $context));
+        $dataArray['id'] = $data->id;
+        $dataArray['created_at'] = $data->createdAt;
+        $dataArray['acknowledged_at'] = $data->acknowledgedAt;
+        $dataArray['source'] = $data->source;
+        $values = null;
+        if (null !== $data->matches) {
+            $values = [];
+            foreach ($data->matches as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
+            }
         }
         $dataArray['matches'] = $values;
         return $dataArray;

@@ -32,8 +32,9 @@ $res = $client->requestVerification([
   'email' => 'foo@bar.com'
 ]);
 
-echo $res->getId();
-echo $res->getUrl();
+// Responses are returned as decoded JSON arrays
+echo $res['id'];
+echo $res['url'];
 ```
 
 ### List verifications

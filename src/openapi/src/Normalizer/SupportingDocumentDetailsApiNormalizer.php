@@ -38,81 +38,82 @@ class SupportingDocumentDetailsApiNormalizer implements DenormalizerInterface, N
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('first_name', $data) && $data['first_name'] !== null) {
-            $object->setFirstName($data['first_name']);
+            $object->firstName = $data['first_name'];
         }
-        elseif (\array_key_exists('first_name', $data) && $data['first_name'] === null) {
-            $object->setFirstName(null);
+        elseif (\array_key_exists('first_name', $data)) {
+            $object->firstName = null;
         }
         if (\array_key_exists('last_name', $data) && $data['last_name'] !== null) {
-            $object->setLastName($data['last_name']);
+            $object->lastName = $data['last_name'];
         }
-        elseif (\array_key_exists('last_name', $data) && $data['last_name'] === null) {
-            $object->setLastName(null);
+        elseif (\array_key_exists('last_name', $data)) {
+            $object->lastName = null;
         }
         if (\array_key_exists('date_of_birth', $data) && $data['date_of_birth'] !== null) {
-            $object->setDateOfBirth($data['date_of_birth']);
+            $object->dateOfBirth = $data['date_of_birth'];
         }
-        elseif (\array_key_exists('date_of_birth', $data) && $data['date_of_birth'] === null) {
-            $object->setDateOfBirth(null);
+        elseif (\array_key_exists('date_of_birth', $data)) {
+            $object->dateOfBirth = null;
         }
         if (\array_key_exists('first_line_of_address', $data) && $data['first_line_of_address'] !== null) {
-            $object->setFirstLineOfAddress($data['first_line_of_address']);
+            $object->firstLineOfAddress = $data['first_line_of_address'];
         }
-        elseif (\array_key_exists('first_line_of_address', $data) && $data['first_line_of_address'] === null) {
-            $object->setFirstLineOfAddress(null);
+        elseif (\array_key_exists('first_line_of_address', $data)) {
+            $object->firstLineOfAddress = null;
         }
         if (\array_key_exists('postcode', $data) && $data['postcode'] !== null) {
-            $object->setPostcode($data['postcode']);
+            $object->postcode = $data['postcode'];
         }
-        elseif (\array_key_exists('postcode', $data) && $data['postcode'] === null) {
-            $object->setPostcode(null);
+        elseif (\array_key_exists('postcode', $data)) {
+            $object->postcode = null;
         }
         if (\array_key_exists('address', $data) && $data['address'] !== null) {
-            $object->setAddress($this->denormalizer->denormalize($data['address'], \Vouchsafe\OpenAPI\Model\SupportingDocumentDetailsApiAddress::class, 'json', $context));
+            $object->address = $this->denormalizer->denormalize($data['address'], \Vouchsafe\OpenAPI\Model\SupportingDocumentDetailsApiAddress::class, 'json', $context);
         }
-        elseif (\array_key_exists('address', $data) && $data['address'] === null) {
-            $object->setAddress(null);
+        elseif (\array_key_exists('address', $data)) {
+            $object->address = null;
         }
         if (\array_key_exists('document_category', $data) && $data['document_category'] !== null) {
-            $object->setDocumentCategory($data['document_category']);
+            $object->documentCategory = $data['document_category'];
         }
-        elseif (\array_key_exists('document_category', $data) && $data['document_category'] === null) {
-            $object->setDocumentCategory(null);
+        elseif (\array_key_exists('document_category', $data)) {
+            $object->documentCategory = null;
         }
         if (\array_key_exists('document_date', $data) && $data['document_date'] !== null) {
-            $object->setDocumentDate($data['document_date']);
+            $object->documentDate = $data['document_date'];
         }
-        elseif (\array_key_exists('document_date', $data) && $data['document_date'] === null) {
-            $object->setDocumentDate(null);
+        elseif (\array_key_exists('document_date', $data)) {
+            $object->documentDate = null;
         }
         if (\array_key_exists('issuer', $data) && $data['issuer'] !== null) {
-            $object->setIssuer($data['issuer']);
+            $object->issuer = $data['issuer'];
         }
-        elseif (\array_key_exists('issuer', $data) && $data['issuer'] === null) {
-            $object->setIssuer(null);
+        elseif (\array_key_exists('issuer', $data)) {
+            $object->issuer = null;
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['first_name'] = $data->getFirstName();
-        $dataArray['last_name'] = $data->getLastName();
-        if ($data->isInitialized('dateOfBirth') && null !== $data->getDateOfBirth()) {
-            $dataArray['date_of_birth'] = $data->getDateOfBirth();
+        $dataArray['first_name'] = $data->firstName;
+        $dataArray['last_name'] = $data->lastName;
+        if (array_key_exists('dateOfBirth', get_object_vars($data)) && null !== ($data->dateOfBirth ?? null)) {
+            $dataArray['date_of_birth'] = $data->dateOfBirth;
         }
-        if ($data->isInitialized('firstLineOfAddress') && null !== $data->getFirstLineOfAddress()) {
-            $dataArray['first_line_of_address'] = $data->getFirstLineOfAddress();
+        if (array_key_exists('firstLineOfAddress', get_object_vars($data)) && null !== ($data->firstLineOfAddress ?? null)) {
+            $dataArray['first_line_of_address'] = $data->firstLineOfAddress;
         }
-        if ($data->isInitialized('postcode') && null !== $data->getPostcode()) {
-            $dataArray['postcode'] = $data->getPostcode();
+        if (array_key_exists('postcode', get_object_vars($data)) && null !== ($data->postcode ?? null)) {
+            $dataArray['postcode'] = $data->postcode;
         }
-        if ($data->isInitialized('address') && null !== $data->getAddress()) {
-            $dataArray['address'] = $data->getAddress() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getAddress(), 'json', $context));
+        if (array_key_exists('address', get_object_vars($data)) && null !== ($data->address ?? null)) {
+            $normalized = $this->normalizer->normalize($data->address, 'json', $context);
+            $dataArray['address'] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
         }
-        $dataArray['document_category'] = $data->getDocumentCategory();
-        $dataArray['document_date'] = $data->getDocumentDate();
-        $dataArray['issuer'] = $data->getIssuer();
+        $dataArray['document_category'] = $data->documentCategory;
+        $dataArray['document_date'] = $data->documentDate;
+        $dataArray['issuer'] = $data->issuer;
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

@@ -38,34 +38,35 @@ class StepAddressDigitalIdApiNormalizer implements DenormalizerInterface, Normal
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('step', $data)) {
-            $object->setStep($data['step']);
+            $object->step = $data['step'];
         }
         if (\array_key_exists('outcome', $data)) {
-            $object->setOutcome($data['outcome']);
+            $object->outcome = $data['outcome'];
         }
         if (\array_key_exists('created_at', $data)) {
-            $object->setCreatedAt($data['created_at']);
+            $object->createdAt = $data['created_at'];
         }
         if (\array_key_exists('method', $data)) {
-            $object->setMethod($data['method']);
+            $object->method = $data['method'];
         }
         if (\array_key_exists('evidence_type', $data)) {
-            $object->setEvidenceType($data['evidence_type']);
+            $object->evidenceType = $data['evidence_type'];
         }
         if (\array_key_exists('extracted_details', $data)) {
-            $object->setExtractedDetails($this->denormalizer->denormalize($data['extracted_details'], \Vouchsafe\OpenAPI\Model\StepAddressDigitalIdApiExtractedDetails::class, 'json', $context));
+            $object->extractedDetails = $this->denormalizer->denormalize($data['extracted_details'], \Vouchsafe\OpenAPI\Model\StepAddressDigitalIdApiExtractedDetails::class, 'json', $context);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['step'] = $data->getStep();
-        $dataArray['outcome'] = $data->getOutcome();
-        $dataArray['created_at'] = $data->getCreatedAt();
-        $dataArray['method'] = $data->getMethod();
-        $dataArray['evidence_type'] = $data->getEvidenceType();
-        $dataArray['extracted_details'] = $data->getExtractedDetails() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getExtractedDetails(), 'json', $context));
+        $dataArray['step'] = $data->step;
+        $dataArray['outcome'] = $data->outcome;
+        $dataArray['created_at'] = $data->createdAt;
+        $dataArray['method'] = $data->method;
+        $dataArray['evidence_type'] = $data->evidenceType;
+        $normalized = $data->extractedDetails === null ? null : $this->normalizer->normalize($data->extractedDetails, 'json', $context);
+        $dataArray['extracted_details'] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

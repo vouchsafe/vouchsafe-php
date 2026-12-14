@@ -8,37 +8,11 @@ class RecordAmlVerificationChecksCheckResult implements AdditionalPropertiesInte
 {
     use AdditionalAndPatternProperties;
     /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
      * @var CheckResult
      */
-    protected $aMLSANCTIONSCHECK;
-    /**
-     * @return CheckResult
-     */
-    public function getAMLSANCTIONSCHECK(): CheckResult
-    {
-        return $this->aMLSANCTIONSCHECK;
-    }
-    /**
-     * @param CheckResult $aMLSANCTIONSCHECK
-     *
-     * @return self
-     */
-    public function setAMLSANCTIONSCHECK(CheckResult $aMLSANCTIONSCHECK): self
-    {
-        $this->initialized['aMLSANCTIONSCHECK'] = true;
-        $this->aMLSANCTIONSCHECK = $aMLSANCTIONSCHECK;
-        return $this;
-    }
+    public CheckResult $aMLSANCTIONSCHECK;
     public function definedProperties(): array
     {
-        return ['aMLSANCTIONSCHECK' => ['AML_SANCTIONS_CHECK', 'getAMLSANCTIONSCHECK', 'setAMLSANCTIONSCHECK']];
+        return ['aMLSANCTIONSCHECK' => 'AML_SANCTIONS_CHECK'];
     }
 }

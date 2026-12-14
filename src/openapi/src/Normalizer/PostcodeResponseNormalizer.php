@@ -42,28 +42,35 @@ class PostcodeResponseNormalizer implements DenormalizerInterface, NormalizerInt
             foreach ($data['addresses'] as $value) {
                 $values[] = $value;
             }
-            $object->setAddresses($values);
+            $object->addresses = $values;
         }
         if (\array_key_exists('addresses_formatted', $data)) {
             $values_1 = [];
             foreach ($data['addresses_formatted'] as $value_1) {
                 $values_1[] = $this->denormalizer->denormalize($value_1, \Vouchsafe\OpenAPI\Model\PostcodeFormattedAddress::class, 'json', $context);
             }
-            $object->setAddressesFormatted($values_1);
+            $object->addressesFormatted = $values_1;
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $values = [];
-        foreach ($data->getAddresses() as $value) {
-            $values[] = $value;
+        $values = null;
+        if (null !== $data->addresses) {
+            $values = [];
+            foreach ($data->addresses as $value) {
+                $values[] = $value;
+            }
         }
         $dataArray['addresses'] = $values;
-        $values_1 = [];
-        foreach ($data->getAddressesFormatted() as $value_1) {
-            $values_1[] = $value_1 === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($value_1, 'json', $context));
+        $values_1 = null;
+        if (null !== $data->addressesFormatted) {
+            $values_1 = [];
+            foreach ($data->addressesFormatted as $value_1) {
+                $normalized = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $context);
+                $values_1[] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
+            }
         }
         $dataArray['addresses_formatted'] = $values_1;
         return $dataArray;

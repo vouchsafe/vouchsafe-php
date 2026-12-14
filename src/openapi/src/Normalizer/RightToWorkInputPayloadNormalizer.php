@@ -38,15 +38,15 @@ class RightToWorkInputPayloadNormalizer implements DenormalizerInterface, Normal
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('company_name', $data)) {
-            $object->setCompanyName($data['company_name']);
+            $object->companyName = $data['company_name'];
             unset($data['company_name']);
         }
         if (\array_key_exists('date_of_birth', $data)) {
-            $object->setDateOfBirth($data['date_of_birth']);
+            $object->dateOfBirth = $data['date_of_birth'];
             unset($data['date_of_birth']);
         }
         if (\array_key_exists('share_code', $data)) {
-            $object->setShareCode($data['share_code']);
+            $object->shareCode = $data['share_code'];
             unset($data['share_code']);
         }
         foreach ($data as $key => $value) {
@@ -59,9 +59,9 @@ class RightToWorkInputPayloadNormalizer implements DenormalizerInterface, Normal
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['company_name'] = $data->getCompanyName();
-        $dataArray['date_of_birth'] = $data->getDateOfBirth();
-        $dataArray['share_code'] = $data->getShareCode();
+        $dataArray['company_name'] = $data->companyName;
+        $dataArray['date_of_birth'] = $data->dateOfBirth;
+        $dataArray['share_code'] = $data->shareCode;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;

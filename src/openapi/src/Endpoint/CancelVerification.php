@@ -7,13 +7,9 @@ class CancelVerification extends \Vouchsafe\OpenAPI\Runtime\Client\BaseEndpoint 
     protected $id;
     /**
      * Cancel an in progress verification.
-     *
      * Only verifications with a status of `InProgress` can be cancelled. Any other status returns a `409`.
-     *
      * Once cancelled, requesting a verification for the same email and flow creates a new verification.
-     *
      * In sandbox mode, you can call this endpoint to see the response for each sandbox verification account. The request does not persist any changes, so the sample verification retains its original status.
-     *
      * > This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
      * @param string $id The verification ID returned when you requested it.
      */
@@ -30,7 +26,7 @@ class CancelVerification extends \Vouchsafe\OpenAPI\Runtime\Client\BaseEndpoint 
     {
         return str_replace(['{id}'], [rawurlencode($this->id)], '/verifications/{id}/cancel');
     }
-    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
+    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         return [[], null];
     }
@@ -44,28 +40,38 @@ class CancelVerification extends \Vouchsafe\OpenAPI\Runtime\Client\BaseEndpoint 
      * @throws \Vouchsafe\OpenAPI\Exception\CancelVerificationUnauthorizedException
      * @throws \Vouchsafe\OpenAPI\Exception\CancelVerificationNotFoundException
      * @throws \Vouchsafe\OpenAPI\Exception\CancelVerificationConflictException
+     * @throws \Vouchsafe\OpenAPI\Exception\BadResponseException
      *
-     * @return null|\Vouchsafe\OpenAPI\Model\GetVerificationResponse
+     * @return \Vouchsafe\OpenAPI\Model\GetVerificationResponse
      */
-    protected function transformResponseBody(\Psr\Http\Message\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
+    protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
         $status = $response->getStatusCode();
-        $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+        $body = $response->getContent(false);
+        if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             return $serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\GetVerificationResponse', 'json');
         }
-        if (is_null($contentType) === false && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+        if ($contentType !== null && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \Vouchsafe\OpenAPI\Exception\CancelVerificationUnauthorizedException($serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
         }
-        if (is_null($contentType) === false && (404 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+        if ($contentType !== null && (404 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \Vouchsafe\OpenAPI\Exception\CancelVerificationNotFoundException($serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
         }
-        if (is_null($contentType) === false && (409 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+        if ($contentType !== null && (409 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \Vouchsafe\OpenAPI\Exception\CancelVerificationConflictException($serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
         }
+        throw new \Vouchsafe\OpenAPI\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
         return ['bearerAuth'];
+    }
+    public function getFetchMode(): string
+    {
+        return \Jane\Component\OpenApiRuntime\Client\FetchMode::Eager->value;
+    }
+    public function getTargetClass(): ?string
+    {
+        return null;
     }
 }

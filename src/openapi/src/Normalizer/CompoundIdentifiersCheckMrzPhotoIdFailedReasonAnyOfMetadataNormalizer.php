@@ -38,7 +38,7 @@ class CompoundIdentifiersCheckMrzPhotoIdFailedReasonAnyOfMetadataNormalizer impl
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('mismatches', $data)) {
-            $object->setMismatches($data['mismatches']);
+            $object->mismatches = $data['mismatches'];
             unset($data['mismatches']);
         }
         foreach ($data as $key => $value) {
@@ -51,7 +51,7 @@ class CompoundIdentifiersCheckMrzPhotoIdFailedReasonAnyOfMetadataNormalizer impl
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['mismatches'] = $data->getMismatches();
+        $dataArray['mismatches'] = $data->mismatches;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;

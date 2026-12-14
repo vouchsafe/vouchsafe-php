@@ -41,45 +41,49 @@ class AlertMatchResponseNormalizer implements DenormalizerInterface, NormalizerI
             $data['score'] = (float) $data['score'];
         }
         if (\array_key_exists('id', $data)) {
-            $object->setId($data['id']);
+            $object->id = $data['id'];
         }
         if (\array_key_exists('opensanctions_id', $data) && $data['opensanctions_id'] !== null) {
-            $object->setOpensanctionsId($data['opensanctions_id']);
+            $object->opensanctionsId = $data['opensanctions_id'];
         }
-        elseif (\array_key_exists('opensanctions_id', $data) && $data['opensanctions_id'] === null) {
-            $object->setOpensanctionsId(null);
+        elseif (\array_key_exists('opensanctions_id', $data)) {
+            $object->opensanctionsId = null;
         }
         if (\array_key_exists('caption', $data)) {
-            $object->setCaption($data['caption']);
+            $object->caption = $data['caption'];
         }
         if (\array_key_exists('entity_type', $data)) {
-            $object->setEntityType($data['entity_type']);
+            $object->entityType = $data['entity_type'];
         }
         if (\array_key_exists('datasets', $data)) {
             $values = [];
             foreach ($data['datasets'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \Vouchsafe\OpenAPI\Model\DatasetReference::class, 'json', $context);
             }
-            $object->setDatasets($values);
+            $object->datasets = $values;
         }
         if (\array_key_exists('score', $data)) {
-            $object->setScore($data['score']);
+            $object->score = $data['score'];
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['id'] = $data->getId();
-        $dataArray['opensanctions_id'] = $data->getOpensanctionsId();
-        $dataArray['caption'] = $data->getCaption();
-        $dataArray['entity_type'] = $data->getEntityType();
-        $values = [];
-        foreach ($data->getDatasets() as $value) {
-            $values[] = $value === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($value, 'json', $context));
+        $dataArray['id'] = $data->id;
+        $dataArray['opensanctions_id'] = $data->opensanctionsId;
+        $dataArray['caption'] = $data->caption;
+        $dataArray['entity_type'] = $data->entityType;
+        $values = null;
+        if (null !== $data->datasets) {
+            $values = [];
+            foreach ($data->datasets as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
+            }
         }
         $dataArray['datasets'] = $values;
-        $dataArray['score'] = $data->getScore();
+        $dataArray['score'] = $data->score;
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

@@ -41,37 +41,41 @@ class SmartLookupMetadataApiNormalizer implements DenormalizerInterface, Normali
             $data['billable'] = (bool) $data['billable'];
         }
         if (\array_key_exists('thresholds', $data)) {
-            $object->setThresholds($this->denormalizer->denormalize($data['thresholds'], \Vouchsafe\OpenAPI\Model\SmartLookupMetadataApiThresholds::class, 'json', $context));
+            $object->thresholds = $this->denormalizer->denormalize($data['thresholds'], \Vouchsafe\OpenAPI\Model\SmartLookupMetadataApiThresholds::class, 'json', $context);
         }
         if (\array_key_exists('billable', $data)) {
-            $object->setBillable($data['billable']);
+            $object->billable = $data['billable'];
         }
         if (\array_key_exists('creditBureauVerification', $data)) {
-            $object->setCreditBureauVerification($this->denormalizer->denormalize($data['creditBureauVerification'], \Vouchsafe\OpenAPI\Model\RecordStringUnknown::class, 'json', $context));
+            $object->creditBureauVerification = $this->denormalizer->denormalize($data['creditBureauVerification'], \Vouchsafe\OpenAPI\Model\RecordStringUnknown::class, 'json', $context);
         }
         if (\array_key_exists('onlineFootprintVerification', $data)) {
-            $object->setOnlineFootprintVerification($this->denormalizer->denormalize($data['onlineFootprintVerification'], \Vouchsafe\OpenAPI\Model\RecordStringUnknown::class, 'json', $context));
+            $object->onlineFootprintVerification = $this->denormalizer->denormalize($data['onlineFootprintVerification'], \Vouchsafe\OpenAPI\Model\RecordStringUnknown::class, 'json', $context);
         }
         if (\array_key_exists('amlVerification', $data)) {
-            $object->setAmlVerification($this->denormalizer->denormalize($data['amlVerification'], \Vouchsafe\OpenAPI\Model\RecordStringUnknown::class, 'json', $context));
+            $object->amlVerification = $this->denormalizer->denormalize($data['amlVerification'], \Vouchsafe\OpenAPI\Model\RecordStringUnknown::class, 'json', $context);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['thresholds'] = $data->getThresholds() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getThresholds(), 'json', $context));
-        if ($data->isInitialized('billable') && null !== $data->getBillable()) {
-            $dataArray['billable'] = $data->getBillable();
+        $normalized = $data->thresholds === null ? null : $this->normalizer->normalize($data->thresholds, 'json', $context);
+        $dataArray['thresholds'] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
+        if (array_key_exists('billable', get_object_vars($data)) && null !== ($data->billable ?? null)) {
+            $dataArray['billable'] = $data->billable;
         }
-        if ($data->isInitialized('creditBureauVerification') && null !== $data->getCreditBureauVerification()) {
-            $dataArray['creditBureauVerification'] = $data->getCreditBureauVerification() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getCreditBureauVerification(), 'json', $context));
+        if (array_key_exists('creditBureauVerification', get_object_vars($data)) && null !== ($data->creditBureauVerification ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->creditBureauVerification, 'json', $context);
+            $dataArray['creditBureauVerification'] = \is_iterable($normalized_1) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        if ($data->isInitialized('onlineFootprintVerification') && null !== $data->getOnlineFootprintVerification()) {
-            $dataArray['onlineFootprintVerification'] = $data->getOnlineFootprintVerification() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getOnlineFootprintVerification(), 'json', $context));
+        if (array_key_exists('onlineFootprintVerification', get_object_vars($data)) && null !== ($data->onlineFootprintVerification ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->onlineFootprintVerification, 'json', $context);
+            $dataArray['onlineFootprintVerification'] = \is_iterable($normalized_2) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
-        if ($data->isInitialized('amlVerification') && null !== $data->getAmlVerification()) {
-            $dataArray['amlVerification'] = $data->getAmlVerification() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getAmlVerification(), 'json', $context));
+        if (array_key_exists('amlVerification', get_object_vars($data)) && null !== ($data->amlVerification ?? null)) {
+            $normalized_3 = $this->normalizer->normalize($data->amlVerification, 'json', $context);
+            $dataArray['amlVerification'] = \is_iterable($normalized_3) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
         return $dataArray;
     }

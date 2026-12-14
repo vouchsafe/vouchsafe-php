@@ -38,57 +38,57 @@ class AddressDetailsApiNormalizer implements DenormalizerInterface, NormalizerIn
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('residence_number', $data)) {
-            $object->setResidenceNumber($data['residence_number']);
+            $object->residenceNumber = $data['residence_number'];
         }
         if (\array_key_exists('building_name', $data)) {
-            $object->setBuildingName($data['building_name']);
+            $object->buildingName = $data['building_name'];
         }
         if (\array_key_exists('street', $data)) {
-            $object->setStreet($data['street']);
+            $object->street = $data['street'];
         }
         if (\array_key_exists('city', $data)) {
-            $object->setCity($data['city']);
+            $object->city = $data['city'];
         }
         if (\array_key_exists('postcode', $data)) {
-            $object->setPostcode($data['postcode']);
+            $object->postcode = $data['postcode'];
         }
         if (\array_key_exists('country', $data)) {
-            $object->setCountry($data['country']);
+            $object->country = $data['country'];
         }
         if (\array_key_exists('country_code', $data)) {
-            $object->setCountryCode($data['country_code']);
+            $object->countryCode = $data['country_code'];
         }
         if (\array_key_exists('region', $data)) {
-            $object->setRegion($data['region']);
+            $object->region = $data['region'];
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('residenceNumber') && null !== $data->getResidenceNumber()) {
-            $dataArray['residence_number'] = $data->getResidenceNumber();
+        if (array_key_exists('residenceNumber', get_object_vars($data)) && null !== ($data->residenceNumber ?? null)) {
+            $dataArray['residence_number'] = $data->residenceNumber;
         }
-        if ($data->isInitialized('buildingName') && null !== $data->getBuildingName()) {
-            $dataArray['building_name'] = $data->getBuildingName();
+        if (array_key_exists('buildingName', get_object_vars($data)) && null !== ($data->buildingName ?? null)) {
+            $dataArray['building_name'] = $data->buildingName;
         }
-        if ($data->isInitialized('street') && null !== $data->getStreet()) {
-            $dataArray['street'] = $data->getStreet();
+        if (array_key_exists('street', get_object_vars($data)) && null !== ($data->street ?? null)) {
+            $dataArray['street'] = $data->street;
         }
-        if ($data->isInitialized('city') && null !== $data->getCity()) {
-            $dataArray['city'] = $data->getCity();
+        if (array_key_exists('city', get_object_vars($data)) && null !== ($data->city ?? null)) {
+            $dataArray['city'] = $data->city;
         }
-        if ($data->isInitialized('postcode') && null !== $data->getPostcode()) {
-            $dataArray['postcode'] = $data->getPostcode();
+        if (array_key_exists('postcode', get_object_vars($data)) && null !== ($data->postcode ?? null)) {
+            $dataArray['postcode'] = $data->postcode;
         }
-        if ($data->isInitialized('country') && null !== $data->getCountry()) {
-            $dataArray['country'] = $data->getCountry();
+        if (array_key_exists('country', get_object_vars($data)) && null !== ($data->country ?? null)) {
+            $dataArray['country'] = $data->country;
         }
-        if ($data->isInitialized('countryCode') && null !== $data->getCountryCode()) {
-            $dataArray['country_code'] = $data->getCountryCode();
+        if (array_key_exists('countryCode', get_object_vars($data)) && null !== ($data->countryCode ?? null)) {
+            $dataArray['country_code'] = $data->countryCode;
         }
-        if ($data->isInitialized('region') && null !== $data->getRegion()) {
-            $dataArray['region'] = $data->getRegion();
+        if (array_key_exists('region', get_object_vars($data)) && null !== ($data->region ?? null)) {
+            $dataArray['region'] = $data->region;
         }
         return $dataArray;
     }

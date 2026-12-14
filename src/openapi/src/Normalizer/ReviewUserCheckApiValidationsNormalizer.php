@@ -38,15 +38,15 @@ class ReviewUserCheckApiValidationsNormalizer implements DenormalizerInterface, 
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('referee_confirmed_photo', $data)) {
-            $object->setRefereeConfirmedPhoto($this->denormalizer->denormalize($data['referee_confirmed_photo'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context));
+            $object->refereeConfirmedPhoto = $this->denormalizer->denormalize($data['referee_confirmed_photo'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context);
             unset($data['referee_confirmed_photo']);
         }
         if (\array_key_exists('referee_confirmed_date_of_birth', $data)) {
-            $object->setRefereeConfirmedDateOfBirth($this->denormalizer->denormalize($data['referee_confirmed_date_of_birth'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context));
+            $object->refereeConfirmedDateOfBirth = $this->denormalizer->denormalize($data['referee_confirmed_date_of_birth'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context);
             unset($data['referee_confirmed_date_of_birth']);
         }
         if (\array_key_exists('referee_confirmed_name', $data)) {
-            $object->setRefereeConfirmedName($this->denormalizer->denormalize($data['referee_confirmed_name'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context));
+            $object->refereeConfirmedName = $this->denormalizer->denormalize($data['referee_confirmed_name'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context);
             unset($data['referee_confirmed_name']);
         }
         foreach ($data as $key => $value) {
@@ -59,14 +59,17 @@ class ReviewUserCheckApiValidationsNormalizer implements DenormalizerInterface, 
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('refereeConfirmedPhoto') && null !== $data->getRefereeConfirmedPhoto()) {
-            $dataArray['referee_confirmed_photo'] = $data->getRefereeConfirmedPhoto() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getRefereeConfirmedPhoto(), 'json', $context));
+        if (array_key_exists('refereeConfirmedPhoto', get_object_vars($data)) && null !== ($data->refereeConfirmedPhoto ?? null)) {
+            $normalized = $this->normalizer->normalize($data->refereeConfirmedPhoto, 'json', $context);
+            $dataArray['referee_confirmed_photo'] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('refereeConfirmedDateOfBirth') && null !== $data->getRefereeConfirmedDateOfBirth()) {
-            $dataArray['referee_confirmed_date_of_birth'] = $data->getRefereeConfirmedDateOfBirth() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getRefereeConfirmedDateOfBirth(), 'json', $context));
+        if (array_key_exists('refereeConfirmedDateOfBirth', get_object_vars($data)) && null !== ($data->refereeConfirmedDateOfBirth ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->refereeConfirmedDateOfBirth, 'json', $context);
+            $dataArray['referee_confirmed_date_of_birth'] = \is_iterable($normalized_1) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        if ($data->isInitialized('refereeConfirmedName') && null !== $data->getRefereeConfirmedName()) {
-            $dataArray['referee_confirmed_name'] = $data->getRefereeConfirmedName() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getRefereeConfirmedName(), 'json', $context));
+        if (array_key_exists('refereeConfirmedName', get_object_vars($data)) && null !== ($data->refereeConfirmedName ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->refereeConfirmedName, 'json', $context);
+            $dataArray['referee_confirmed_name'] = \is_iterable($normalized_2) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

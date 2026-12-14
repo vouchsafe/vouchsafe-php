@@ -38,33 +38,38 @@ class EvisaValidationsApiNormalizer implements DenormalizerInterface, Normalizer
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('evisa_exists', $data)) {
-            $object->setEvisaExists($this->denormalizer->denormalize($data['evisa_exists'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context));
+            $object->evisaExists = $this->denormalizer->denormalize($data['evisa_exists'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context);
         }
         if (\array_key_exists('required_fields_extracted', $data)) {
-            $object->setRequiredFieldsExtracted($this->denormalizer->denormalize($data['required_fields_extracted'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context));
+            $object->requiredFieldsExtracted = $this->denormalizer->denormalize($data['required_fields_extracted'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context);
         }
         if (\array_key_exists('evisa_started', $data)) {
-            $object->setEvisaStarted($this->denormalizer->denormalize($data['evisa_started'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context));
+            $object->evisaStarted = $this->denormalizer->denormalize($data['evisa_started'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context);
         }
         if (\array_key_exists('evisa_not_expired', $data)) {
-            $object->setEvisaNotExpired($this->denormalizer->denormalize($data['evisa_not_expired'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context));
+            $object->evisaNotExpired = $this->denormalizer->denormalize($data['evisa_not_expired'], \Vouchsafe\OpenAPI\Model\ValidationOutcomeApi::class, 'json', $context);
         }
         if (\array_key_exists('face_match', $data)) {
-            $object->setFaceMatch($this->denormalizer->denormalize($data['face_match'], \Vouchsafe\OpenAPI\Model\EvisaValidationsApiFaceMatch::class, 'json', $context));
+            $object->faceMatch = $this->denormalizer->denormalize($data['face_match'], \Vouchsafe\OpenAPI\Model\EvisaValidationsApiFaceMatch::class, 'json', $context);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['evisa_exists'] = $data->getEvisaExists() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getEvisaExists(), 'json', $context));
-        $dataArray['required_fields_extracted'] = $data->getRequiredFieldsExtracted() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getRequiredFieldsExtracted(), 'json', $context));
-        if ($data->isInitialized('evisaStarted') && null !== $data->getEvisaStarted()) {
-            $dataArray['evisa_started'] = $data->getEvisaStarted() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getEvisaStarted(), 'json', $context));
+        $normalized = $data->evisaExists === null ? null : $this->normalizer->normalize($data->evisaExists, 'json', $context);
+        $dataArray['evisa_exists'] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
+        $normalized_1 = $data->requiredFieldsExtracted === null ? null : $this->normalizer->normalize($data->requiredFieldsExtracted, 'json', $context);
+        $dataArray['required_fields_extracted'] = \is_iterable($normalized_1) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_1) : $normalized_1;
+        if (array_key_exists('evisaStarted', get_object_vars($data)) && null !== ($data->evisaStarted ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->evisaStarted, 'json', $context);
+            $dataArray['evisa_started'] = \is_iterable($normalized_2) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
-        $dataArray['evisa_not_expired'] = $data->getEvisaNotExpired() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getEvisaNotExpired(), 'json', $context));
-        if ($data->isInitialized('faceMatch') && null !== $data->getFaceMatch()) {
-            $dataArray['face_match'] = $data->getFaceMatch() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getFaceMatch(), 'json', $context));
+        $normalized_3 = $data->evisaNotExpired === null ? null : $this->normalizer->normalize($data->evisaNotExpired, 'json', $context);
+        $dataArray['evisa_not_expired'] = \is_iterable($normalized_3) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_3) : $normalized_3;
+        if (array_key_exists('faceMatch', get_object_vars($data)) && null !== ($data->faceMatch ?? null)) {
+            $normalized_4 = $this->normalizer->normalize($data->faceMatch, 'json', $context);
+            $dataArray['face_match'] = \is_iterable($normalized_4) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_4) : $normalized_4;
         }
         return $dataArray;
     }

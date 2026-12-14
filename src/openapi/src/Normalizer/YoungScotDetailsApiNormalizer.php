@@ -38,45 +38,45 @@ class YoungScotDetailsApiNormalizer implements DenormalizerInterface, Normalizer
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('first_name', $data) && $data['first_name'] !== null) {
-            $object->setFirstName($data['first_name']);
+            $object->firstName = $data['first_name'];
         }
-        elseif (\array_key_exists('first_name', $data) && $data['first_name'] === null) {
-            $object->setFirstName(null);
+        elseif (\array_key_exists('first_name', $data)) {
+            $object->firstName = null;
         }
         if (\array_key_exists('last_name', $data) && $data['last_name'] !== null) {
-            $object->setLastName($data['last_name']);
+            $object->lastName = $data['last_name'];
         }
-        elseif (\array_key_exists('last_name', $data) && $data['last_name'] === null) {
-            $object->setLastName(null);
+        elseif (\array_key_exists('last_name', $data)) {
+            $object->lastName = null;
         }
         if (\array_key_exists('date_of_birth', $data) && $data['date_of_birth'] !== null) {
-            $object->setDateOfBirth($data['date_of_birth']);
+            $object->dateOfBirth = $data['date_of_birth'];
         }
-        elseif (\array_key_exists('date_of_birth', $data) && $data['date_of_birth'] === null) {
-            $object->setDateOfBirth(null);
+        elseif (\array_key_exists('date_of_birth', $data)) {
+            $object->dateOfBirth = null;
         }
         if (\array_key_exists('document_number', $data) && $data['document_number'] !== null) {
-            $object->setDocumentNumber($data['document_number']);
+            $object->documentNumber = $data['document_number'];
         }
-        elseif (\array_key_exists('document_number', $data) && $data['document_number'] === null) {
-            $object->setDocumentNumber(null);
+        elseif (\array_key_exists('document_number', $data)) {
+            $object->documentNumber = null;
         }
         if (\array_key_exists('expiration_date', $data) && $data['expiration_date'] !== null) {
-            $object->setExpirationDate($data['expiration_date']);
+            $object->expirationDate = $data['expiration_date'];
         }
-        elseif (\array_key_exists('expiration_date', $data) && $data['expiration_date'] === null) {
-            $object->setExpirationDate(null);
+        elseif (\array_key_exists('expiration_date', $data)) {
+            $object->expirationDate = null;
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['first_name'] = $data->getFirstName();
-        $dataArray['last_name'] = $data->getLastName();
-        $dataArray['date_of_birth'] = $data->getDateOfBirth();
-        $dataArray['document_number'] = $data->getDocumentNumber();
-        $dataArray['expiration_date'] = $data->getExpirationDate();
+        $dataArray['first_name'] = $data->firstName;
+        $dataArray['last_name'] = $data->lastName;
+        $dataArray['date_of_birth'] = $data->dateOfBirth;
+        $dataArray['document_number'] = $data->documentNumber;
+        $dataArray['expiration_date'] = $data->expirationDate;
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

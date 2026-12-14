@@ -38,57 +38,57 @@ class AlertAccountResponseNormalizer implements DenormalizerInterface, Normalize
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('id', $data)) {
-            $object->setId($data['id']);
+            $object->id = $data['id'];
         }
         if (\array_key_exists('first_name', $data) && $data['first_name'] !== null) {
-            $object->setFirstName($data['first_name']);
+            $object->firstName = $data['first_name'];
         }
-        elseif (\array_key_exists('first_name', $data) && $data['first_name'] === null) {
-            $object->setFirstName(null);
+        elseif (\array_key_exists('first_name', $data)) {
+            $object->firstName = null;
         }
         if (\array_key_exists('last_name', $data) && $data['last_name'] !== null) {
-            $object->setLastName($data['last_name']);
+            $object->lastName = $data['last_name'];
         }
-        elseif (\array_key_exists('last_name', $data) && $data['last_name'] === null) {
-            $object->setLastName(null);
+        elseif (\array_key_exists('last_name', $data)) {
+            $object->lastName = null;
         }
         if (\array_key_exists('alerts_enabled_at', $data) && $data['alerts_enabled_at'] !== null) {
-            $object->setAlertsEnabledAt($data['alerts_enabled_at']);
+            $object->alertsEnabledAt = $data['alerts_enabled_at'];
         }
-        elseif (\array_key_exists('alerts_enabled_at', $data) && $data['alerts_enabled_at'] === null) {
-            $object->setAlertsEnabledAt(null);
+        elseif (\array_key_exists('alerts_enabled_at', $data)) {
+            $object->alertsEnabledAt = null;
         }
         if (\array_key_exists('last_screened_at', $data) && $data['last_screened_at'] !== null) {
-            $object->setLastScreenedAt($data['last_screened_at']);
+            $object->lastScreenedAt = $data['last_screened_at'];
         }
-        elseif (\array_key_exists('last_screened_at', $data) && $data['last_screened_at'] === null) {
-            $object->setLastScreenedAt(null);
+        elseif (\array_key_exists('last_screened_at', $data)) {
+            $object->lastScreenedAt = null;
         }
         if (\array_key_exists('created_at', $data)) {
-            $object->setCreatedAt($data['created_at']);
+            $object->createdAt = $data['created_at'];
         }
         if (\array_key_exists('status', $data)) {
-            $object->setStatus($data['status']);
+            $object->status = $data['status'];
         }
         if (\array_key_exists('risk_type', $data) && $data['risk_type'] !== null) {
-            $object->setRiskType($data['risk_type']);
+            $object->riskType = $data['risk_type'];
         }
-        elseif (\array_key_exists('risk_type', $data) && $data['risk_type'] === null) {
-            $object->setRiskType(null);
+        elseif (\array_key_exists('risk_type', $data)) {
+            $object->riskType = null;
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['id'] = $data->getId();
-        $dataArray['first_name'] = $data->getFirstName();
-        $dataArray['last_name'] = $data->getLastName();
-        $dataArray['alerts_enabled_at'] = $data->getAlertsEnabledAt();
-        $dataArray['last_screened_at'] = $data->getLastScreenedAt();
-        $dataArray['created_at'] = $data->getCreatedAt();
-        $dataArray['status'] = $data->getStatus();
-        $dataArray['risk_type'] = $data->getRiskType();
+        $dataArray['id'] = $data->id;
+        $dataArray['first_name'] = $data->firstName;
+        $dataArray['last_name'] = $data->lastName;
+        $dataArray['alerts_enabled_at'] = $data->alertsEnabledAt;
+        $dataArray['last_screened_at'] = $data->lastScreenedAt;
+        $dataArray['created_at'] = $data->createdAt;
+        $dataArray['status'] = $data->status;
+        $dataArray['risk_type'] = $data->riskType;
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

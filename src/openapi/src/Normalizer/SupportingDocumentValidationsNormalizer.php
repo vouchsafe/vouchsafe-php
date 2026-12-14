@@ -38,39 +38,44 @@ class SupportingDocumentValidationsNormalizer implements DenormalizerInterface, 
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('required_fields_extracted', $data)) {
-            $object->setRequiredFieldsExtracted($this->denormalizer->denormalize($data['required_fields_extracted'], \Vouchsafe\OpenAPI\Model\RequiredFieldsExtractedResult::class, 'json', $context));
+            $object->requiredFieldsExtracted = $this->denormalizer->denormalize($data['required_fields_extracted'], \Vouchsafe\OpenAPI\Model\RequiredFieldsExtractedResult::class, 'json', $context);
         }
         if (\array_key_exists('category_match', $data)) {
-            $object->setCategoryMatch($this->denormalizer->denormalize($data['category_match'], \Vouchsafe\OpenAPI\Model\CategoryMatchResult::class, 'json', $context));
+            $object->categoryMatch = $this->denormalizer->denormalize($data['category_match'], \Vouchsafe\OpenAPI\Model\CategoryMatchResult::class, 'json', $context);
         }
         if (\array_key_exists('document_age_valid', $data)) {
-            $object->setDocumentAgeValid($this->denormalizer->denormalize($data['document_age_valid'], \Vouchsafe\OpenAPI\Model\DocumentAgeValidResult::class, 'json', $context));
+            $object->documentAgeValid = $this->denormalizer->denormalize($data['document_age_valid'], \Vouchsafe\OpenAPI\Model\DocumentAgeValidResult::class, 'json', $context);
         }
         if (\array_key_exists('document_complete_and_legible', $data)) {
-            $object->setDocumentCompleteAndLegible($this->denormalizer->denormalize($data['document_complete_and_legible'], \Vouchsafe\OpenAPI\Model\DocumentCompleteAndLegibleResult::class, 'json', $context));
+            $object->documentCompleteAndLegible = $this->denormalizer->denormalize($data['document_complete_and_legible'], \Vouchsafe\OpenAPI\Model\DocumentCompleteAndLegibleResult::class, 'json', $context);
         }
         if (\array_key_exists('tampering_signals_check', $data)) {
-            $object->setTamperingSignalsCheck($this->denormalizer->denormalize($data['tampering_signals_check'], \Vouchsafe\OpenAPI\Model\TamperingSignalsCheckResult::class, 'json', $context));
+            $object->tamperingSignalsCheck = $this->denormalizer->denormalize($data['tampering_signals_check'], \Vouchsafe\OpenAPI\Model\TamperingSignalsCheckResult::class, 'json', $context);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('requiredFieldsExtracted') && null !== $data->getRequiredFieldsExtracted()) {
-            $dataArray['required_fields_extracted'] = $data->getRequiredFieldsExtracted() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getRequiredFieldsExtracted(), 'json', $context));
+        if (array_key_exists('requiredFieldsExtracted', get_object_vars($data)) && null !== ($data->requiredFieldsExtracted ?? null)) {
+            $normalized = $this->normalizer->normalize($data->requiredFieldsExtracted, 'json', $context);
+            $dataArray['required_fields_extracted'] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('categoryMatch') && null !== $data->getCategoryMatch()) {
-            $dataArray['category_match'] = $data->getCategoryMatch() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getCategoryMatch(), 'json', $context));
+        if (array_key_exists('categoryMatch', get_object_vars($data)) && null !== ($data->categoryMatch ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->categoryMatch, 'json', $context);
+            $dataArray['category_match'] = \is_iterable($normalized_1) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        if ($data->isInitialized('documentAgeValid') && null !== $data->getDocumentAgeValid()) {
-            $dataArray['document_age_valid'] = $data->getDocumentAgeValid() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getDocumentAgeValid(), 'json', $context));
+        if (array_key_exists('documentAgeValid', get_object_vars($data)) && null !== ($data->documentAgeValid ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->documentAgeValid, 'json', $context);
+            $dataArray['document_age_valid'] = \is_iterable($normalized_2) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
-        if ($data->isInitialized('documentCompleteAndLegible') && null !== $data->getDocumentCompleteAndLegible()) {
-            $dataArray['document_complete_and_legible'] = $data->getDocumentCompleteAndLegible() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getDocumentCompleteAndLegible(), 'json', $context));
+        if (array_key_exists('documentCompleteAndLegible', get_object_vars($data)) && null !== ($data->documentCompleteAndLegible ?? null)) {
+            $normalized_3 = $this->normalizer->normalize($data->documentCompleteAndLegible, 'json', $context);
+            $dataArray['document_complete_and_legible'] = \is_iterable($normalized_3) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
-        if ($data->isInitialized('tamperingSignalsCheck') && null !== $data->getTamperingSignalsCheck()) {
-            $dataArray['tampering_signals_check'] = $data->getTamperingSignalsCheck() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getTamperingSignalsCheck(), 'json', $context));
+        if (array_key_exists('tamperingSignalsCheck', get_object_vars($data)) && null !== ($data->tamperingSignalsCheck ?? null)) {
+            $normalized_4 = $this->normalizer->normalize($data->tamperingSignalsCheck, 'json', $context);
+            $dataArray['tampering_signals_check'] = \is_iterable($normalized_4) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_4) : $normalized_4;
         }
         return $dataArray;
     }

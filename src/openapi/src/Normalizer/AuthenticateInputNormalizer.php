@@ -38,18 +38,18 @@ class AuthenticateInputNormalizer implements DenormalizerInterface, NormalizerIn
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('client_id', $data)) {
-            $object->setClientId($data['client_id']);
+            $object->clientId = $data['client_id'];
         }
         if (\array_key_exists('client_secret', $data)) {
-            $object->setClientSecret($data['client_secret']);
+            $object->clientSecret = $data['client_secret'];
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['client_id'] = $data->getClientId();
-        $dataArray['client_secret'] = $data->getClientSecret();
+        $dataArray['client_id'] = $data->clientId;
+        $dataArray['client_secret'] = $data->clientSecret;
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

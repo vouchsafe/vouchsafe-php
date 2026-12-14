@@ -38,11 +38,11 @@ class RadarCheckApiDetailsValidationsNoKnownFraudsterMatchNormalizer implements 
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('risk', $data) && $data['risk'] !== null) {
-            $object->setRisk($data['risk']);
+            $object->risk = $data['risk'];
             unset($data['risk']);
         }
-        elseif (\array_key_exists('risk', $data) && $data['risk'] === null) {
-            $object->setRisk(null);
+        elseif (\array_key_exists('risk', $data)) {
+            $object->risk = null;
             unset($data['risk']);
         }
         if (\array_key_exists('messages', $data)) {
@@ -50,7 +50,7 @@ class RadarCheckApiDetailsValidationsNoKnownFraudsterMatchNormalizer implements 
             foreach ($data['messages'] as $value) {
                 $values[] = $value;
             }
-            $object->setMessages($values);
+            $object->messages = $values;
             unset($data['messages']);
         }
         if (\array_key_exists('flags', $data)) {
@@ -58,11 +58,11 @@ class RadarCheckApiDetailsValidationsNoKnownFraudsterMatchNormalizer implements 
             foreach ($data['flags'] as $value_1) {
                 $values_1[] = $value_1;
             }
-            $object->setFlags($values_1);
+            $object->flags = $values_1;
             unset($data['flags']);
         }
         if (\array_key_exists('status', $data)) {
-            $object->setStatus($data['status']);
+            $object->status = $data['status'];
             unset($data['status']);
         }
         foreach ($data as $key => $value_2) {
@@ -75,18 +75,24 @@ class RadarCheckApiDetailsValidationsNoKnownFraudsterMatchNormalizer implements 
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['risk'] = $data->getRisk();
-        $values = [];
-        foreach ($data->getMessages() as $value) {
-            $values[] = $value;
+        $dataArray['risk'] = $data->risk;
+        $values = null;
+        if (null !== $data->messages) {
+            $values = [];
+            foreach ($data->messages as $value) {
+                $values[] = $value;
+            }
         }
         $dataArray['messages'] = $values;
-        $values_1 = [];
-        foreach ($data->getFlags() as $value_1) {
-            $values_1[] = $value_1;
+        $values_1 = null;
+        if (null !== $data->flags) {
+            $values_1 = [];
+            foreach ($data->flags as $value_1) {
+                $values_1[] = $value_1;
+            }
         }
         $dataArray['flags'] = $values_1;
-        $dataArray['status'] = $data->getStatus();
+        $dataArray['status'] = $data->status;
         foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_2;

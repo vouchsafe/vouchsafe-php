@@ -41,28 +41,28 @@ class EvisaConditionsSuccessApiNormalizer implements DenormalizerInterface, Norm
             $data['extraction_success'] = (bool) $data['extraction_success'];
         }
         if (\array_key_exists('extraction_success', $data)) {
-            $object->setExtractionSuccess($data['extraction_success']);
+            $object->extractionSuccess = $data['extraction_success'];
         }
         if (\array_key_exists('max_weekly_hours', $data) && $data['max_weekly_hours'] !== null) {
-            $object->setMaxWeeklyHours($data['max_weekly_hours']);
+            $object->maxWeeklyHours = $data['max_weekly_hours'];
         }
-        elseif (\array_key_exists('max_weekly_hours', $data) && $data['max_weekly_hours'] === null) {
-            $object->setMaxWeeklyHours(null);
+        elseif (\array_key_exists('max_weekly_hours', $data)) {
+            $object->maxWeeklyHours = null;
         }
         if (\array_key_exists('no_self_employment', $data) && $data['no_self_employment'] !== null) {
-            $object->setNoSelfEmployment($data['no_self_employment']);
+            $object->noSelfEmployment = $data['no_self_employment'];
         }
-        elseif (\array_key_exists('no_self_employment', $data) && $data['no_self_employment'] === null) {
-            $object->setNoSelfEmployment(null);
+        elseif (\array_key_exists('no_self_employment', $data)) {
+            $object->noSelfEmployment = null;
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['extraction_success'] = $data->getExtractionSuccess();
-        $dataArray['max_weekly_hours'] = $data->getMaxWeeklyHours();
-        $dataArray['no_self_employment'] = $data->getNoSelfEmployment();
+        $dataArray['extraction_success'] = $data->extractionSuccess;
+        $dataArray['max_weekly_hours'] = $data->maxWeeklyHours;
+        $dataArray['no_self_employment'] = $data->noSelfEmployment;
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

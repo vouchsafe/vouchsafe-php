@@ -38,45 +38,46 @@ class BankAccountDetailsApiNormalizer implements DenormalizerInterface, Normaliz
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('first_name', $data) && $data['first_name'] !== null) {
-            $object->setFirstName($data['first_name']);
+            $object->firstName = $data['first_name'];
         }
-        elseif (\array_key_exists('first_name', $data) && $data['first_name'] === null) {
-            $object->setFirstName(null);
+        elseif (\array_key_exists('first_name', $data)) {
+            $object->firstName = null;
         }
         if (\array_key_exists('last_name', $data) && $data['last_name'] !== null) {
-            $object->setLastName($data['last_name']);
+            $object->lastName = $data['last_name'];
         }
-        elseif (\array_key_exists('last_name', $data) && $data['last_name'] === null) {
-            $object->setLastName(null);
+        elseif (\array_key_exists('last_name', $data)) {
+            $object->lastName = null;
         }
         if (\array_key_exists('bank_name', $data) && $data['bank_name'] !== null) {
-            $object->setBankName($data['bank_name']);
+            $object->bankName = $data['bank_name'];
         }
-        elseif (\array_key_exists('bank_name', $data) && $data['bank_name'] === null) {
-            $object->setBankName(null);
+        elseif (\array_key_exists('bank_name', $data)) {
+            $object->bankName = null;
         }
         if (\array_key_exists('account_type', $data) && $data['account_type'] !== null) {
-            $object->setAccountType($data['account_type']);
+            $object->accountType = $data['account_type'];
         }
-        elseif (\array_key_exists('account_type', $data) && $data['account_type'] === null) {
-            $object->setAccountType(null);
+        elseif (\array_key_exists('account_type', $data)) {
+            $object->accountType = null;
         }
         if (\array_key_exists('transaction_data', $data) && $data['transaction_data'] !== null) {
-            $object->setTransactionData($this->denormalizer->denormalize($data['transaction_data'], \Vouchsafe\OpenAPI\Model\BankAccountDetailsApiTransactionData::class, 'json', $context));
+            $object->transactionData = $this->denormalizer->denormalize($data['transaction_data'], \Vouchsafe\OpenAPI\Model\BankAccountDetailsApiTransactionData::class, 'json', $context);
         }
-        elseif (\array_key_exists('transaction_data', $data) && $data['transaction_data'] === null) {
-            $object->setTransactionData(null);
+        elseif (\array_key_exists('transaction_data', $data)) {
+            $object->transactionData = null;
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['first_name'] = $data->getFirstName();
-        $dataArray['last_name'] = $data->getLastName();
-        $dataArray['bank_name'] = $data->getBankName();
-        $dataArray['account_type'] = $data->getAccountType();
-        $dataArray['transaction_data'] = $data->getTransactionData() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getTransactionData(), 'json', $context));
+        $dataArray['first_name'] = $data->firstName;
+        $dataArray['last_name'] = $data->lastName;
+        $dataArray['bank_name'] = $data->bankName;
+        $dataArray['account_type'] = $data->accountType;
+        $normalized = $data->transactionData === null ? null : $this->normalizer->normalize($data->transactionData, 'json', $context);
+        $dataArray['transaction_data'] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

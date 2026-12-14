@@ -38,44 +38,47 @@ class CoverageItemNormalizer implements DenormalizerInterface, NormalizerInterfa
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('id', $data) && $data['id'] !== null) {
-            $object->setId($data['id']);
+            $object->id = $data['id'];
         }
-        elseif (\array_key_exists('id', $data) && $data['id'] === null) {
-            $object->setId(null);
+        elseif (\array_key_exists('id', $data)) {
+            $object->id = null;
         }
         if (\array_key_exists('name', $data)) {
-            $object->setName($data['name']);
+            $object->name = $data['name'];
         }
         if (\array_key_exists('type', $data)) {
-            $object->setType($data['type']);
+            $object->type = $data['type'];
         }
         if (\array_key_exists('country_codes', $data)) {
             $values = [];
             foreach ($data['country_codes'] as $value) {
                 $values[] = $value;
             }
-            $object->setCountryCodes($values);
+            $object->countryCodes = $values;
         }
         if (\array_key_exists('image', $data) && $data['image'] !== null) {
-            $object->setImage($data['image']);
+            $object->image = $data['image'];
         }
-        elseif (\array_key_exists('image', $data) && $data['image'] === null) {
-            $object->setImage(null);
+        elseif (\array_key_exists('image', $data)) {
+            $object->image = null;
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['id'] = $data->getId();
-        $dataArray['name'] = $data->getName();
-        $dataArray['type'] = $data->getType();
-        $values = [];
-        foreach ($data->getCountryCodes() as $value) {
-            $values[] = $value;
+        $dataArray['id'] = $data->id;
+        $dataArray['name'] = $data->name;
+        $dataArray['type'] = $data->type;
+        $values = null;
+        if (null !== $data->countryCodes) {
+            $values = [];
+            foreach ($data->countryCodes as $value) {
+                $values[] = $value;
+            }
         }
         $dataArray['country_codes'] = $values;
-        $dataArray['image'] = $data->getImage();
+        $dataArray['image'] = $data->image;
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

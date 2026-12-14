@@ -38,19 +38,19 @@ class ValidationOutcomeApiNormalizer implements DenormalizerInterface, Normalize
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('status', $data)) {
-            $object->setStatus($data['status']);
+            $object->status = $data['status'];
         }
         if (\array_key_exists('failed_reason', $data)) {
-            $object->setFailedReason($data['failed_reason']);
+            $object->failedReason = $data['failed_reason'];
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['status'] = $data->getStatus();
-        if ($data->isInitialized('failedReason') && null !== $data->getFailedReason()) {
-            $dataArray['failed_reason'] = $data->getFailedReason();
+        $dataArray['status'] = $data->status;
+        if (array_key_exists('failedReason', get_object_vars($data)) && null !== ($data->failedReason ?? null)) {
+            $dataArray['failed_reason'] = $data->failedReason;
         }
         return $dataArray;
     }

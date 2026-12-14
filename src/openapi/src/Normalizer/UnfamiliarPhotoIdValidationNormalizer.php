@@ -44,7 +44,7 @@ class UnfamiliarPhotoIdValidationNormalizer implements DenormalizerInterface, No
             } elseif (is_array($data['required_fields_extracted']) and (\array_key_exists('status', $data['required_fields_extracted']) and $data['required_fields_extracted']['status'] == 'fail') and \array_key_exists('failed_reasons', $data['required_fields_extracted'])) {
                 $value = $this->denormalizer->denormalize($data['required_fields_extracted'], \Vouchsafe\OpenAPI\Model\FailUnfamiliarPhotoIdFailedReason::class, 'json', $context);
             }
-            $object->setRequiredFieldsExtracted($value);
+            $object->requiredFieldsExtracted = $value;
         }
         if (\array_key_exists('has_not_expired', $data)) {
             $value_1 = $data['has_not_expired'];
@@ -53,7 +53,7 @@ class UnfamiliarPhotoIdValidationNormalizer implements DenormalizerInterface, No
             } elseif (is_array($data['has_not_expired']) and (\array_key_exists('status', $data['has_not_expired']) and $data['has_not_expired']['status'] == 'fail') and \array_key_exists('failed_reasons', $data['has_not_expired'])) {
                 $value_1 = $this->denormalizer->denormalize($data['has_not_expired'], \Vouchsafe\OpenAPI\Model\FailUnfamiliarPhotoIdFailedReason::class, 'json', $context);
             }
-            $object->setHasNotExpired($value_1);
+            $object->hasNotExpired = $value_1;
         }
         if (\array_key_exists('not_specimen', $data)) {
             $value_2 = $data['not_specimen'];
@@ -62,7 +62,7 @@ class UnfamiliarPhotoIdValidationNormalizer implements DenormalizerInterface, No
             } elseif (is_array($data['not_specimen']) and (\array_key_exists('status', $data['not_specimen']) and $data['not_specimen']['status'] == 'fail') and \array_key_exists('failed_reasons', $data['not_specimen'])) {
                 $value_2 = $this->denormalizer->denormalize($data['not_specimen'], \Vouchsafe\OpenAPI\Model\FailSpecimenErrorCode::class, 'json', $context);
             }
-            $object->setNotSpecimen($value_2);
+            $object->notSpecimen = $value_2;
         }
         if (\array_key_exists('not_screenshot', $data)) {
             $value_3 = $data['not_screenshot'];
@@ -71,7 +71,7 @@ class UnfamiliarPhotoIdValidationNormalizer implements DenormalizerInterface, No
             } elseif (is_array($data['not_screenshot']) and (\array_key_exists('status', $data['not_screenshot']) and $data['not_screenshot']['status'] == 'fail') and \array_key_exists('failed_reasons', $data['not_screenshot'])) {
                 $value_3 = $this->denormalizer->denormalize($data['not_screenshot'], \Vouchsafe\OpenAPI\Model\FailTamperingErrorCode::class, 'json', $context);
             }
-            $object->setNotScreenshot($value_3);
+            $object->notScreenshot = $value_3;
         }
         if (\array_key_exists('document_dimensions_matched', $data)) {
             $value_4 = $data['document_dimensions_matched'];
@@ -80,7 +80,7 @@ class UnfamiliarPhotoIdValidationNormalizer implements DenormalizerInterface, No
             } elseif (is_array($data['document_dimensions_matched']) and \array_key_exists('failed_reasons', $data['document_dimensions_matched']) and \array_key_exists('score', $data['document_dimensions_matched']) and (\array_key_exists('status', $data['document_dimensions_matched']) and $data['document_dimensions_matched']['status'] == 'fail')) {
                 $value_4 = $this->denormalizer->denormalize($data['document_dimensions_matched'], \Vouchsafe\OpenAPI\Model\ScoreCheckDocumentDimensionsErrorCodeAnyOf::class, 'json', $context);
             }
-            $object->setDocumentDimensionsMatched($value_4);
+            $object->documentDimensionsMatched = $value_4;
         }
         if (\array_key_exists('document_contains_face', $data)) {
             $value_5 = $data['document_contains_face'];
@@ -89,7 +89,7 @@ class UnfamiliarPhotoIdValidationNormalizer implements DenormalizerInterface, No
             } elseif (is_array($data['document_contains_face']) and (\array_key_exists('status', $data['document_contains_face']) and $data['document_contains_face']['status'] == 'fail') and \array_key_exists('failed_reasons', $data['document_contains_face'])) {
                 $value_5 = $this->denormalizer->denormalize($data['document_contains_face'], \Vouchsafe\OpenAPI\Model\FailDocumentFaceErrorCode::class, 'json', $context);
             }
-            $object->setDocumentContainsFace($value_5);
+            $object->documentContainsFace = $value_5;
         }
         if (\array_key_exists('face_match', $data)) {
             $value_6 = $data['face_match'];
@@ -98,63 +98,77 @@ class UnfamiliarPhotoIdValidationNormalizer implements DenormalizerInterface, No
             } elseif (is_array($data['face_match']) and \array_key_exists('failed_reasons', $data['face_match']) and \array_key_exists('score', $data['face_match']) and (\array_key_exists('status', $data['face_match']) and $data['face_match']['status'] == 'fail')) {
                 $value_6 = $this->denormalizer->denormalize($data['face_match'], \Vouchsafe\OpenAPI\Model\ScoreCheckFaceMatchErrorCodeAnyOf::class, 'json', $context);
             }
-            $object->setFaceMatch($value_6);
+            $object->faceMatch = $value_6;
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $value = $data->getRequiredFieldsExtracted();
-        if (is_object($data->getRequiredFieldsExtracted())) {
-            $value = $data->getRequiredFieldsExtracted() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getRequiredFieldsExtracted(), 'json', $context));
-        } elseif (is_object($data->getRequiredFieldsExtracted())) {
-            $value = $data->getRequiredFieldsExtracted() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getRequiredFieldsExtracted(), 'json', $context));
+        $value = $data->requiredFieldsExtracted;
+        if (is_object($data->requiredFieldsExtracted)) {
+            $normalized = $this->normalizer->normalize($data->requiredFieldsExtracted, 'json', $context);
+            $value = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
+        } elseif (is_object($data->requiredFieldsExtracted)) {
+            $normalized_1 = $this->normalizer->normalize($data->requiredFieldsExtracted, 'json', $context);
+            $value = \is_iterable($normalized_1) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         $dataArray['required_fields_extracted'] = $value;
-        if ($data->isInitialized('hasNotExpired') && null !== $data->getHasNotExpired()) {
-            $value_1 = $data->getHasNotExpired();
-            if (is_object($data->getHasNotExpired())) {
-                $value_1 = $data->getHasNotExpired() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getHasNotExpired(), 'json', $context));
-            } elseif (is_object($data->getHasNotExpired())) {
-                $value_1 = $data->getHasNotExpired() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getHasNotExpired(), 'json', $context));
+        if (array_key_exists('hasNotExpired', get_object_vars($data)) && null !== ($data->hasNotExpired ?? null)) {
+            $value_1 = $data->hasNotExpired;
+            if (is_object($data->hasNotExpired)) {
+                $normalized_2 = $this->normalizer->normalize($data->hasNotExpired, 'json', $context);
+                $value_1 = \is_iterable($normalized_2) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_2) : $normalized_2;
+            } elseif (is_object($data->hasNotExpired)) {
+                $normalized_3 = $this->normalizer->normalize($data->hasNotExpired, 'json', $context);
+                $value_1 = \is_iterable($normalized_3) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_3) : $normalized_3;
             }
             $dataArray['has_not_expired'] = $value_1;
         }
-        $value_2 = $data->getNotSpecimen();
-        if (is_object($data->getNotSpecimen())) {
-            $value_2 = $data->getNotSpecimen() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getNotSpecimen(), 'json', $context));
-        } elseif (is_object($data->getNotSpecimen())) {
-            $value_2 = $data->getNotSpecimen() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getNotSpecimen(), 'json', $context));
+        $value_2 = $data->notSpecimen;
+        if (is_object($data->notSpecimen)) {
+            $normalized_4 = $this->normalizer->normalize($data->notSpecimen, 'json', $context);
+            $value_2 = \is_iterable($normalized_4) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_4) : $normalized_4;
+        } elseif (is_object($data->notSpecimen)) {
+            $normalized_5 = $this->normalizer->normalize($data->notSpecimen, 'json', $context);
+            $value_2 = \is_iterable($normalized_5) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_5) : $normalized_5;
         }
         $dataArray['not_specimen'] = $value_2;
-        $value_3 = $data->getNotScreenshot();
-        if (is_object($data->getNotScreenshot())) {
-            $value_3 = $data->getNotScreenshot() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getNotScreenshot(), 'json', $context));
-        } elseif (is_object($data->getNotScreenshot())) {
-            $value_3 = $data->getNotScreenshot() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getNotScreenshot(), 'json', $context));
+        $value_3 = $data->notScreenshot;
+        if (is_object($data->notScreenshot)) {
+            $normalized_6 = $this->normalizer->normalize($data->notScreenshot, 'json', $context);
+            $value_3 = \is_iterable($normalized_6) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_6) : $normalized_6;
+        } elseif (is_object($data->notScreenshot)) {
+            $normalized_7 = $this->normalizer->normalize($data->notScreenshot, 'json', $context);
+            $value_3 = \is_iterable($normalized_7) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_7) : $normalized_7;
         }
         $dataArray['not_screenshot'] = $value_3;
-        $value_4 = $data->getDocumentDimensionsMatched();
-        if (is_object($data->getDocumentDimensionsMatched())) {
-            $value_4 = $data->getDocumentDimensionsMatched() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getDocumentDimensionsMatched(), 'json', $context));
-        } elseif (is_object($data->getDocumentDimensionsMatched())) {
-            $value_4 = $data->getDocumentDimensionsMatched() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getDocumentDimensionsMatched(), 'json', $context));
+        $value_4 = $data->documentDimensionsMatched;
+        if (is_object($data->documentDimensionsMatched)) {
+            $normalized_8 = $this->normalizer->normalize($data->documentDimensionsMatched, 'json', $context);
+            $value_4 = \is_iterable($normalized_8) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_8) : $normalized_8;
+        } elseif (is_object($data->documentDimensionsMatched)) {
+            $normalized_9 = $this->normalizer->normalize($data->documentDimensionsMatched, 'json', $context);
+            $value_4 = \is_iterable($normalized_9) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_9) : $normalized_9;
         }
         $dataArray['document_dimensions_matched'] = $value_4;
-        $value_5 = $data->getDocumentContainsFace();
-        if (is_object($data->getDocumentContainsFace())) {
-            $value_5 = $data->getDocumentContainsFace() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getDocumentContainsFace(), 'json', $context));
-        } elseif (is_object($data->getDocumentContainsFace())) {
-            $value_5 = $data->getDocumentContainsFace() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getDocumentContainsFace(), 'json', $context));
+        $value_5 = $data->documentContainsFace;
+        if (is_object($data->documentContainsFace)) {
+            $normalized_10 = $this->normalizer->normalize($data->documentContainsFace, 'json', $context);
+            $value_5 = \is_iterable($normalized_10) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_10) : $normalized_10;
+        } elseif (is_object($data->documentContainsFace)) {
+            $normalized_11 = $this->normalizer->normalize($data->documentContainsFace, 'json', $context);
+            $value_5 = \is_iterable($normalized_11) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_11) : $normalized_11;
         }
         $dataArray['document_contains_face'] = $value_5;
-        if ($data->isInitialized('faceMatch') && null !== $data->getFaceMatch()) {
-            $value_6 = $data->getFaceMatch();
-            if (is_object($data->getFaceMatch())) {
-                $value_6 = $data->getFaceMatch() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getFaceMatch(), 'json', $context));
-            } elseif (is_object($data->getFaceMatch())) {
-                $value_6 = $data->getFaceMatch() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getFaceMatch(), 'json', $context));
+        if (array_key_exists('faceMatch', get_object_vars($data)) && null !== ($data->faceMatch ?? null)) {
+            $value_6 = $data->faceMatch;
+            if (is_object($data->faceMatch)) {
+                $normalized_12 = $this->normalizer->normalize($data->faceMatch, 'json', $context);
+                $value_6 = \is_iterable($normalized_12) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_12) : $normalized_12;
+            } elseif (is_object($data->faceMatch)) {
+                $normalized_13 = $this->normalizer->normalize($data->faceMatch, 'json', $context);
+                $value_6 = \is_iterable($normalized_13) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_13) : $normalized_13;
             }
             $dataArray['face_match'] = $value_6;
         }

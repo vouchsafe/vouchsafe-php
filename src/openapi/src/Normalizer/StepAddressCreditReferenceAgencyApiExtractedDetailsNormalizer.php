@@ -38,51 +38,51 @@ class StepAddressCreditReferenceAgencyApiExtractedDetailsNormalizer implements D
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('address_source', $data) && $data['address_source'] !== null) {
-            $object->setAddressSource($data['address_source']);
+            $object->addressSource = $data['address_source'];
             unset($data['address_source']);
         }
-        elseif (\array_key_exists('address_source', $data) && $data['address_source'] === null) {
-            $object->setAddressSource(null);
+        elseif (\array_key_exists('address_source', $data)) {
+            $object->addressSource = null;
             unset($data['address_source']);
         }
         if (\array_key_exists('address', $data) && $data['address'] !== null) {
-            $object->setAddress($this->denormalizer->denormalize($data['address'], \Vouchsafe\OpenAPI\Model\StepAddressCreditReferenceAgencyApiExtractedDetailsAddress::class, 'json', $context));
+            $object->address = $this->denormalizer->denormalize($data['address'], \Vouchsafe\OpenAPI\Model\StepAddressCreditReferenceAgencyApiExtractedDetailsAddress::class, 'json', $context);
             unset($data['address']);
         }
-        elseif (\array_key_exists('address', $data) && $data['address'] === null) {
-            $object->setAddress(null);
+        elseif (\array_key_exists('address', $data)) {
+            $object->address = null;
             unset($data['address']);
         }
         if (\array_key_exists('postcode', $data) && $data['postcode'] !== null) {
-            $object->setPostcode($data['postcode']);
+            $object->postcode = $data['postcode'];
             unset($data['postcode']);
         }
-        elseif (\array_key_exists('postcode', $data) && $data['postcode'] === null) {
-            $object->setPostcode(null);
+        elseif (\array_key_exists('postcode', $data)) {
+            $object->postcode = null;
             unset($data['postcode']);
         }
         if (\array_key_exists('first_line_of_address', $data) && $data['first_line_of_address'] !== null) {
-            $object->setFirstLineOfAddress($data['first_line_of_address']);
+            $object->firstLineOfAddress = $data['first_line_of_address'];
             unset($data['first_line_of_address']);
         }
-        elseif (\array_key_exists('first_line_of_address', $data) && $data['first_line_of_address'] === null) {
-            $object->setFirstLineOfAddress(null);
+        elseif (\array_key_exists('first_line_of_address', $data)) {
+            $object->firstLineOfAddress = null;
             unset($data['first_line_of_address']);
         }
         if (\array_key_exists('last_name', $data) && $data['last_name'] !== null) {
-            $object->setLastName($data['last_name']);
+            $object->lastName = $data['last_name'];
             unset($data['last_name']);
         }
-        elseif (\array_key_exists('last_name', $data) && $data['last_name'] === null) {
-            $object->setLastName(null);
+        elseif (\array_key_exists('last_name', $data)) {
+            $object->lastName = null;
             unset($data['last_name']);
         }
         if (\array_key_exists('first_name', $data) && $data['first_name'] !== null) {
-            $object->setFirstName($data['first_name']);
+            $object->firstName = $data['first_name'];
             unset($data['first_name']);
         }
-        elseif (\array_key_exists('first_name', $data) && $data['first_name'] === null) {
-            $object->setFirstName(null);
+        elseif (\array_key_exists('first_name', $data)) {
+            $object->firstName = null;
             unset($data['first_name']);
         }
         foreach ($data as $key => $value) {
@@ -95,14 +95,15 @@ class StepAddressCreditReferenceAgencyApiExtractedDetailsNormalizer implements D
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('addressSource') && null !== $data->getAddressSource()) {
-            $dataArray['address_source'] = $data->getAddressSource();
+        if (array_key_exists('addressSource', get_object_vars($data)) && null !== ($data->addressSource ?? null)) {
+            $dataArray['address_source'] = $data->addressSource;
         }
-        $dataArray['address'] = $data->getAddress() === null ? null : new \Vouchsafe\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getAddress(), 'json', $context));
-        $dataArray['postcode'] = $data->getPostcode();
-        $dataArray['first_line_of_address'] = $data->getFirstLineOfAddress();
-        $dataArray['last_name'] = $data->getLastName();
-        $dataArray['first_name'] = $data->getFirstName();
+        $normalized = $data->address === null ? null : $this->normalizer->normalize($data->address, 'json', $context);
+        $dataArray['address'] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
+        $dataArray['postcode'] = $data->postcode;
+        $dataArray['first_line_of_address'] = $data->firstLineOfAddress;
+        $dataArray['last_name'] = $data->lastName;
+        $dataArray['first_name'] = $data->firstName;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;

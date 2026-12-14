@@ -41,37 +41,37 @@ class FlowNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
             $data['tokens_per_verification'] = (float) $data['tokens_per_verification'];
         }
         if (\array_key_exists('id', $data)) {
-            $object->setId($data['id']);
+            $object->id = $data['id'];
         }
         if (\array_key_exists('name', $data)) {
-            $object->setName($data['name']);
+            $object->name = $data['name'];
         }
         if (\array_key_exists('updated_at', $data)) {
-            $object->setUpdatedAt($data['updated_at']);
+            $object->updatedAt = $data['updated_at'];
         }
         if (\array_key_exists('created_at', $data)) {
-            $object->setCreatedAt($data['created_at']);
+            $object->createdAt = $data['created_at'];
         }
         if (\array_key_exists('archived_at', $data) && $data['archived_at'] !== null) {
-            $object->setArchivedAt($data['archived_at']);
+            $object->archivedAt = $data['archived_at'];
         }
-        elseif (\array_key_exists('archived_at', $data) && $data['archived_at'] === null) {
-            $object->setArchivedAt(null);
+        elseif (\array_key_exists('archived_at', $data)) {
+            $object->archivedAt = null;
         }
         if (\array_key_exists('tokens_per_verification', $data)) {
-            $object->setTokensPerVerification($data['tokens_per_verification']);
+            $object->tokensPerVerification = $data['tokens_per_verification'];
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['id'] = $data->getId();
-        $dataArray['name'] = $data->getName();
-        $dataArray['updated_at'] = $data->getUpdatedAt();
-        $dataArray['created_at'] = $data->getCreatedAt();
-        $dataArray['archived_at'] = $data->getArchivedAt();
-        $dataArray['tokens_per_verification'] = $data->getTokensPerVerification();
+        $dataArray['id'] = $data->id;
+        $dataArray['name'] = $data->name;
+        $dataArray['updated_at'] = $data->updatedAt;
+        $dataArray['created_at'] = $data->createdAt;
+        $dataArray['archived_at'] = $data->archivedAt;
+        $dataArray['tokens_per_verification'] = $data->tokensPerVerification;
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

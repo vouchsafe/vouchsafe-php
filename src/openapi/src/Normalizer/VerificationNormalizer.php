@@ -38,102 +38,102 @@ class VerificationNormalizer implements DenormalizerInterface, NormalizerInterfa
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('id', $data)) {
-            $object->setId($data['id']);
+            $object->id = $data['id'];
         }
         if (\array_key_exists('status', $data)) {
-            $object->setStatus($data['status']);
+            $object->status = $data['status'];
         }
         if (\array_key_exists('created_at', $data)) {
-            $object->setCreatedAt($data['created_at']);
+            $object->createdAt = $data['created_at'];
         }
         if (\array_key_exists('erased_at', $data) && $data['erased_at'] !== null) {
-            $object->setErasedAt($data['erased_at']);
+            $object->erasedAt = $data['erased_at'];
         }
-        elseif (\array_key_exists('erased_at', $data) && $data['erased_at'] === null) {
-            $object->setErasedAt(null);
+        elseif (\array_key_exists('erased_at', $data)) {
+            $object->erasedAt = null;
         }
         if (\array_key_exists('erased_by', $data) && $data['erased_by'] !== null) {
-            $object->setErasedBy($data['erased_by']);
+            $object->erasedBy = $data['erased_by'];
         }
-        elseif (\array_key_exists('erased_by', $data) && $data['erased_by'] === null) {
-            $object->setErasedBy(null);
+        elseif (\array_key_exists('erased_by', $data)) {
+            $object->erasedBy = null;
         }
         if (\array_key_exists('expires_at', $data)) {
-            $object->setExpiresAt($data['expires_at']);
+            $object->expiresAt = $data['expires_at'];
         }
         if (\array_key_exists('email', $data) && $data['email'] !== null) {
-            $object->setEmail($data['email']);
+            $object->email = $data['email'];
         }
-        elseif (\array_key_exists('email', $data) && $data['email'] === null) {
-            $object->setEmail(null);
+        elseif (\array_key_exists('email', $data)) {
+            $object->email = null;
         }
         if (\array_key_exists('redirect_url', $data) && $data['redirect_url'] !== null) {
-            $object->setRedirectUrl($data['redirect_url']);
+            $object->redirectUrl = $data['redirect_url'];
         }
-        elseif (\array_key_exists('redirect_url', $data) && $data['redirect_url'] === null) {
-            $object->setRedirectUrl(null);
+        elseif (\array_key_exists('redirect_url', $data)) {
+            $object->redirectUrl = null;
         }
         if (\array_key_exists('pending_redirect_url', $data) && $data['pending_redirect_url'] !== null) {
-            $object->setPendingRedirectUrl($data['pending_redirect_url']);
+            $object->pendingRedirectUrl = $data['pending_redirect_url'];
         }
-        elseif (\array_key_exists('pending_redirect_url', $data) && $data['pending_redirect_url'] === null) {
-            $object->setPendingRedirectUrl(null);
+        elseif (\array_key_exists('pending_redirect_url', $data)) {
+            $object->pendingRedirectUrl = null;
         }
         if (\array_key_exists('failure_redirect_url', $data) && $data['failure_redirect_url'] !== null) {
-            $object->setFailureRedirectUrl($data['failure_redirect_url']);
+            $object->failureRedirectUrl = $data['failure_redirect_url'];
         }
-        elseif (\array_key_exists('failure_redirect_url', $data) && $data['failure_redirect_url'] === null) {
-            $object->setFailureRedirectUrl(null);
+        elseif (\array_key_exists('failure_redirect_url', $data)) {
+            $object->failureRedirectUrl = null;
         }
         if (\array_key_exists('flow_id', $data) && $data['flow_id'] !== null) {
-            $object->setFlowId($data['flow_id']);
+            $object->flowId = $data['flow_id'];
         }
-        elseif (\array_key_exists('flow_id', $data) && $data['flow_id'] === null) {
-            $object->setFlowId(null);
+        elseif (\array_key_exists('flow_id', $data)) {
+            $object->flowId = null;
         }
         if (\array_key_exists('workflow_id', $data) && $data['workflow_id'] !== null) {
-            $object->setWorkflowId($data['workflow_id']);
+            $object->workflowId = $data['workflow_id'];
         }
-        elseif (\array_key_exists('workflow_id', $data) && $data['workflow_id'] === null) {
-            $object->setWorkflowId(null);
+        elseif (\array_key_exists('workflow_id', $data)) {
+            $object->workflowId = null;
         }
         if (\array_key_exists('external_id', $data) && $data['external_id'] !== null) {
-            $object->setExternalId($data['external_id']);
+            $object->externalId = $data['external_id'];
         }
-        elseif (\array_key_exists('external_id', $data) && $data['external_id'] === null) {
-            $object->setExternalId(null);
+        elseif (\array_key_exists('external_id', $data)) {
+            $object->externalId = null;
         }
         if (\array_key_exists('identity_profile', $data)) {
-            $object->setIdentityProfile($data['identity_profile']);
+            $object->identityProfile = $data['identity_profile'];
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['id'] = $data->getId();
-        $dataArray['status'] = $data->getStatus();
-        $dataArray['created_at'] = $data->getCreatedAt();
-        if ($data->isInitialized('erasedAt') && null !== $data->getErasedAt()) {
-            $dataArray['erased_at'] = $data->getErasedAt();
+        $dataArray['id'] = $data->id;
+        $dataArray['status'] = $data->status;
+        $dataArray['created_at'] = $data->createdAt;
+        if (array_key_exists('erasedAt', get_object_vars($data)) && null !== ($data->erasedAt ?? null)) {
+            $dataArray['erased_at'] = $data->erasedAt;
         }
-        if ($data->isInitialized('erasedBy') && null !== $data->getErasedBy()) {
-            $dataArray['erased_by'] = $data->getErasedBy();
+        if (array_key_exists('erasedBy', get_object_vars($data)) && null !== ($data->erasedBy ?? null)) {
+            $dataArray['erased_by'] = $data->erasedBy;
         }
-        $dataArray['expires_at'] = $data->getExpiresAt();
-        $dataArray['email'] = $data->getEmail();
-        $dataArray['redirect_url'] = $data->getRedirectUrl();
-        $dataArray['pending_redirect_url'] = $data->getPendingRedirectUrl();
-        $dataArray['failure_redirect_url'] = $data->getFailureRedirectUrl();
-        if ($data->isInitialized('flowId') && null !== $data->getFlowId()) {
-            $dataArray['flow_id'] = $data->getFlowId();
+        $dataArray['expires_at'] = $data->expiresAt;
+        $dataArray['email'] = $data->email;
+        $dataArray['redirect_url'] = $data->redirectUrl;
+        $dataArray['pending_redirect_url'] = $data->pendingRedirectUrl;
+        $dataArray['failure_redirect_url'] = $data->failureRedirectUrl;
+        if (array_key_exists('flowId', get_object_vars($data)) && null !== ($data->flowId ?? null)) {
+            $dataArray['flow_id'] = $data->flowId;
         }
-        if ($data->isInitialized('workflowId') && null !== $data->getWorkflowId()) {
-            $dataArray['workflow_id'] = $data->getWorkflowId();
+        if (array_key_exists('workflowId', get_object_vars($data)) && null !== ($data->workflowId ?? null)) {
+            $dataArray['workflow_id'] = $data->workflowId;
         }
-        $dataArray['external_id'] = $data->getExternalId();
-        if ($data->isInitialized('identityProfile') && null !== $data->getIdentityProfile()) {
-            $dataArray['identity_profile'] = $data->getIdentityProfile();
+        $dataArray['external_id'] = $data->externalId;
+        if (array_key_exists('identityProfile', get_object_vars($data)) && null !== ($data->identityProfile ?? null)) {
+            $dataArray['identity_profile'] = $data->identityProfile;
         }
         return $dataArray;
     }

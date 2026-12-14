@@ -44,11 +44,11 @@ class SmartLookupMetadataApiThresholdsNormalizer implements DenormalizerInterfac
             $data['aml'] = (float) $data['aml'];
         }
         if (\array_key_exists('onlineFootprint', $data)) {
-            $object->setOnlineFootprint($data['onlineFootprint']);
+            $object->onlineFootprint = $data['onlineFootprint'];
             unset($data['onlineFootprint']);
         }
         if (\array_key_exists('aml', $data)) {
-            $object->setAml($data['aml']);
+            $object->aml = $data['aml'];
             unset($data['aml']);
         }
         foreach ($data as $key => $value) {
@@ -61,8 +61,8 @@ class SmartLookupMetadataApiThresholdsNormalizer implements DenormalizerInterfac
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['onlineFootprint'] = $data->getOnlineFootprint();
-        $dataArray['aml'] = $data->getAml();
+        $dataArray['onlineFootprint'] = $data->onlineFootprint;
+        $dataArray['aml'] = $data->aml;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;

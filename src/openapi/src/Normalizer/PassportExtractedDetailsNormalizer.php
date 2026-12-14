@@ -38,73 +38,73 @@ class PassportExtractedDetailsNormalizer implements DenormalizerInterface, Norma
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('first_name', $data) && $data['first_name'] !== null) {
-            $object->setFirstName($data['first_name']);
+            $object->firstName = $data['first_name'];
         }
-        elseif (\array_key_exists('first_name', $data) && $data['first_name'] === null) {
-            $object->setFirstName(null);
+        elseif (\array_key_exists('first_name', $data)) {
+            $object->firstName = null;
         }
         if (\array_key_exists('last_name', $data) && $data['last_name'] !== null) {
-            $object->setLastName($data['last_name']);
+            $object->lastName = $data['last_name'];
         }
-        elseif (\array_key_exists('last_name', $data) && $data['last_name'] === null) {
-            $object->setLastName(null);
+        elseif (\array_key_exists('last_name', $data)) {
+            $object->lastName = null;
         }
         if (\array_key_exists('document_number', $data) && $data['document_number'] !== null) {
-            $object->setDocumentNumber($data['document_number']);
+            $object->documentNumber = $data['document_number'];
         }
-        elseif (\array_key_exists('document_number', $data) && $data['document_number'] === null) {
-            $object->setDocumentNumber(null);
+        elseif (\array_key_exists('document_number', $data)) {
+            $object->documentNumber = null;
         }
         if (\array_key_exists('date_of_birth', $data) && $data['date_of_birth'] !== null) {
-            $object->setDateOfBirth($data['date_of_birth']);
+            $object->dateOfBirth = $data['date_of_birth'];
         }
-        elseif (\array_key_exists('date_of_birth', $data) && $data['date_of_birth'] === null) {
-            $object->setDateOfBirth(null);
+        elseif (\array_key_exists('date_of_birth', $data)) {
+            $object->dateOfBirth = null;
         }
         if (\array_key_exists('expiration_date', $data) && $data['expiration_date'] !== null) {
-            $object->setExpirationDate($data['expiration_date']);
+            $object->expirationDate = $data['expiration_date'];
         }
-        elseif (\array_key_exists('expiration_date', $data) && $data['expiration_date'] === null) {
-            $object->setExpirationDate(null);
+        elseif (\array_key_exists('expiration_date', $data)) {
+            $object->expirationDate = null;
         }
         if (\array_key_exists('date_of_issue', $data) && $data['date_of_issue'] !== null) {
-            $object->setDateOfIssue($data['date_of_issue']);
+            $object->dateOfIssue = $data['date_of_issue'];
         }
-        elseif (\array_key_exists('date_of_issue', $data) && $data['date_of_issue'] === null) {
-            $object->setDateOfIssue(null);
+        elseif (\array_key_exists('date_of_issue', $data)) {
+            $object->dateOfIssue = null;
         }
         if (\array_key_exists('issuing_country', $data) && $data['issuing_country'] !== null) {
-            $object->setIssuingCountry($data['issuing_country']);
+            $object->issuingCountry = $data['issuing_country'];
         }
-        elseif (\array_key_exists('issuing_country', $data) && $data['issuing_country'] === null) {
-            $object->setIssuingCountry(null);
+        elseif (\array_key_exists('issuing_country', $data)) {
+            $object->issuingCountry = null;
         }
         if (\array_key_exists('icao_format', $data) && $data['icao_format'] !== null) {
-            $object->setIcaoFormat($data['icao_format']);
+            $object->icaoFormat = $data['icao_format'];
         }
-        elseif (\array_key_exists('icao_format', $data) && $data['icao_format'] === null) {
-            $object->setIcaoFormat(null);
+        elseif (\array_key_exists('icao_format', $data)) {
+            $object->icaoFormat = null;
         }
         if (\array_key_exists('mrz_code', $data) && $data['mrz_code'] !== null) {
-            $object->setMrzCode($data['mrz_code']);
+            $object->mrzCode = $data['mrz_code'];
         }
-        elseif (\array_key_exists('mrz_code', $data) && $data['mrz_code'] === null) {
-            $object->setMrzCode(null);
+        elseif (\array_key_exists('mrz_code', $data)) {
+            $object->mrzCode = null;
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['first_name'] = $data->getFirstName();
-        $dataArray['last_name'] = $data->getLastName();
-        $dataArray['document_number'] = $data->getDocumentNumber();
-        $dataArray['date_of_birth'] = $data->getDateOfBirth();
-        $dataArray['expiration_date'] = $data->getExpirationDate();
-        $dataArray['date_of_issue'] = $data->getDateOfIssue();
-        $dataArray['issuing_country'] = $data->getIssuingCountry();
-        $dataArray['icao_format'] = $data->getIcaoFormat();
-        $dataArray['mrz_code'] = $data->getMrzCode();
+        $dataArray['first_name'] = $data->firstName;
+        $dataArray['last_name'] = $data->lastName;
+        $dataArray['document_number'] = $data->documentNumber;
+        $dataArray['date_of_birth'] = $data->dateOfBirth;
+        $dataArray['expiration_date'] = $data->expirationDate;
+        $dataArray['date_of_issue'] = $data->dateOfIssue;
+        $dataArray['issuing_country'] = $data->issuingCountry;
+        $dataArray['icao_format'] = $data->icaoFormat;
+        $dataArray['mrz_code'] = $data->mrzCode;
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array
