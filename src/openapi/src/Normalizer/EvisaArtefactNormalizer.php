@@ -29,12 +29,15 @@ class EvisaArtefactNormalizer implements DenormalizerInterface, NormalizerInterf
     {
         $object = new \Vouchsafe\OpenAPI\Model\EvisaArtefact();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Vouchsafe\OpenAPI\Model\EvisaArtefact::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('expires_in_seconds', $data) && \is_int($data['expires_in_seconds'])) {
@@ -57,9 +60,21 @@ class EvisaArtefactNormalizer implements DenormalizerInterface, NormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('role', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\EvisaArtefact::class, 'role');
+        }
         $dataArray['role'] = $data->role;
+        if (!array_key_exists('downloadUrl', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\EvisaArtefact::class, 'downloadUrl');
+        }
         $dataArray['download_url'] = $data->downloadUrl;
+        if (!array_key_exists('expiresAt', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\EvisaArtefact::class, 'expiresAt');
+        }
         $dataArray['expires_at'] = $data->expiresAt;
+        if (!array_key_exists('expiresInSeconds', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\EvisaArtefact::class, 'expiresInSeconds');
+        }
         $dataArray['expires_in_seconds'] = $data->expiresInSeconds;
         return $dataArray;
     }

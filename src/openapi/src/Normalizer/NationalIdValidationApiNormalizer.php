@@ -29,12 +29,15 @@ class NationalIdValidationApiNormalizer implements DenormalizerInterface, Normal
     {
         $object = new \Vouchsafe\OpenAPI\Model\NationalIdValidationApi();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Vouchsafe\OpenAPI\Model\NationalIdValidationApi::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('required_fields_extracted', $data)) {
@@ -98,6 +101,9 @@ class NationalIdValidationApiNormalizer implements DenormalizerInterface, Normal
             $normalized_1 = $this->normalizer->normalize($data->photoIdTypeAccepted, 'json', $context);
             $dataArray['photo_id_type_accepted'] = \is_iterable($normalized_1) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
+        if (!array_key_exists('issuingCountryAllowed', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\NationalIdValidationApi::class, 'issuingCountryAllowed');
+        }
         $normalized_2 = $data->issuingCountryAllowed === null ? null : $this->normalizer->normalize($data->issuingCountryAllowed, 'json', $context);
         $dataArray['issuing_country_allowed'] = \is_iterable($normalized_2) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_2) : $normalized_2;
         if (array_key_exists('documentContainsFace', get_object_vars($data)) && null !== ($data->documentContainsFace ?? null)) {
@@ -111,6 +117,9 @@ class NationalIdValidationApiNormalizer implements DenormalizerInterface, Normal
         if (array_key_exists('notSampleOrInternalUse', get_object_vars($data)) && null !== ($data->notSampleOrInternalUse ?? null)) {
             $normalized_5 = $this->normalizer->normalize($data->notSampleOrInternalUse, 'json', $context);
             $dataArray['not_sample_or_internal_use'] = \is_iterable($normalized_5) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_5) : $normalized_5;
+        }
+        if (!array_key_exists('documentBordersDetected', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\NationalIdValidationApi::class, 'documentBordersDetected');
         }
         $normalized_6 = $data->documentBordersDetected === null ? null : $this->normalizer->normalize($data->documentBordersDetected, 'json', $context);
         $dataArray['document_borders_detected'] = \is_iterable($normalized_6) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_6) : $normalized_6;
@@ -138,11 +147,17 @@ class NationalIdValidationApiNormalizer implements DenormalizerInterface, Normal
             $normalized_12 = $this->normalizer->normalize($data->tamperingSignalsCheck, 'json', $context);
             $dataArray['tampering_signals_check'] = \is_iterable($normalized_12) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_12) : $normalized_12;
         }
+        if (!array_key_exists('compoundIdentifiersMatch', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\NationalIdValidationApi::class, 'compoundIdentifiersMatch');
+        }
         $normalized_13 = $data->compoundIdentifiersMatch === null ? null : $this->normalizer->normalize($data->compoundIdentifiersMatch, 'json', $context);
         $dataArray['compound_identifiers_match'] = \is_iterable($normalized_13) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_13) : $normalized_13;
         if (array_key_exists('hasNotExpired', get_object_vars($data)) && null !== ($data->hasNotExpired ?? null)) {
             $normalized_14 = $this->normalizer->normalize($data->hasNotExpired, 'json', $context);
             $dataArray['has_not_expired'] = \is_iterable($normalized_14) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_14) : $normalized_14;
+        }
+        if (!array_key_exists('icaoFormatValid', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\NationalIdValidationApi::class, 'icaoFormatValid');
         }
         $normalized_15 = $data->icaoFormatValid === null ? null : $this->normalizer->normalize($data->icaoFormatValid, 'json', $context);
         $dataArray['icao_format_valid'] = \is_iterable($normalized_15) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_15) : $normalized_15;

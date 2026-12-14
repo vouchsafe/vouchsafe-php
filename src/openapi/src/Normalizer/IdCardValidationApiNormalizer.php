@@ -29,12 +29,15 @@ class IdCardValidationApiNormalizer implements DenormalizerInterface, Normalizer
     {
         $object = new \Vouchsafe\OpenAPI\Model\IdCardValidationApi();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Vouchsafe\OpenAPI\Model\IdCardValidationApi::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('required_fields_extracted', $data)) {
@@ -119,6 +122,9 @@ class IdCardValidationApiNormalizer implements DenormalizerInterface, Normalizer
         if (array_key_exists('notSampleOrInternalUse', get_object_vars($data)) && null !== ($data->notSampleOrInternalUse ?? null)) {
             $normalized_5 = $this->normalizer->normalize($data->notSampleOrInternalUse, 'json', $context);
             $dataArray['not_sample_or_internal_use'] = \is_iterable($normalized_5) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_5) : $normalized_5;
+        }
+        if (!array_key_exists('documentBordersDetected', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\IdCardValidationApi::class, 'documentBordersDetected');
         }
         $normalized_6 = $data->documentBordersDetected === null ? null : $this->normalizer->normalize($data->documentBordersDetected, 'json', $context);
         $dataArray['document_borders_detected'] = \is_iterable($normalized_6) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_6) : $normalized_6;

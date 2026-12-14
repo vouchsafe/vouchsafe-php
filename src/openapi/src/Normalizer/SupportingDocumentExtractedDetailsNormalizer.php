@@ -29,12 +29,15 @@ class SupportingDocumentExtractedDetailsNormalizer implements DenormalizerInterf
     {
         $object = new \Vouchsafe\OpenAPI\Model\SupportingDocumentExtractedDetails();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Vouchsafe\OpenAPI\Model\SupportingDocumentExtractedDetails::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('first_name', $data) && $data['first_name'] !== null) {
@@ -97,10 +100,25 @@ class SupportingDocumentExtractedDetailsNormalizer implements DenormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('firstName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\SupportingDocumentExtractedDetails::class, 'firstName');
+        }
         $dataArray['first_name'] = $data->firstName;
+        if (!array_key_exists('lastName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\SupportingDocumentExtractedDetails::class, 'lastName');
+        }
         $dataArray['last_name'] = $data->lastName;
+        if (!array_key_exists('firstLineOfAddress', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\SupportingDocumentExtractedDetails::class, 'firstLineOfAddress');
+        }
         $dataArray['first_line_of_address'] = $data->firstLineOfAddress;
+        if (!array_key_exists('postcode', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\SupportingDocumentExtractedDetails::class, 'postcode');
+        }
         $dataArray['postcode'] = $data->postcode;
+        if (!array_key_exists('addressesFormatted', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\SupportingDocumentExtractedDetails::class, 'addressesFormatted');
+        }
         $values = null;
         if (null !== $data->addressesFormatted) {
             $values = [];
@@ -110,9 +128,21 @@ class SupportingDocumentExtractedDetailsNormalizer implements DenormalizerInterf
             }
         }
         $dataArray['addresses_formatted'] = $values;
+        if (!array_key_exists('documentDate', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\SupportingDocumentExtractedDetails::class, 'documentDate');
+        }
         $dataArray['document_date'] = $data->documentDate;
+        if (!array_key_exists('documentCategory', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\SupportingDocumentExtractedDetails::class, 'documentCategory');
+        }
         $dataArray['document_category'] = $data->documentCategory;
+        if (!array_key_exists('uniqueIdentifier', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\SupportingDocumentExtractedDetails::class, 'uniqueIdentifier');
+        }
         $dataArray['unique_identifier'] = $data->uniqueIdentifier;
+        if (!array_key_exists('issuer', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\SupportingDocumentExtractedDetails::class, 'issuer');
+        }
         $dataArray['issuer'] = $data->issuer;
         return $dataArray;
     }

@@ -29,12 +29,15 @@ class RightToRentVerificationResponseNormalizer implements DenormalizerInterface
     {
         $object = new \Vouchsafe\OpenAPI\Model\RightToRentVerificationResponse();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Vouchsafe\OpenAPI\Model\RightToRentVerificationResponse::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('billable', $data) && \is_int($data['billable'])) {
@@ -54,9 +57,9 @@ class RightToRentVerificationResponseNormalizer implements DenormalizerInterface
         }
         if (\array_key_exists('extracted_details', $data)) {
             $value = $data['extracted_details'];
-            if (is_array($data['extracted_details'])) {
+            if (is_array($data['extracted_details']) && [] !== \array_intersect_key($data['extracted_details'], ['first_name' => true, 'last_name' => true, 'date_of_birth' => true, 'share_code' => true, 'reference_number' => true, 'expiration_date' => true, 'valid_from' => true])) {
                 $value = $this->denormalizer->denormalize($data['extracted_details'], \Vouchsafe\OpenAPI\Model\RightToRentExtractedDetails::class, 'json', $context);
-            } elseif (is_array($data['extracted_details'])) {
+            } elseif (is_array($data['extracted_details']) && [] === \array_intersect_key($data['extracted_details'], ['first_name' => true, 'last_name' => true, 'date_of_birth' => true, 'share_code' => true, 'reference_number' => true, 'expiration_date' => true, 'valid_from' => true])) {
                 $value = $this->denormalizer->denormalize($data['extracted_details'], \Vouchsafe\OpenAPI\Model\RecordStringNever::class, 'json', $context);
             }
             $object->extractedDetails = $value;
@@ -70,9 +73,9 @@ class RightToRentVerificationResponseNormalizer implements DenormalizerInterface
         }
         if (\array_key_exists('validations', $data)) {
             $value_2 = $data['validations'];
-            if (is_array($data['validations'])) {
+            if (is_array($data['validations']) && [] !== \array_intersect_key($data['validations'], ['evisa_exists' => true, 'required_fields_extracted' => true, 'evisa_started' => true, 'evisa_not_expired' => true])) {
                 $value_2 = $this->denormalizer->denormalize($data['validations'], \Vouchsafe\OpenAPI\Model\EvisaValidations::class, 'json', $context);
-            } elseif (is_array($data['validations'])) {
+            } elseif (is_array($data['validations']) && [] === \array_intersect_key($data['validations'], ['evisa_exists' => true, 'required_fields_extracted' => true, 'evisa_started' => true, 'evisa_not_expired' => true])) {
                 $value_2 = $this->denormalizer->denormalize($data['validations'], \Vouchsafe\OpenAPI\Model\RecordStringNever::class, 'json', $context);
             }
             $object->validations = $value_2;
@@ -82,9 +85,21 @@ class RightToRentVerificationResponseNormalizer implements DenormalizerInterface
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('verificationMethod', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\RightToRentVerificationResponse::class, 'verificationMethod');
+        }
         $dataArray['verification_method'] = $data->verificationMethod;
+        if (!array_key_exists('evidenceType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\RightToRentVerificationResponse::class, 'evidenceType');
+        }
         $dataArray['evidence_type'] = $data->evidenceType;
+        if (!array_key_exists('outcome', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\RightToRentVerificationResponse::class, 'outcome');
+        }
         $dataArray['outcome'] = $data->outcome;
+        if (!array_key_exists('billable', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\RightToRentVerificationResponse::class, 'billable');
+        }
         $dataArray['billable'] = $data->billable;
         $value = $data->extractedDetails;
         if (is_object($data->extractedDetails)) {
@@ -95,6 +110,9 @@ class RightToRentVerificationResponseNormalizer implements DenormalizerInterface
             $value = \is_iterable($normalized_1) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         $dataArray['extracted_details'] = $value;
+        if (!array_key_exists('artefacts', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\RightToRentVerificationResponse::class, 'artefacts');
+        }
         $values = null;
         if (null !== $data->artefacts) {
             $values = [];

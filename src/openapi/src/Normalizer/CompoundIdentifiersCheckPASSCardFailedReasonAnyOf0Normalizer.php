@@ -11,7 +11,7 @@ use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
-class BankAccountDetailsApiTransactionDataNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+class CompoundIdentifiersCheckPASSCardFailedReasonAnyOf0Normalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
 {
     use DenormalizerAwareTrait;
     use NormalizerAwareTrait;
@@ -19,38 +19,30 @@ class BankAccountDetailsApiTransactionDataNormalizer implements DenormalizerInte
     use ValidatorTrait;
     public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
-        return $type === \Vouchsafe\OpenAPI\Model\BankAccountDetailsApiTransactionData::class;
+        return $type === \Vouchsafe\OpenAPI\Model\CompoundIdentifiersCheckPASSCardFailedReasonAnyOf0::class;
     }
     public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
-        return is_object($data) && get_class($data) === \Vouchsafe\OpenAPI\Model\BankAccountDetailsApiTransactionData::class;
+        return is_object($data) && get_class($data) === \Vouchsafe\OpenAPI\Model\CompoundIdentifiersCheckPASSCardFailedReasonAnyOf0::class;
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        $object = new \Vouchsafe\OpenAPI\Model\BankAccountDetailsApiTransactionData();
+        $object = new \Vouchsafe\OpenAPI\Model\CompoundIdentifiersCheckPASSCardFailedReasonAnyOf0();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Vouchsafe\OpenAPI\Model\CompoundIdentifiersCheckPASSCardFailedReasonAnyOf0::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        if (\array_key_exists('count', $data) && \is_int($data['count'])) {
-            $data['count'] = (float) $data['count'];
-        }
-        if (\array_key_exists('count', $data)) {
-            $object->count = $data['count'];
-            unset($data['count']);
-        }
-        if (\array_key_exists('last_date', $data)) {
-            $object->lastDate = $data['last_date'];
-            unset($data['last_date']);
-        }
-        if (\array_key_exists('earliest_date', $data)) {
-            $object->earliestDate = $data['earliest_date'];
-            unset($data['earliest_date']);
+        if (\array_key_exists('status', $data)) {
+            $object->status = $data['status'];
+            unset($data['status']);
         }
         foreach ($data as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
@@ -62,13 +54,10 @@ class BankAccountDetailsApiTransactionDataNormalizer implements DenormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['count'] = $data->count;
-        if (array_key_exists('lastDate', get_object_vars($data)) && null !== ($data->lastDate ?? null)) {
-            $dataArray['last_date'] = $data->lastDate;
+        if (!array_key_exists('status', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\CompoundIdentifiersCheckPASSCardFailedReasonAnyOf0::class, 'status');
         }
-        if (array_key_exists('earliestDate', get_object_vars($data)) && null !== ($data->earliestDate ?? null)) {
-            $dataArray['earliest_date'] = $data->earliestDate;
-        }
+        $dataArray['status'] = $data->status;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
@@ -78,6 +67,6 @@ class BankAccountDetailsApiTransactionDataNormalizer implements DenormalizerInte
     }
     public function getSupportedTypes(?string $format = null): array
     {
-        return [\Vouchsafe\OpenAPI\Model\BankAccountDetailsApiTransactionData::class => false];
+        return [\Vouchsafe\OpenAPI\Model\CompoundIdentifiersCheckPASSCardFailedReasonAnyOf0::class => false];
     }
 }

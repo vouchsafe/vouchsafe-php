@@ -29,12 +29,15 @@ class CertifiedDetailsNormalizer implements DenormalizerInterface, NormalizerInt
     {
         $object = new \Vouchsafe\OpenAPI\Model\CertifiedDetails();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Vouchsafe\OpenAPI\Model\CertifiedDetails::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('supplementary_code_compliant', $data) && \is_int($data['supplementary_code_compliant'])) {
@@ -87,10 +90,25 @@ class CertifiedDetailsNormalizer implements DenormalizerInterface, NormalizerInt
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('checkType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\CertifiedDetails::class, 'checkType');
+        }
         $dataArray['check_type'] = $data->checkType;
+        if (!array_key_exists('identityProfileState', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\CertifiedDetails::class, 'identityProfileState');
+        }
         $dataArray['identity_profile_state'] = $data->identityProfileState;
+        if (!array_key_exists('supplementaryCodeCompliant', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\CertifiedDetails::class, 'supplementaryCodeCompliant');
+        }
         $dataArray['supplementary_code_compliant'] = $data->supplementaryCodeCompliant;
+        if (!array_key_exists('trustFrameworkVersion', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\CertifiedDetails::class, 'trustFrameworkVersion');
+        }
         $dataArray['trust_framework_version'] = $data->trustFrameworkVersion;
+        if (!array_key_exists('identityVerified', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\CertifiedDetails::class, 'identityVerified');
+        }
         $dataArray['identity_verified'] = $data->identityVerified;
         if (array_key_exists('dateOfIdentityCheck', get_object_vars($data)) && null !== ($data->dateOfIdentityCheck ?? null)) {
             $dataArray['date_of_identity_check'] = $data->dateOfIdentityCheck;
@@ -101,8 +119,17 @@ class CertifiedDetailsNormalizer implements DenormalizerInterface, NormalizerInt
         if (array_key_exists('dateOfAddressCheck', get_object_vars($data)) && null !== ($data->dateOfAddressCheck ?? null)) {
             $dataArray['date_of_address_check'] = $data->dateOfAddressCheck;
         }
+        if (!array_key_exists('evidenceCheckedBy', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\CertifiedDetails::class, 'evidenceCheckedBy');
+        }
         $dataArray['evidence_checked_by'] = $data->evidenceCheckedBy;
+        if (!array_key_exists('registrationConfirmed', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\CertifiedDetails::class, 'registrationConfirmed');
+        }
         $dataArray['registration_confirmed'] = $data->registrationConfirmed;
+        if (!array_key_exists('registrationEntry', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\CertifiedDetails::class, 'registrationEntry');
+        }
         $dataArray['registration_entry'] = $data->registrationEntry;
         return $dataArray;
     }

@@ -37,7 +37,7 @@ class AlertAccountDetailResponse
      */
     public string $createdAt;
     /**
-     * @var list<AMLAlertResponse>|list<FraudBlocklistAlertResponse>
+     * @var list<AMLAlertResponse|FraudBlocklistAlertResponse>
      */
     public array $alerts;
 }

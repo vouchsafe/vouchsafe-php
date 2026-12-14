@@ -29,12 +29,15 @@ class ClaimDetailsNormalizer implements DenormalizerInterface, NormalizerInterfa
     {
         $object = new \Vouchsafe\OpenAPI\Model\ClaimDetails();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Vouchsafe\OpenAPI\Model\ClaimDetails::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('email', $data) && $data['email'] !== null) {
@@ -78,7 +81,7 @@ class ClaimDetailsNormalizer implements DenormalizerInterface, NormalizerInterfa
             unset($data['date_of_birth']);
         }
         if (\array_key_exists('address', $data) && $data['address'] !== null) {
-            $object->address = $this->denormalizer->denormalize($data['address'], \Vouchsafe\OpenAPI\Model\ClaimDetailsAddress::class, 'json', $context);
+            $object->address = $this->denormalizer->denormalize($data['address'], \Vouchsafe\OpenAPI\Model\Address::class, 'json', $context);
             unset($data['address']);
         }
         elseif (\array_key_exists('address', $data)) {
@@ -111,16 +114,37 @@ class ClaimDetailsNormalizer implements DenormalizerInterface, NormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('email', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\ClaimDetails::class, 'email');
+        }
         $dataArray['email'] = $data->email;
+        if (!array_key_exists('phoneNumber', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\ClaimDetails::class, 'phoneNumber');
+        }
         $dataArray['phone_number'] = $data->phoneNumber;
+        if (!array_key_exists('firstName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\ClaimDetails::class, 'firstName');
+        }
         $dataArray['first_name'] = $data->firstName;
+        if (!array_key_exists('lastName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\ClaimDetails::class, 'lastName');
+        }
         $dataArray['last_name'] = $data->lastName;
+        if (!array_key_exists('dateOfBirth', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\ClaimDetails::class, 'dateOfBirth');
+        }
         $dataArray['date_of_birth'] = $data->dateOfBirth;
         if (array_key_exists('address', get_object_vars($data)) && null !== ($data->address ?? null)) {
             $normalized = $this->normalizer->normalize($data->address, 'json', $context);
             $dataArray['address'] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
         }
+        if (!array_key_exists('firstLineOfAddress', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\ClaimDetails::class, 'firstLineOfAddress');
+        }
         $dataArray['first_line_of_address'] = $data->firstLineOfAddress;
+        if (!array_key_exists('postcode', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\ClaimDetails::class, 'postcode');
+        }
         $dataArray['postcode'] = $data->postcode;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

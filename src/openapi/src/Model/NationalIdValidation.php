@@ -9,7 +9,7 @@ class NationalIdValidation
      */
     public $requiredFieldsExtracted;
     /**
-     * @var CompoundIdentifiersCheckMrzPhotoIdFailedReasonAnyOf
+     * @var CompoundIdentifiersCheckMrzPhotoIdFailedReasonAnyOf0|CompoundIdentifiersCheckMrzPhotoIdFailedReasonAnyOf1
      */
     public $compoundIdentifiersMatch;
     /**
@@ -25,7 +25,7 @@ class NationalIdValidation
      */
     public $notScreenshot;
     /**
-     * @var ScoreCheckDocumentDimensionsErrorCodeAnyOf
+     * @var ScoreCheckDocumentDimensionsErrorCodeAnyOf0|ScoreCheckDocumentDimensionsErrorCodeAnyOf1
      */
     public $documentDimensionsMatched;
     /**
@@ -33,7 +33,7 @@ class NationalIdValidation
      */
     public $documentContainsFace;
     /**
-     * @var ScoreCheckFaceMatchErrorCodeAnyOf
+     * @var ScoreCheckFaceMatchErrorCodeAnyOf0|ScoreCheckFaceMatchErrorCodeAnyOf1
      */
     public $faceMatch;
     /**

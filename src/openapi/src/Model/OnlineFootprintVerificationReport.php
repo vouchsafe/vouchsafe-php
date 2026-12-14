@@ -9,7 +9,7 @@ class OnlineFootprintVerificationReport
      */
     public string $state;
     /**
-     * @var OnlineFootprintChecksAnyOf
+     * @var OnlineFootprintChecksAnyOf0|OnlineFootprintChecksAnyOf1
      */
     public $checks;
 }

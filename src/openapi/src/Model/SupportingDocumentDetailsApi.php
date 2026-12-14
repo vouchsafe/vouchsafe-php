@@ -37,9 +37,9 @@ class SupportingDocumentDetailsApi
     /**
      * Structured address, or null when only inline fields are available.
      *
-     * @var SupportingDocumentDetailsApiAddress|null
+     * @var AddressDetailsApi|null
      */
-    public ?SupportingDocumentDetailsApiAddress $address;
+    public ?AddressDetailsApi $address;
     /**
      * What the uploaded document was categorised as.
      *

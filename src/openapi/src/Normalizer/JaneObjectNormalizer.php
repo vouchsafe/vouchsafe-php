@@ -56,19 +56,25 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \Vouchsafe\OpenAPI\Model\FailMrzPhotoIdFailedReason::class => \Vouchsafe\OpenAPI\Normalizer\FailMrzPhotoIdFailedReasonNormalizer::class,
         
-        \Vouchsafe\OpenAPI\Model\CompoundIdentifiersCheckMrzPhotoIdFailedReasonAnyOf::class => \Vouchsafe\OpenAPI\Normalizer\CompoundIdentifiersCheckMrzPhotoIdFailedReasonAnyOfNormalizer::class,
+        \Vouchsafe\OpenAPI\Model\CompoundIdentifiersCheckMrzPhotoIdFailedReasonAnyOf0::class => \Vouchsafe\OpenAPI\Normalizer\CompoundIdentifiersCheckMrzPhotoIdFailedReasonAnyOf0Normalizer::class,
         
-        \Vouchsafe\OpenAPI\Model\CompoundIdentifiersCheckMrzPhotoIdFailedReasonAnyOfMetadata::class => \Vouchsafe\OpenAPI\Normalizer\CompoundIdentifiersCheckMrzPhotoIdFailedReasonAnyOfMetadataNormalizer::class,
+        \Vouchsafe\OpenAPI\Model\CompoundIdentifiersCheckMrzPhotoIdFailedReasonAnyOf1::class => \Vouchsafe\OpenAPI\Normalizer\CompoundIdentifiersCheckMrzPhotoIdFailedReasonAnyOf1Normalizer::class,
+        
+        \Vouchsafe\OpenAPI\Model\CompoundIdentifiersCheckMrzPhotoIdFailedReasonAnyOf1Metadata::class => \Vouchsafe\OpenAPI\Normalizer\CompoundIdentifiersCheckMrzPhotoIdFailedReasonAnyOf1MetadataNormalizer::class,
         
         \Vouchsafe\OpenAPI\Model\FailSpecimenErrorCode::class => \Vouchsafe\OpenAPI\Normalizer\FailSpecimenErrorCodeNormalizer::class,
         
         \Vouchsafe\OpenAPI\Model\FailTamperingErrorCode::class => \Vouchsafe\OpenAPI\Normalizer\FailTamperingErrorCodeNormalizer::class,
         
-        \Vouchsafe\OpenAPI\Model\ScoreCheckDocumentDimensionsErrorCodeAnyOf::class => \Vouchsafe\OpenAPI\Normalizer\ScoreCheckDocumentDimensionsErrorCodeAnyOfNormalizer::class,
+        \Vouchsafe\OpenAPI\Model\ScoreCheckDocumentDimensionsErrorCodeAnyOf0::class => \Vouchsafe\OpenAPI\Normalizer\ScoreCheckDocumentDimensionsErrorCodeAnyOf0Normalizer::class,
+        
+        \Vouchsafe\OpenAPI\Model\ScoreCheckDocumentDimensionsErrorCodeAnyOf1::class => \Vouchsafe\OpenAPI\Normalizer\ScoreCheckDocumentDimensionsErrorCodeAnyOf1Normalizer::class,
         
         \Vouchsafe\OpenAPI\Model\FailDocumentFaceErrorCode::class => \Vouchsafe\OpenAPI\Normalizer\FailDocumentFaceErrorCodeNormalizer::class,
         
-        \Vouchsafe\OpenAPI\Model\ScoreCheckFaceMatchErrorCodeAnyOf::class => \Vouchsafe\OpenAPI\Normalizer\ScoreCheckFaceMatchErrorCodeAnyOfNormalizer::class,
+        \Vouchsafe\OpenAPI\Model\ScoreCheckFaceMatchErrorCodeAnyOf0::class => \Vouchsafe\OpenAPI\Normalizer\ScoreCheckFaceMatchErrorCodeAnyOf0Normalizer::class,
+        
+        \Vouchsafe\OpenAPI\Model\ScoreCheckFaceMatchErrorCodeAnyOf1::class => \Vouchsafe\OpenAPI\Normalizer\ScoreCheckFaceMatchErrorCodeAnyOf1Normalizer::class,
         
         \Vouchsafe\OpenAPI\Model\PassportValidation::class => \Vouchsafe\OpenAPI\Normalizer\PassportValidationNormalizer::class,
         
@@ -82,9 +88,11 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \Vouchsafe\OpenAPI\Model\FailPASSCardFailedReason::class => \Vouchsafe\OpenAPI\Normalizer\FailPASSCardFailedReasonNormalizer::class,
         
-        \Vouchsafe\OpenAPI\Model\CompoundIdentifiersCheckPASSCardFailedReasonAnyOf::class => \Vouchsafe\OpenAPI\Normalizer\CompoundIdentifiersCheckPASSCardFailedReasonAnyOfNormalizer::class,
+        \Vouchsafe\OpenAPI\Model\CompoundIdentifiersCheckPASSCardFailedReasonAnyOf0::class => \Vouchsafe\OpenAPI\Normalizer\CompoundIdentifiersCheckPASSCardFailedReasonAnyOf0Normalizer::class,
         
-        \Vouchsafe\OpenAPI\Model\CompoundIdentifiersCheckPASSCardFailedReasonAnyOfMetadata::class => \Vouchsafe\OpenAPI\Normalizer\CompoundIdentifiersCheckPASSCardFailedReasonAnyOfMetadataNormalizer::class,
+        \Vouchsafe\OpenAPI\Model\CompoundIdentifiersCheckPASSCardFailedReasonAnyOf1::class => \Vouchsafe\OpenAPI\Normalizer\CompoundIdentifiersCheckPASSCardFailedReasonAnyOf1Normalizer::class,
+        
+        \Vouchsafe\OpenAPI\Model\CompoundIdentifiersCheckPASSCardFailedReasonAnyOf1Metadata::class => \Vouchsafe\OpenAPI\Normalizer\CompoundIdentifiersCheckPASSCardFailedReasonAnyOf1MetadataNormalizer::class,
         
         \Vouchsafe\OpenAPI\Model\PASSCardValidation::class => \Vouchsafe\OpenAPI\Normalizer\PASSCardValidationNormalizer::class,
         
@@ -151,8 +159,6 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         \Vouchsafe\OpenAPI\Model\Address::class => \Vouchsafe\OpenAPI\Normalizer\AddressNormalizer::class,
         
         \Vouchsafe\OpenAPI\Model\ClaimDetails::class => \Vouchsafe\OpenAPI\Normalizer\ClaimDetailsNormalizer::class,
-        
-        \Vouchsafe\OpenAPI\Model\ClaimDetailsAddress::class => \Vouchsafe\OpenAPI\Normalizer\ClaimDetailsAddressNormalizer::class,
         
         \Vouchsafe\OpenAPI\Model\ArtefactApi::class => \Vouchsafe\OpenAPI\Normalizer\ArtefactApiNormalizer::class,
         
@@ -252,8 +258,6 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \Vouchsafe\OpenAPI\Model\SupportingDocumentDetailsApi::class => \Vouchsafe\OpenAPI\Normalizer\SupportingDocumentDetailsApiNormalizer::class,
         
-        \Vouchsafe\OpenAPI\Model\SupportingDocumentDetailsApiAddress::class => \Vouchsafe\OpenAPI\Normalizer\SupportingDocumentDetailsApiAddressNormalizer::class,
-        
         \Vouchsafe\OpenAPI\Model\SupportingDocumentValidationsApi::class => \Vouchsafe\OpenAPI\Normalizer\SupportingDocumentValidationsApiNormalizer::class,
         
         \Vouchsafe\OpenAPI\Model\SupportingDocumentEvidenceItemApi::class => \Vouchsafe\OpenAPI\Normalizer\SupportingDocumentEvidenceItemApiNormalizer::class,
@@ -261,8 +265,6 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         \Vouchsafe\OpenAPI\Model\TransactionDataApi::class => \Vouchsafe\OpenAPI\Normalizer\TransactionDataApiNormalizer::class,
         
         \Vouchsafe\OpenAPI\Model\BankAccountDetailsApi::class => \Vouchsafe\OpenAPI\Normalizer\BankAccountDetailsApiNormalizer::class,
-        
-        \Vouchsafe\OpenAPI\Model\BankAccountDetailsApiTransactionData::class => \Vouchsafe\OpenAPI\Normalizer\BankAccountDetailsApiTransactionDataNormalizer::class,
         
         \Vouchsafe\OpenAPI\Model\BankAccountValidationsApi::class => \Vouchsafe\OpenAPI\Normalizer\BankAccountValidationsApiNormalizer::class,
         
@@ -292,8 +294,6 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \Vouchsafe\OpenAPI\Model\DigitalIdExtractedDetailsApi::class => \Vouchsafe\OpenAPI\Normalizer\DigitalIdExtractedDetailsApiNormalizer::class,
         
-        \Vouchsafe\OpenAPI\Model\DigitalIdExtractedDetailsApiAddress::class => \Vouchsafe\OpenAPI\Normalizer\DigitalIdExtractedDetailsApiAddressNormalizer::class,
-        
         \Vouchsafe\OpenAPI\Model\DigitalIdValidationsApi::class => \Vouchsafe\OpenAPI\Normalizer\DigitalIdValidationsApiNormalizer::class,
         
         \Vouchsafe\OpenAPI\Model\StepIdentityDigitalIdApi::class => \Vouchsafe\OpenAPI\Normalizer\StepIdentityDigitalIdApiNormalizer::class,
@@ -306,13 +306,9 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \Vouchsafe\OpenAPI\Model\StepAddressDigitalIdApiExtractedDetails::class => \Vouchsafe\OpenAPI\Normalizer\StepAddressDigitalIdApiExtractedDetailsNormalizer::class,
         
-        \Vouchsafe\OpenAPI\Model\StepAddressDigitalIdApiExtractedDetailsAddress::class => \Vouchsafe\OpenAPI\Normalizer\StepAddressDigitalIdApiExtractedDetailsAddressNormalizer::class,
-        
         \Vouchsafe\OpenAPI\Model\StepAddressCreditReferenceAgencyApi::class => \Vouchsafe\OpenAPI\Normalizer\StepAddressCreditReferenceAgencyApiNormalizer::class,
         
         \Vouchsafe\OpenAPI\Model\StepAddressCreditReferenceAgencyApiExtractedDetails::class => \Vouchsafe\OpenAPI\Normalizer\StepAddressCreditReferenceAgencyApiExtractedDetailsNormalizer::class,
-        
-        \Vouchsafe\OpenAPI\Model\StepAddressCreditReferenceAgencyApiExtractedDetailsAddress::class => \Vouchsafe\OpenAPI\Normalizer\StepAddressCreditReferenceAgencyApiExtractedDetailsAddressNormalizer::class,
         
         \Vouchsafe\OpenAPI\Model\StepAddressSupportingDocumentApi::class => \Vouchsafe\OpenAPI\Normalizer\StepAddressSupportingDocumentApiNormalizer::class,
         
@@ -358,7 +354,9 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \Vouchsafe\OpenAPI\Model\CreditBureauVerificationReport::class => \Vouchsafe\OpenAPI\Normalizer\CreditBureauVerificationReportNormalizer::class,
         
-        \Vouchsafe\OpenAPI\Model\OnlineFootprintChecksAnyOf::class => \Vouchsafe\OpenAPI\Normalizer\OnlineFootprintChecksAnyOfNormalizer::class,
+        \Vouchsafe\OpenAPI\Model\OnlineFootprintChecksAnyOf0::class => \Vouchsafe\OpenAPI\Normalizer\OnlineFootprintChecksAnyOf0Normalizer::class,
+        
+        \Vouchsafe\OpenAPI\Model\OnlineFootprintChecksAnyOf1::class => \Vouchsafe\OpenAPI\Normalizer\OnlineFootprintChecksAnyOf1Normalizer::class,
         
         \Vouchsafe\OpenAPI\Model\OnlineFootprintVerificationReport::class => \Vouchsafe\OpenAPI\Normalizer\OnlineFootprintVerificationReportNormalizer::class,
         
@@ -373,8 +371,6 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         \Vouchsafe\OpenAPI\Model\SmartLookupMetadataApiThresholds::class => \Vouchsafe\OpenAPI\Normalizer\SmartLookupMetadataApiThresholdsNormalizer::class,
         
         \Vouchsafe\OpenAPI\Model\GetSmartLookupResponse::class => \Vouchsafe\OpenAPI\Normalizer\GetSmartLookupResponseNormalizer::class,
-        
-        \Vouchsafe\OpenAPI\Model\GetSmartLookupResponseAddress::class => \Vouchsafe\OpenAPI\Normalizer\GetSmartLookupResponseAddressNormalizer::class,
         
         \Vouchsafe\OpenAPI\Model\AddressInput::class => \Vouchsafe\OpenAPI\Normalizer\AddressInputNormalizer::class,
         
@@ -428,6 +424,16 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \Jane\Component\JsonSchemaRuntime\Reference::class => \Vouchsafe\OpenAPI\Runtime\Normalizer\ReferenceNormalizer::class,
     ], $normalizersCache = [];
+    public function setNormalizer(NormalizerInterface $normalizer): void
+    {
+        $this->normalizer = $normalizer;
+        $this->normalizersCache = [];
+    }
+    public function setDenormalizer(DenormalizerInterface $denormalizer): void
+    {
+        $this->denormalizer = $denormalizer;
+        $this->normalizersCache = [];
+    }
     public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return array_key_exists($type, $this->normalizers);
@@ -474,21 +480,25 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \Vouchsafe\OpenAPI\Normalizer\PassNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\PassNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\FailFailedReasonMRZNOTTD3OrFailedReasonINCOMPLETEMRZDATANormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\FailFailedReasonMRZNOTTD3OrFailedReasonINCOMPLETEMRZDATANormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\FailMrzPhotoIdFailedReasonNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\FailMrzPhotoIdFailedReasonNormalizer(),
-            \Vouchsafe\OpenAPI\Normalizer\CompoundIdentifiersCheckMrzPhotoIdFailedReasonAnyOfNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\CompoundIdentifiersCheckMrzPhotoIdFailedReasonAnyOfNormalizer(),
-            \Vouchsafe\OpenAPI\Normalizer\CompoundIdentifiersCheckMrzPhotoIdFailedReasonAnyOfMetadataNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\CompoundIdentifiersCheckMrzPhotoIdFailedReasonAnyOfMetadataNormalizer(),
+            \Vouchsafe\OpenAPI\Normalizer\CompoundIdentifiersCheckMrzPhotoIdFailedReasonAnyOf0Normalizer::class => new \Vouchsafe\OpenAPI\Normalizer\CompoundIdentifiersCheckMrzPhotoIdFailedReasonAnyOf0Normalizer(),
+            \Vouchsafe\OpenAPI\Normalizer\CompoundIdentifiersCheckMrzPhotoIdFailedReasonAnyOf1Normalizer::class => new \Vouchsafe\OpenAPI\Normalizer\CompoundIdentifiersCheckMrzPhotoIdFailedReasonAnyOf1Normalizer(),
+            \Vouchsafe\OpenAPI\Normalizer\CompoundIdentifiersCheckMrzPhotoIdFailedReasonAnyOf1MetadataNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\CompoundIdentifiersCheckMrzPhotoIdFailedReasonAnyOf1MetadataNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\FailSpecimenErrorCodeNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\FailSpecimenErrorCodeNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\FailTamperingErrorCodeNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\FailTamperingErrorCodeNormalizer(),
-            \Vouchsafe\OpenAPI\Normalizer\ScoreCheckDocumentDimensionsErrorCodeAnyOfNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\ScoreCheckDocumentDimensionsErrorCodeAnyOfNormalizer(),
+            \Vouchsafe\OpenAPI\Normalizer\ScoreCheckDocumentDimensionsErrorCodeAnyOf0Normalizer::class => new \Vouchsafe\OpenAPI\Normalizer\ScoreCheckDocumentDimensionsErrorCodeAnyOf0Normalizer(),
+            \Vouchsafe\OpenAPI\Normalizer\ScoreCheckDocumentDimensionsErrorCodeAnyOf1Normalizer::class => new \Vouchsafe\OpenAPI\Normalizer\ScoreCheckDocumentDimensionsErrorCodeAnyOf1Normalizer(),
             \Vouchsafe\OpenAPI\Normalizer\FailDocumentFaceErrorCodeNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\FailDocumentFaceErrorCodeNormalizer(),
-            \Vouchsafe\OpenAPI\Normalizer\ScoreCheckFaceMatchErrorCodeAnyOfNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\ScoreCheckFaceMatchErrorCodeAnyOfNormalizer(),
+            \Vouchsafe\OpenAPI\Normalizer\ScoreCheckFaceMatchErrorCodeAnyOf0Normalizer::class => new \Vouchsafe\OpenAPI\Normalizer\ScoreCheckFaceMatchErrorCodeAnyOf0Normalizer(),
+            \Vouchsafe\OpenAPI\Normalizer\ScoreCheckFaceMatchErrorCodeAnyOf1Normalizer::class => new \Vouchsafe\OpenAPI\Normalizer\ScoreCheckFaceMatchErrorCodeAnyOf1Normalizer(),
             \Vouchsafe\OpenAPI\Normalizer\PassportValidationNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\PassportValidationNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\FailFailedReasonMRZNOTTD1OrFailedReasonINCOMPLETEMRZDATANormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\FailFailedReasonMRZNOTTD1OrFailedReasonINCOMPLETEMRZDATANormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\NationalIdValidationNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\NationalIdValidationNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\FailDrivingLicenceFailedReasonNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\FailDrivingLicenceFailedReasonNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\DrivingLicenceValidationNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\DrivingLicenceValidationNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\FailPASSCardFailedReasonNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\FailPASSCardFailedReasonNormalizer(),
-            \Vouchsafe\OpenAPI\Normalizer\CompoundIdentifiersCheckPASSCardFailedReasonAnyOfNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\CompoundIdentifiersCheckPASSCardFailedReasonAnyOfNormalizer(),
-            \Vouchsafe\OpenAPI\Normalizer\CompoundIdentifiersCheckPASSCardFailedReasonAnyOfMetadataNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\CompoundIdentifiersCheckPASSCardFailedReasonAnyOfMetadataNormalizer(),
+            \Vouchsafe\OpenAPI\Normalizer\CompoundIdentifiersCheckPASSCardFailedReasonAnyOf0Normalizer::class => new \Vouchsafe\OpenAPI\Normalizer\CompoundIdentifiersCheckPASSCardFailedReasonAnyOf0Normalizer(),
+            \Vouchsafe\OpenAPI\Normalizer\CompoundIdentifiersCheckPASSCardFailedReasonAnyOf1Normalizer::class => new \Vouchsafe\OpenAPI\Normalizer\CompoundIdentifiersCheckPASSCardFailedReasonAnyOf1Normalizer(),
+            \Vouchsafe\OpenAPI\Normalizer\CompoundIdentifiersCheckPASSCardFailedReasonAnyOf1MetadataNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\CompoundIdentifiersCheckPASSCardFailedReasonAnyOf1MetadataNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\PASSCardValidationNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\PASSCardValidationNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\FailUnfamiliarPhotoIdFailedReasonNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\FailUnfamiliarPhotoIdFailedReasonNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\UnfamiliarPhotoIdValidationNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\UnfamiliarPhotoIdValidationNormalizer(),
@@ -522,7 +532,6 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \Vouchsafe\OpenAPI\Normalizer\VerificationNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\VerificationNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\AddressNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\AddressNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\ClaimDetailsNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\ClaimDetailsNormalizer(),
-            \Vouchsafe\OpenAPI\Normalizer\ClaimDetailsAddressNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\ClaimDetailsAddressNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\ArtefactApiNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\ArtefactApiNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\VideoSelfieCheckApiNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\VideoSelfieCheckApiNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\VideoSelfieCheckApiValidationsNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\VideoSelfieCheckApiValidationsNormalizer(),
@@ -572,12 +581,10 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \Vouchsafe\OpenAPI\Normalizer\PhotoIdEvidenceItemApiNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\PhotoIdEvidenceItemApiNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\AddressDetailsApiNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\AddressDetailsApiNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\SupportingDocumentDetailsApiNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\SupportingDocumentDetailsApiNormalizer(),
-            \Vouchsafe\OpenAPI\Normalizer\SupportingDocumentDetailsApiAddressNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\SupportingDocumentDetailsApiAddressNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\SupportingDocumentValidationsApiNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\SupportingDocumentValidationsApiNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\SupportingDocumentEvidenceItemApiNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\SupportingDocumentEvidenceItemApiNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\TransactionDataApiNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\TransactionDataApiNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\BankAccountDetailsApiNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\BankAccountDetailsApiNormalizer(),
-            \Vouchsafe\OpenAPI\Normalizer\BankAccountDetailsApiTransactionDataNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\BankAccountDetailsApiTransactionDataNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\BankAccountValidationsApiNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\BankAccountValidationsApiNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\BankAccountEvidenceItemApiNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\BankAccountEvidenceItemApiNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\ImmigrationStatusDetailsApiNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\ImmigrationStatusDetailsApiNormalizer(),
@@ -592,17 +599,14 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \Vouchsafe\OpenAPI\Normalizer\VouchValidationsApiNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\VouchValidationsApiNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\RefereeEvidenceItemApiNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\RefereeEvidenceItemApiNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\DigitalIdExtractedDetailsApiNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\DigitalIdExtractedDetailsApiNormalizer(),
-            \Vouchsafe\OpenAPI\Normalizer\DigitalIdExtractedDetailsApiAddressNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\DigitalIdExtractedDetailsApiAddressNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\DigitalIdValidationsApiNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\DigitalIdValidationsApiNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\StepIdentityDigitalIdApiNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\StepIdentityDigitalIdApiNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\StepIdentityPhotoIdApiNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\StepIdentityPhotoIdApiNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\StepIdentityVouchApiNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\StepIdentityVouchApiNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\StepAddressDigitalIdApiNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\StepAddressDigitalIdApiNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\StepAddressDigitalIdApiExtractedDetailsNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\StepAddressDigitalIdApiExtractedDetailsNormalizer(),
-            \Vouchsafe\OpenAPI\Normalizer\StepAddressDigitalIdApiExtractedDetailsAddressNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\StepAddressDigitalIdApiExtractedDetailsAddressNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\StepAddressCreditReferenceAgencyApiNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\StepAddressCreditReferenceAgencyApiNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\StepAddressCreditReferenceAgencyApiExtractedDetailsNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\StepAddressCreditReferenceAgencyApiExtractedDetailsNormalizer(),
-            \Vouchsafe\OpenAPI\Normalizer\StepAddressCreditReferenceAgencyApiExtractedDetailsAddressNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\StepAddressCreditReferenceAgencyApiExtractedDetailsAddressNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\StepAddressSupportingDocumentApiNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\StepAddressSupportingDocumentApiNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\AmlMatchApiNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\AmlMatchApiNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\AmlMatchApiPropertiesNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\AmlMatchApiPropertiesNormalizer(),
@@ -625,7 +629,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \Vouchsafe\OpenAPI\Normalizer\CheckResultNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\CheckResultNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\RecordCreditBureauVerificationChecksCheckResultNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\RecordCreditBureauVerificationChecksCheckResultNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\CreditBureauVerificationReportNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\CreditBureauVerificationReportNormalizer(),
-            \Vouchsafe\OpenAPI\Normalizer\OnlineFootprintChecksAnyOfNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\OnlineFootprintChecksAnyOfNormalizer(),
+            \Vouchsafe\OpenAPI\Normalizer\OnlineFootprintChecksAnyOf0Normalizer::class => new \Vouchsafe\OpenAPI\Normalizer\OnlineFootprintChecksAnyOf0Normalizer(),
+            \Vouchsafe\OpenAPI\Normalizer\OnlineFootprintChecksAnyOf1Normalizer::class => new \Vouchsafe\OpenAPI\Normalizer\OnlineFootprintChecksAnyOf1Normalizer(),
             \Vouchsafe\OpenAPI\Normalizer\OnlineFootprintVerificationReportNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\OnlineFootprintVerificationReportNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\RecordAmlVerificationChecksCheckResultNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\RecordAmlVerificationChecksCheckResultNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\AmlVerificationReportNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\AmlVerificationReportNormalizer(),
@@ -633,7 +638,6 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \Vouchsafe\OpenAPI\Normalizer\SmartLookupMetadataApiNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\SmartLookupMetadataApiNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\SmartLookupMetadataApiThresholdsNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\SmartLookupMetadataApiThresholdsNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\GetSmartLookupResponseNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\GetSmartLookupResponseNormalizer(),
-            \Vouchsafe\OpenAPI\Normalizer\GetSmartLookupResponseAddressNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\GetSmartLookupResponseAddressNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\AddressInputNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\AddressInputNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\SmartLookupInputNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\SmartLookupInputNormalizer(),
             \Vouchsafe\OpenAPI\Normalizer\SmartLookupInputThresholdsNormalizer::class => new \Vouchsafe\OpenAPI\Normalizer\SmartLookupInputThresholdsNormalizer(),

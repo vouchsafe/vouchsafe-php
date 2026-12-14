@@ -29,12 +29,15 @@ class CreateTeamResponseNormalizer implements DenormalizerInterface, NormalizerI
     {
         $object = new \Vouchsafe\OpenAPI\Model\CreateTeamResponse();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Vouchsafe\OpenAPI\Model\CreateTeamResponse::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('id', $data)) {
@@ -57,12 +60,24 @@ class CreateTeamResponseNormalizer implements DenormalizerInterface, NormalizerI
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\CreateTeamResponse::class, 'id');
+        }
         $dataArray['id'] = $data->id;
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\CreateTeamResponse::class, 'name');
+        }
         $dataArray['name'] = $data->name;
         if (array_key_exists('publicName', get_object_vars($data)) && null !== ($data->publicName ?? null)) {
             $dataArray['public_name'] = $data->publicName;
         }
+        if (!array_key_exists('createdAt', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\CreateTeamResponse::class, 'createdAt');
+        }
         $dataArray['created_at'] = $data->createdAt;
+        if (!array_key_exists('credentials', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\CreateTeamResponse::class, 'credentials');
+        }
         $normalized = $data->credentials === null ? null : $this->normalizer->normalize($data->credentials, 'json', $context);
         $dataArray['credentials'] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
         return $dataArray;

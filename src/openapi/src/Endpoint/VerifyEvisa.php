@@ -66,7 +66,7 @@ class VerifyEvisa extends \Vouchsafe\OpenAPI\Runtime\Client\BaseEndpoint impleme
      *   Covers both primary job caps (e.g. student term-time limit) and additional part-time caps (e.g. sponsored workers).
      * - `no_self_employment` (string | null): verbatim phrase prohibiting running a business or being self-employed,
      *   or `null` if no such prohibition is stated.
-     * @param mixed $requestBody
+     * @param \Vouchsafe\OpenAPI\Model\ImmigrationStatusInput|\Vouchsafe\OpenAPI\Model\RightToWorkInput|\Vouchsafe\OpenAPI\Model\RightToRentInput|array $requestBody
      */
     public function __construct($requestBody)
     {
@@ -83,8 +83,8 @@ class VerifyEvisa extends \Vouchsafe\OpenAPI\Runtime\Client\BaseEndpoint impleme
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
-        if (isset($this->body)) {
-            return [['Content-Type' => ['application/json']], $serializer->serialize($this->body, 'json')];
+        if ($this->body instanceof \Vouchsafe\OpenAPI\Model\ImmigrationStatusInput || $this->body instanceof \Vouchsafe\OpenAPI\Model\RightToWorkInput || $this->body instanceof \Vouchsafe\OpenAPI\Model\RightToRentInput || is_array($this->body)) {
+            return [['Content-Type' => ['application/json']], \Vouchsafe\OpenAPI\Runtime\Client\JsonPayload::encode($serializer, $this->body)];
         }
         return [[], null];
     }
@@ -102,7 +102,7 @@ class VerifyEvisa extends \Vouchsafe\OpenAPI\Runtime\Client\BaseEndpoint impleme
      * @throws \Vouchsafe\OpenAPI\Exception\VerifyEvisaServiceUnavailableException
      * @throws \Vouchsafe\OpenAPI\Exception\BadResponseException
      *
-     * @return null
+     * @return \Vouchsafe\OpenAPI\Model\ImmigrationStatusVerificationResponse|\Vouchsafe\OpenAPI\Model\RightToWorkVerificationResponse|\Vouchsafe\OpenAPI\Model\RightToRentVerificationResponse
      */
     protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
@@ -111,31 +111,41 @@ class VerifyEvisa extends \Vouchsafe\OpenAPI\Runtime\Client\BaseEndpoint impleme
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             try {
                 $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
+                if (is_object($decodedBody)) {
+                    switch ($decodedBody->evidence_type ?? null) {
+                        case 'immigration_status':
+                            return $this->deserializeResponse($serializer, $body, 'Vouchsafe\OpenAPI\Model\ImmigrationStatusVerificationResponse', 'json');
+                        case 'right_to_work':
+                            return $this->deserializeResponse($serializer, $body, 'Vouchsafe\OpenAPI\Model\RightToWorkVerificationResponse', 'json');
+                        case 'right_to_rent':
+                            return $this->deserializeResponse($serializer, $body, 'Vouchsafe\OpenAPI\Model\RightToRentVerificationResponse', 'json');
+                    }
+                }
                 return $decodedBody;
             } catch (\JsonException $jsonException) {
                 throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }
         }
         if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Vouchsafe\OpenAPI\Exception\VerifyEvisaBadRequestException($serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
+            throw new \Vouchsafe\OpenAPI\Exception\VerifyEvisaBadRequestException($this->deserializeResponse($serializer, $body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
         }
         if ($contentType !== null && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Vouchsafe\OpenAPI\Exception\VerifyEvisaUnauthorizedException($serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
+            throw new \Vouchsafe\OpenAPI\Exception\VerifyEvisaUnauthorizedException($this->deserializeResponse($serializer, $body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
         }
         if ($contentType !== null && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Vouchsafe\OpenAPI\Exception\VerifyEvisaForbiddenException($serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
+            throw new \Vouchsafe\OpenAPI\Exception\VerifyEvisaForbiddenException($this->deserializeResponse($serializer, $body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
         }
         if ($contentType !== null && (422 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Vouchsafe\OpenAPI\Exception\VerifyEvisaUnprocessableEntityException($serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
+            throw new \Vouchsafe\OpenAPI\Exception\VerifyEvisaUnprocessableEntityException($this->deserializeResponse($serializer, $body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
         }
         if ($contentType !== null && (503 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Vouchsafe\OpenAPI\Exception\VerifyEvisaServiceUnavailableException($serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
+            throw new \Vouchsafe\OpenAPI\Exception\VerifyEvisaServiceUnavailableException($this->deserializeResponse($serializer, $body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
         }
         throw new \Vouchsafe\OpenAPI\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearerAuth'];
+        return [['bearerAuth']];
     }
     public function getFetchMode(): string
     {

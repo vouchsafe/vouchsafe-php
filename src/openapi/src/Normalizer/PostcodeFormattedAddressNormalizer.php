@@ -29,12 +29,15 @@ class PostcodeFormattedAddressNormalizer implements DenormalizerInterface, Norma
     {
         $object = new \Vouchsafe\OpenAPI\Model\PostcodeFormattedAddress();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Vouchsafe\OpenAPI\Model\PostcodeFormattedAddress::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('residence_number', $data)) {
@@ -78,10 +81,19 @@ class PostcodeFormattedAddressNormalizer implements DenormalizerInterface, Norma
         if (array_key_exists('city', get_object_vars($data)) && null !== ($data->city ?? null)) {
             $dataArray['city'] = $data->city;
         }
+        if (!array_key_exists('postcode', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\PostcodeFormattedAddress::class, 'postcode');
+        }
         $dataArray['postcode'] = $data->postcode;
+        if (!array_key_exists('country', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\PostcodeFormattedAddress::class, 'country');
+        }
         $dataArray['country'] = $data->country;
         if (array_key_exists('region', get_object_vars($data)) && null !== ($data->region ?? null)) {
             $dataArray['region'] = $data->region;
+        }
+        if (!array_key_exists('countryCode', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\PostcodeFormattedAddress::class, 'countryCode');
         }
         $dataArray['country_code'] = $data->countryCode;
         return $dataArray;

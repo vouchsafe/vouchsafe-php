@@ -29,12 +29,15 @@ class VerifyPhoneNumberCheckApiNormalizer implements DenormalizerInterface, Norm
     {
         $object = new \Vouchsafe\OpenAPI\Model\VerifyPhoneNumberCheckApi();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Vouchsafe\OpenAPI\Model\VerifyPhoneNumberCheckApi::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('step', $data)) {
@@ -51,8 +54,17 @@ class VerifyPhoneNumberCheckApiNormalizer implements DenormalizerInterface, Norm
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('step', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\VerifyPhoneNumberCheckApi::class, 'step');
+        }
         $dataArray['step'] = $data->step;
+        if (!array_key_exists('outcome', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\VerifyPhoneNumberCheckApi::class, 'outcome');
+        }
         $dataArray['outcome'] = $data->outcome;
+        if (!array_key_exists('validations', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\VerifyPhoneNumberCheckApi::class, 'validations');
+        }
         $normalized = $data->validations === null ? null : $this->normalizer->normalize($data->validations, 'json', $context);
         $dataArray['validations'] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
         return $dataArray;

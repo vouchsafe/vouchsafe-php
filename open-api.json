@@ -3015,15 +3015,15 @@
           },
           "redirect_url": {
             "type": "string",
-            "description": "A generic or unique URL to send the user back to once they're verified.\n\nIf not provided, the verification flow default will be used."
+            "description": "The URL to send the user to once they're verified. Defaults to the flow's URL."
           },
           "pending_redirect_url": {
             "type": "string",
-            "description": "A generic or unique URL to send the user back to once they've submitted but aren't verified yet, e.g. awaiting review.\n\nIf not provided, the verification flow default will be used."
+            "description": "The URL to send the user to when they've finished but there's no outcome yet, such as when the status is `ReadyForReview`. Defaults to the flow's URL."
           },
           "failure_redirect_url": {
             "type": "string",
-            "description": "A generic or unique URL to send the user back to if they're refused.\n\nIf not provided, the verification flow default will be used."
+            "description": "The URL to send the user to when the verification ends without them being verified, such as when the status is `Refused` or `LockedOut`. Not used for expired verifications. Defaults to the flow's URL."
           },
           "expires_at": {
             "type": "string",
@@ -3092,17 +3092,17 @@
           "redirect_url": {
             "type": "string",
             "nullable": true,
-            "description": "Where to send the user once verified. If null, the verification flow default will be used."
+            "description": "The URL to send the user to once they're verified. If null, the flow's URL is used."
           },
           "pending_redirect_url": {
             "type": "string",
             "nullable": true,
-            "description": "Where to send the user once they've submitted but aren't verified yet. If null, the verification flow default will be used."
+            "description": "The URL to send the user to when they've finished but there's no outcome yet, such as when the status is `ReadyForReview`. If null, the flow's URL is used."
           },
           "failure_redirect_url": {
             "type": "string",
             "nullable": true,
-            "description": "Where to send the user if they're refused or blocked. If null, the verification flow default will be used."
+            "description": "The URL to send the user to when the verification ends without them being verified, such as when the status is `Refused` or `LockedOut`. Not used for expired verifications. If null, the flow's URL is used."
           },
           "flow_id": {
             "type": "string",
@@ -6771,17 +6771,17 @@
           "redirect_url": {
             "type": "string",
             "nullable": true,
-            "description": "Where to send the user once verified. If null, the verification flow default will be used."
+            "description": "The URL to send the user to once they're verified. If null, the flow's URL is used."
           },
           "pending_redirect_url": {
             "type": "string",
             "nullable": true,
-            "description": "Where to send the user once they've submitted but aren't verified yet. If null, the verification flow default will be used."
+            "description": "The URL to send the user to when they've finished but there's no outcome yet, such as when the status is `ReadyForReview`. If null, the flow's URL is used."
           },
           "failure_redirect_url": {
             "type": "string",
             "nullable": true,
-            "description": "Where to send the user if they're refused or blocked. If null, the verification flow default will be used."
+            "description": "The URL to send the user to when the verification ends without them being verified, such as when the status is `Refused` or `LockedOut`. Not used for expired verifications. If null, the flow's URL is used."
           },
           "flow_id": {
             "type": "string",
@@ -10824,7 +10824,7 @@
             }
           }
         },
-        "description": "Get an artefact download link.\n\nFor security reasons, other endpoints (e.g. `GET /verifications/{id}`) may return only an `artefact_key`.\nUse this endpoint to exchange that key for a **time-limited pre-signed URL** that can be used\nto download the file.\n\nYou may also pass a **verification ID** in place of an artefact key. In that case\nVouchsafe returns a pre-signed URL to that verification's downloadable **PDF report**. \nReports are only available for fully-decided verifications (`Verified`, `ManuallyReviewed`, `Refused`, or `Blocked`); any other state returns\n`409 Report not available`.\n\nVouchsafe will respond with:\n- the requested `artefact_key`\n- a `download_url` (pre-signed and time-limited)\n- an `expires_at` timestamp (ISO 8601, UTC)\n\n**Note:** The `download_url` will stop working after `expires_at`.\nIf it expires, request a new URL using this endpoint.",
+        "description": "Get an artefact download link.\n\nFor security reasons, other endpoints (e.g. `GET /verifications/{id}`) may return only an `artefact_key`.\nUse this endpoint to exchange that key for a **time-limited pre-signed URL** that can be used\nto download the file.\n\nYou can also pass a **verification ID** instead of an artefact key. Vouchsafe then returns a pre-signed URL to that verification's **PDF report**.\nReports aren't available while a verification is in progress or awaiting review, and return `409 Report not available`.\n\nVouchsafe will respond with:\n- the requested `artefact_key`\n- a `download_url` (pre-signed and time-limited)\n- an `expires_at` timestamp (ISO 8601, UTC)\n\n**Note:** The `download_url` will stop working after `expires_at`.\nIf it expires, request a new URL using this endpoint.",
         "tags": [
           "Artefacts"
         ],

@@ -4,19 +4,19 @@ namespace Vouchsafe\OpenAPI\Model;
 
 use Vouchsafe\OpenAPI\Runtime\AdditionalAndPatternProperties;
 use Vouchsafe\OpenAPI\Runtime\AdditionalPropertiesInterface;
-class OnlineFootprintChecksAnyOf implements AdditionalPropertiesInterface
+class ScoreCheckFaceMatchErrorCodeAnyOf0 implements AdditionalPropertiesInterface
 {
     use AdditionalAndPatternProperties;
     /**
-     * @var CheckResult
+     * @var float
      */
-    public CheckResult $eMAILSCORE;
+    public float $score;
     /**
-     * @var CheckResult
+     * @var string
      */
-    public CheckResult $pHONESCORE;
+    public string $status;
     public function definedProperties(): array
     {
-        return ['eMAILSCORE' => 'EMAIL_SCORE', 'pHONESCORE' => 'PHONE_SCORE'];
+        return ['score' => 'score', 'status' => 'status'];
     }
 }

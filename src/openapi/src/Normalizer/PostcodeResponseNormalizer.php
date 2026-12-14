@@ -29,12 +29,15 @@ class PostcodeResponseNormalizer implements DenormalizerInterface, NormalizerInt
     {
         $object = new \Vouchsafe\OpenAPI\Model\PostcodeResponse();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Vouchsafe\OpenAPI\Model\PostcodeResponse::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('addresses', $data)) {
@@ -56,6 +59,9 @@ class PostcodeResponseNormalizer implements DenormalizerInterface, NormalizerInt
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('addresses', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\PostcodeResponse::class, 'addresses');
+        }
         $values = null;
         if (null !== $data->addresses) {
             $values = [];
@@ -64,6 +70,9 @@ class PostcodeResponseNormalizer implements DenormalizerInterface, NormalizerInt
             }
         }
         $dataArray['addresses'] = $values;
+        if (!array_key_exists('addressesFormatted', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\PostcodeResponse::class, 'addressesFormatted');
+        }
         $values_1 = null;
         if (null !== $data->addressesFormatted) {
             $values_1 = [];

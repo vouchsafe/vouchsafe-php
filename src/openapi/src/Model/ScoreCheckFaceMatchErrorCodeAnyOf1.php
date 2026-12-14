@@ -4,23 +4,23 @@ namespace Vouchsafe\OpenAPI\Model;
 
 use Vouchsafe\OpenAPI\Runtime\AdditionalAndPatternProperties;
 use Vouchsafe\OpenAPI\Runtime\AdditionalPropertiesInterface;
-class BankAccountDetailsApiTransactionData implements AdditionalPropertiesInterface
+class ScoreCheckFaceMatchErrorCodeAnyOf1 implements AdditionalPropertiesInterface
 {
     use AdditionalAndPatternProperties;
     /**
-     * @var float
+     * @var list<string>
      */
-    public float $count;
+    public array $failedReasons;
+    /**
+     * @var float|null
+     */
+    public ?float $score;
     /**
      * @var string
      */
-    public string $lastDate;
-    /**
-     * @var string
-     */
-    public string $earliestDate;
+    public string $status;
     public function definedProperties(): array
     {
-        return ['count' => 'count', 'lastDate' => 'last_date', 'earliestDate' => 'earliest_date'];
+        return ['failedReasons' => 'failed_reasons', 'score' => 'score', 'status' => 'status'];
     }
 }

@@ -47,19 +47,19 @@ class GetVerificationResponse
      */
     public ?string $email;
     /**
-     * Where to send the user once verified. If null, the verification flow default will be used.
+     * The URL to send the user to once they're verified. If null, the flow's URL is used.
      *
      * @var string|null
      */
     public ?string $redirectUrl;
     /**
-     * Where to send the user once they've submitted but aren't verified yet. If null, the verification flow default will be used.
+     * The URL to send the user to when they've finished but there's no outcome yet, such as when the status is `ReadyForReview`. If null, the flow's URL is used.
      *
      * @var string|null
      */
     public ?string $pendingRedirectUrl;
     /**
-     * Where to send the user if they're refused or blocked. If null, the verification flow default will be used.
+     * The URL to send the user to when the verification ends without them being verified, such as when the status is `Refused` or `LockedOut`. Not used for expired verifications. If null, the flow's URL is used.
      *
      * @var string|null
      */
@@ -93,13 +93,13 @@ class GetVerificationResponse
     /**
      * The evidence collected and validated.
      *
-     * @var list<VideoSelfieCheckApi>|list<VerifyEmailCheckApi>|list<VerifyPhoneNumberCheckApi>|list<ReviewUserCheckApi>|list<PhotoIdEvidenceItemApi>|list<SupportingDocumentEvidenceItemApi>|list<BankAccountEvidenceItemApi>|list<EvisaEvidenceItemApi>|list<RefereeEvidenceItemApi>|list<StepIdentityDigitalIdApi>|list<StepIdentityPhotoIdApi>|list<StepIdentityVouchApi>|list<StepAddressDigitalIdApi>|list<StepAddressCreditReferenceAgencyApi>|list<StepAddressSupportingDocumentApi>
+     * @var list<VideoSelfieCheckApi|VerifyEmailCheckApi|VerifyPhoneNumberCheckApi|ReviewUserCheckApi|PhotoIdEvidenceItemApi|SupportingDocumentEvidenceItemApi|BankAccountEvidenceItemApi|EvisaEvidenceItemApi|RefereeEvidenceItemApi|StepIdentityDigitalIdApi|StepIdentityPhotoIdApi|StepIdentityVouchApi|StepAddressDigitalIdApi|StepAddressCreditReferenceAgencyApi|StepAddressSupportingDocumentApi>
      */
     public array $checks;
     /**
      * The enrichments performed on the verification.
      *
-     * @var list<AmlCheckApi>|list<OfaCheckApi>|list<RadarCheckApi>
+     * @var list<AmlCheckApi|OfaCheckApi|RadarCheckApi>
      */
     public array $enrichments;
     /**

@@ -57,22 +57,22 @@ class PerformSmartLookup extends \Vouchsafe\OpenAPI\Runtime\Client\BaseEndpoint 
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (201 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\GetSmartLookupResponse', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Vouchsafe\OpenAPI\Model\GetSmartLookupResponse', 'json');
         }
         if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Vouchsafe\OpenAPI\Exception\PerformSmartLookupBadRequestException($serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
+            throw new \Vouchsafe\OpenAPI\Exception\PerformSmartLookupBadRequestException($this->deserializeResponse($serializer, $body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
         }
         if ($contentType !== null && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Vouchsafe\OpenAPI\Exception\PerformSmartLookupUnauthorizedException($serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
+            throw new \Vouchsafe\OpenAPI\Exception\PerformSmartLookupUnauthorizedException($this->deserializeResponse($serializer, $body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
         }
         if ($contentType !== null && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Vouchsafe\OpenAPI\Exception\PerformSmartLookupForbiddenException($serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
+            throw new \Vouchsafe\OpenAPI\Exception\PerformSmartLookupForbiddenException($this->deserializeResponse($serializer, $body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
         }
         throw new \Vouchsafe\OpenAPI\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearerAuth'];
+        return [['bearerAuth']];
     }
     public function getFetchMode(): string
     {

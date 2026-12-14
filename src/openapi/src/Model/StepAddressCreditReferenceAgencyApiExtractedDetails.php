@@ -16,9 +16,9 @@ class StepAddressCreditReferenceAgencyApiExtractedDetails implements AdditionalP
     /**
      * Structured address, or null for legacy records with only inline fields.
      *
-     * @var StepAddressCreditReferenceAgencyApiExtractedDetailsAddress|null
+     * @var AddressDetailsApi|null
      */
-    public ?StepAddressCreditReferenceAgencyApiExtractedDetailsAddress $address;
+    public ?AddressDetailsApi $address;
     /**
      * Postcode of the address.
      *

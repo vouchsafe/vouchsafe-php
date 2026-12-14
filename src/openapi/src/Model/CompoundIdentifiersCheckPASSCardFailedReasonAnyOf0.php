@@ -4,15 +4,15 @@ namespace Vouchsafe\OpenAPI\Model;
 
 use Vouchsafe\OpenAPI\Runtime\AdditionalAndPatternProperties;
 use Vouchsafe\OpenAPI\Runtime\AdditionalPropertiesInterface;
-class CompoundIdentifiersCheckPASSCardFailedReasonAnyOfMetadata implements AdditionalPropertiesInterface
+class CompoundIdentifiersCheckPASSCardFailedReasonAnyOf0 implements AdditionalPropertiesInterface
 {
     use AdditionalAndPatternProperties;
     /**
-     * @var mixed
+     * @var string
      */
-    public $mismatches;
+    public string $status;
     public function definedProperties(): array
     {
-        return ['mismatches' => 'mismatches'];
+        return ['status' => 'status'];
     }
 }

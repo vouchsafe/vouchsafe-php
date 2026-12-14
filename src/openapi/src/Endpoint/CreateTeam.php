@@ -67,13 +67,13 @@ class CreateTeam extends \Vouchsafe\OpenAPI\Runtime\Client\BaseEndpoint implemen
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\CreateTeamResponse', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Vouchsafe\OpenAPI\Model\CreateTeamResponse', 'json');
         }
         if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Vouchsafe\OpenAPI\Exception\CreateTeamBadRequestException($serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
+            throw new \Vouchsafe\OpenAPI\Exception\CreateTeamBadRequestException($this->deserializeResponse($serializer, $body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
         }
         if ($contentType !== null && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Vouchsafe\OpenAPI\Exception\CreateTeamUnauthorizedException($serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
+            throw new \Vouchsafe\OpenAPI\Exception\CreateTeamUnauthorizedException($this->deserializeResponse($serializer, $body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
         }
         throw new \Vouchsafe\OpenAPI\Exception\BadResponseException($status, $body, $response);
     }

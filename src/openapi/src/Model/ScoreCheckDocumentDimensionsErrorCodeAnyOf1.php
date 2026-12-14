@@ -4,11 +4,11 @@ namespace Vouchsafe\OpenAPI\Model;
 
 use Vouchsafe\OpenAPI\Runtime\AdditionalAndPatternProperties;
 use Vouchsafe\OpenAPI\Runtime\AdditionalPropertiesInterface;
-class ScoreCheckDocumentDimensionsErrorCodeAnyOf implements AdditionalPropertiesInterface
+class ScoreCheckDocumentDimensionsErrorCodeAnyOf1 implements AdditionalPropertiesInterface
 {
     use AdditionalAndPatternProperties;
     /**
-     * @var list<string>|list<string>
+     * @var list<string>
      */
     public array $failedReasons;
     /**

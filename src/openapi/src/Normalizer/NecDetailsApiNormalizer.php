@@ -29,12 +29,15 @@ class NecDetailsApiNormalizer implements DenormalizerInterface, NormalizerInterf
     {
         $object = new \Vouchsafe\OpenAPI\Model\NecDetailsApi();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Vouchsafe\OpenAPI\Model\NecDetailsApi::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('first_name', $data) && $data['first_name'] !== null) {
@@ -72,10 +75,25 @@ class NecDetailsApiNormalizer implements DenormalizerInterface, NormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('firstName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\NecDetailsApi::class, 'firstName');
+        }
         $dataArray['first_name'] = $data->firstName;
+        if (!array_key_exists('lastName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\NecDetailsApi::class, 'lastName');
+        }
         $dataArray['last_name'] = $data->lastName;
+        if (!array_key_exists('dateOfBirth', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\NecDetailsApi::class, 'dateOfBirth');
+        }
         $dataArray['date_of_birth'] = $data->dateOfBirth;
+        if (!array_key_exists('documentNumber', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\NecDetailsApi::class, 'documentNumber');
+        }
         $dataArray['document_number'] = $data->documentNumber;
+        if (!array_key_exists('smartCardNumber', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\NecDetailsApi::class, 'smartCardNumber');
+        }
         $dataArray['smart_card_number'] = $data->smartCardNumber;
         return $dataArray;
     }

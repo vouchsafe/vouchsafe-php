@@ -21,7 +21,7 @@ class UnfamiliarPhotoIdValidation
      */
     public $notScreenshot;
     /**
-     * @var ScoreCheckDocumentDimensionsErrorCodeAnyOf
+     * @var ScoreCheckDocumentDimensionsErrorCodeAnyOf0|ScoreCheckDocumentDimensionsErrorCodeAnyOf1
      */
     public $documentDimensionsMatched;
     /**
@@ -29,7 +29,7 @@ class UnfamiliarPhotoIdValidation
      */
     public $documentContainsFace;
     /**
-     * @var ScoreCheckFaceMatchErrorCodeAnyOf
+     * @var ScoreCheckFaceMatchErrorCodeAnyOf0|ScoreCheckFaceMatchErrorCodeAnyOf1
      */
     public $faceMatch;
 }

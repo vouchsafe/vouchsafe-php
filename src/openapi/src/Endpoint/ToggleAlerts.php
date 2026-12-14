@@ -53,25 +53,25 @@ class ToggleAlerts extends \Vouchsafe\OpenAPI\Runtime\Client\BaseEndpoint implem
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\ToggleAlertsResponse', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Vouchsafe\OpenAPI\Model\ToggleAlertsResponse', 'json');
         }
         if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Vouchsafe\OpenAPI\Exception\ToggleAlertsBadRequestException($serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
+            throw new \Vouchsafe\OpenAPI\Exception\ToggleAlertsBadRequestException($this->deserializeResponse($serializer, $body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
         }
         if ($contentType !== null && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Vouchsafe\OpenAPI\Exception\ToggleAlertsUnauthorizedException($serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
+            throw new \Vouchsafe\OpenAPI\Exception\ToggleAlertsUnauthorizedException($this->deserializeResponse($serializer, $body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
         }
         if ($contentType !== null && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Vouchsafe\OpenAPI\Exception\ToggleAlertsForbiddenException($serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
+            throw new \Vouchsafe\OpenAPI\Exception\ToggleAlertsForbiddenException($this->deserializeResponse($serializer, $body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
         }
         if ($contentType !== null && (404 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Vouchsafe\OpenAPI\Exception\ToggleAlertsNotFoundException($serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
+            throw new \Vouchsafe\OpenAPI\Exception\ToggleAlertsNotFoundException($this->deserializeResponse($serializer, $body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
         }
         throw new \Vouchsafe\OpenAPI\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearerAuth'];
+        return [['bearerAuth']];
     }
     public function getFetchMode(): string
     {

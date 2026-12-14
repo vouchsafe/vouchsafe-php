@@ -38,28 +38,7 @@ class VerifyPhotoId extends \Vouchsafe\OpenAPI\Runtime\Client\BaseEndpoint imple
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         if ($this->body instanceof \Vouchsafe\OpenAPI\Model\VerifyPhotoIdPostBody) {
-            $bodyBuilder = new \Jane\Component\OpenApiRuntime\Client\MultipartStreamBuilder();
-            $formParameters = $this->normalizeBody($serializer, $this->body);
-            $partOptions = ['front' => ['filename' => 'front'], 'back' => ['filename' => 'back'], 'face_scan' => ['filename' => 'face_scan']];
-            foreach ($formParameters as $key => $value) {
-                $value = is_int($value) ? (string) $value : $value;
-                $value = is_bool($value) ? $value ? 'true' : 'false' : $value;
-                if (is_array($value) || $value instanceof \stdClass) {
-                    $value = $serializer->serialize((array) $value, 'json');
-                }
-                $resourceOptions = $partOptions[$key] ?? [];
-                if (isset($resourceOptions['filename'])) {
-                    $uri = null;
-                    if (is_resource($value)) {
-                        $uri = stream_get_meta_data($value)['uri'];
-                    }
-                    if (is_string($uri) && is_file($uri)) {
-                        unset($resourceOptions['filename']);
-                    }
-                }
-                $bodyBuilder->addResource($key, $value, $resourceOptions);
-            }
-            return [['Content-Type' => ['multipart/form-data; boundary="' . ($bodyBuilder->getBoundary() . '"')]], $bodyBuilder->build()];
+            return $this->getMultipartEncodedBody($serializer, ['front' => ['filename' => 'front'], 'back' => ['filename' => 'back'], 'face_scan' => ['filename' => 'face_scan']]);
         }
         return [[], null];
     }
@@ -85,31 +64,31 @@ class VerifyPhotoId extends \Vouchsafe\OpenAPI\Runtime\Client\BaseEndpoint imple
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\PhotoIdVerificationResponse', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Vouchsafe\OpenAPI\Model\PhotoIdVerificationResponse', 'json');
         }
         if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Vouchsafe\OpenAPI\Exception\VerifyPhotoIdBadRequestException($serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
+            throw new \Vouchsafe\OpenAPI\Exception\VerifyPhotoIdBadRequestException($this->deserializeResponse($serializer, $body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
         }
         if ($contentType !== null && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Vouchsafe\OpenAPI\Exception\VerifyPhotoIdUnauthorizedException($serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
+            throw new \Vouchsafe\OpenAPI\Exception\VerifyPhotoIdUnauthorizedException($this->deserializeResponse($serializer, $body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
         }
         if ($contentType !== null && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Vouchsafe\OpenAPI\Exception\VerifyPhotoIdForbiddenException($serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
+            throw new \Vouchsafe\OpenAPI\Exception\VerifyPhotoIdForbiddenException($this->deserializeResponse($serializer, $body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
         }
         if ($contentType !== null && (422 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Vouchsafe\OpenAPI\Exception\VerifyPhotoIdUnprocessableEntityException($serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
+            throw new \Vouchsafe\OpenAPI\Exception\VerifyPhotoIdUnprocessableEntityException($this->deserializeResponse($serializer, $body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
         }
         if ($contentType !== null && (501 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Vouchsafe\OpenAPI\Exception\VerifyPhotoIdNotImplementedException($serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
+            throw new \Vouchsafe\OpenAPI\Exception\VerifyPhotoIdNotImplementedException($this->deserializeResponse($serializer, $body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
         }
         if ($contentType !== null && (503 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Vouchsafe\OpenAPI\Exception\VerifyPhotoIdServiceUnavailableException($serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
+            throw new \Vouchsafe\OpenAPI\Exception\VerifyPhotoIdServiceUnavailableException($this->deserializeResponse($serializer, $body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
         }
         throw new \Vouchsafe\OpenAPI\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearerAuth'];
+        return [['bearerAuth']];
     }
     public function getFetchMode(): string
     {

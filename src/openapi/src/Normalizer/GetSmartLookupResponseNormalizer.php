@@ -29,12 +29,15 @@ class GetSmartLookupResponseNormalizer implements DenormalizerInterface, Normali
     {
         $object = new \Vouchsafe\OpenAPI\Model\GetSmartLookupResponse();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Vouchsafe\OpenAPI\Model\GetSmartLookupResponse::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('billable', $data) && \is_int($data['billable'])) {
@@ -78,7 +81,7 @@ class GetSmartLookupResponseNormalizer implements DenormalizerInterface, Normali
             $object->postcode = null;
         }
         if (\array_key_exists('address', $data) && $data['address'] !== null) {
-            $object->address = $this->denormalizer->denormalize($data['address'], \Vouchsafe\OpenAPI\Model\GetSmartLookupResponseAddress::class, 'json', $context);
+            $object->address = $this->denormalizer->denormalize($data['address'], \Vouchsafe\OpenAPI\Model\PublicAddress::class, 'json', $context);
         }
         elseif (\array_key_exists('address', $data)) {
             $object->address = null;
@@ -121,8 +124,17 @@ class GetSmartLookupResponseNormalizer implements DenormalizerInterface, Normali
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\GetSmartLookupResponse::class, 'id');
+        }
         $dataArray['id'] = $data->id;
+        if (!array_key_exists('teamId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\GetSmartLookupResponse::class, 'teamId');
+        }
         $dataArray['team_id'] = $data->teamId;
+        if (!array_key_exists('checks', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\GetSmartLookupResponse::class, 'checks');
+        }
         $values = null;
         if (null !== $data->checks) {
             $values = [];
@@ -131,10 +143,25 @@ class GetSmartLookupResponseNormalizer implements DenormalizerInterface, Normali
             }
         }
         $dataArray['checks'] = $values;
+        if (!array_key_exists('firstName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\GetSmartLookupResponse::class, 'firstName');
+        }
         $dataArray['first_name'] = $data->firstName;
+        if (!array_key_exists('lastName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\GetSmartLookupResponse::class, 'lastName');
+        }
         $dataArray['last_name'] = $data->lastName;
+        if (!array_key_exists('firstLineOfAddress', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\GetSmartLookupResponse::class, 'firstLineOfAddress');
+        }
         $dataArray['first_line_of_address'] = $data->firstLineOfAddress;
+        if (!array_key_exists('postcode', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\GetSmartLookupResponse::class, 'postcode');
+        }
         $dataArray['postcode'] = $data->postcode;
+        if (!array_key_exists('address', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\GetSmartLookupResponse::class, 'address');
+        }
         $normalized = $data->address === null ? null : $this->normalizer->normalize($data->address, 'json', $context);
         $dataArray['address'] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
         if (array_key_exists('dateOfBirth', get_object_vars($data)) && null !== ($data->dateOfBirth ?? null)) {
@@ -158,10 +185,22 @@ class GetSmartLookupResponseNormalizer implements DenormalizerInterface, Normali
             $normalized_3 = $this->normalizer->normalize($data->amlVerificationReport, 'json', $context);
             $dataArray['aml_verification_report'] = \is_iterable($normalized_3) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
+        if (!array_key_exists('billable', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\GetSmartLookupResponse::class, 'billable');
+        }
         $dataArray['billable'] = $data->billable;
+        if (!array_key_exists('metadata', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\GetSmartLookupResponse::class, 'metadata');
+        }
         $normalized_4 = $data->metadata === null ? null : $this->normalizer->normalize($data->metadata, 'json', $context);
         $dataArray['metadata'] = \is_iterable($normalized_4) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_4) : $normalized_4;
+        if (!array_key_exists('alertsEnabledAt', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\GetSmartLookupResponse::class, 'alertsEnabledAt');
+        }
         $dataArray['alerts_enabled_at'] = $data->alertsEnabledAt;
+        if (!array_key_exists('createdAt', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\GetSmartLookupResponse::class, 'createdAt');
+        }
         $dataArray['created_at'] = $data->createdAt;
         return $dataArray;
     }

@@ -31,7 +31,7 @@ class BankAccountDetailsApi
     /**
      * Transaction summary and metadata, if available. Otherwise null.
      *
-     * @var BankAccountDetailsApiTransactionData|null
+     * @var TransactionDataApi|null
      */
-    public ?BankAccountDetailsApiTransactionData $transactionData;
+    public ?TransactionDataApi $transactionData;
 }

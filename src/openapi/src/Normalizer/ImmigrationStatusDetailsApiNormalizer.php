@@ -29,12 +29,15 @@ class ImmigrationStatusDetailsApiNormalizer implements DenormalizerInterface, No
     {
         $object = new \Vouchsafe\OpenAPI\Model\ImmigrationStatusDetailsApi();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Vouchsafe\OpenAPI\Model\ImmigrationStatusDetailsApi::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('first_name', $data) && $data['first_name'] !== null) {
@@ -96,14 +99,41 @@ class ImmigrationStatusDetailsApiNormalizer implements DenormalizerInterface, No
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('firstName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\ImmigrationStatusDetailsApi::class, 'firstName');
+        }
         $dataArray['first_name'] = $data->firstName;
+        if (!array_key_exists('lastName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\ImmigrationStatusDetailsApi::class, 'lastName');
+        }
         $dataArray['last_name'] = $data->lastName;
+        if (!array_key_exists('dateOfBirth', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\ImmigrationStatusDetailsApi::class, 'dateOfBirth');
+        }
         $dataArray['date_of_birth'] = $data->dateOfBirth;
+        if (!array_key_exists('shareCode', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\ImmigrationStatusDetailsApi::class, 'shareCode');
+        }
         $dataArray['share_code'] = $data->shareCode;
+        if (!array_key_exists('referenceNumber', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\ImmigrationStatusDetailsApi::class, 'referenceNumber');
+        }
         $dataArray['reference_number'] = $data->referenceNumber;
+        if (!array_key_exists('immigrationStatus', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\ImmigrationStatusDetailsApi::class, 'immigrationStatus');
+        }
         $dataArray['immigration_status'] = $data->immigrationStatus;
+        if (!array_key_exists('nationality', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\ImmigrationStatusDetailsApi::class, 'nationality');
+        }
         $dataArray['nationality'] = $data->nationality;
+        if (!array_key_exists('expirationDate', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\ImmigrationStatusDetailsApi::class, 'expirationDate');
+        }
         $dataArray['expiration_date'] = $data->expirationDate;
+        if (!array_key_exists('issueDate', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\ImmigrationStatusDetailsApi::class, 'issueDate');
+        }
         $dataArray['issue_date'] = $data->issueDate;
         return $dataArray;
     }

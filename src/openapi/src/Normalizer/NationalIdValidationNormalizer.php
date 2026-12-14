@@ -29,91 +29,94 @@ class NationalIdValidationNormalizer implements DenormalizerInterface, Normalize
     {
         $object = new \Vouchsafe\OpenAPI\Model\NationalIdValidation();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Vouchsafe\OpenAPI\Model\NationalIdValidation::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('required_fields_extracted', $data)) {
             $value = $data['required_fields_extracted'];
-            if (is_array($data['required_fields_extracted']) and (\array_key_exists('status', $data['required_fields_extracted']) and $data['required_fields_extracted']['status'] == 'pass')) {
+            if ((is_array($data['required_fields_extracted']) and (\array_key_exists('status', $data['required_fields_extracted']) and $data['required_fields_extracted']['status'] == 'pass')) && ($data['required_fields_extracted']['status'] ?? null) === 'pass') {
                 $value = $this->denormalizer->denormalize($data['required_fields_extracted'], \Vouchsafe\OpenAPI\Model\Pass::class, 'json', $context);
-            } elseif (is_array($data['required_fields_extracted']) and (\array_key_exists('status', $data['required_fields_extracted']) and $data['required_fields_extracted']['status'] == 'fail') and \array_key_exists('failed_reasons', $data['required_fields_extracted'])) {
+            } elseif ((is_array($data['required_fields_extracted']) and (\array_key_exists('status', $data['required_fields_extracted']) and $data['required_fields_extracted']['status'] == 'fail') and \array_key_exists('failed_reasons', $data['required_fields_extracted'])) && ($data['required_fields_extracted']['status'] ?? null) === 'fail') {
                 $value = $this->denormalizer->denormalize($data['required_fields_extracted'], \Vouchsafe\OpenAPI\Model\FailMrzPhotoIdFailedReason::class, 'json', $context);
             }
             $object->requiredFieldsExtracted = $value;
         }
         if (\array_key_exists('compound_identifiers_match', $data)) {
             $value_1 = $data['compound_identifiers_match'];
-            if (is_array($data['compound_identifiers_match']) and (\array_key_exists('status', $data['compound_identifiers_match']) and $data['compound_identifiers_match']['status'] == 'pass')) {
-                $value_1 = $this->denormalizer->denormalize($data['compound_identifiers_match'], \Vouchsafe\OpenAPI\Model\CompoundIdentifiersCheckMrzPhotoIdFailedReasonAnyOf::class, 'json', $context);
-            } elseif (is_array($data['compound_identifiers_match']) and \array_key_exists('failed_reasons', $data['compound_identifiers_match']) and (\array_key_exists('status', $data['compound_identifiers_match']) and $data['compound_identifiers_match']['status'] == 'fail')) {
-                $value_1 = $this->denormalizer->denormalize($data['compound_identifiers_match'], \Vouchsafe\OpenAPI\Model\CompoundIdentifiersCheckMrzPhotoIdFailedReasonAnyOf::class, 'json', $context);
+            if ((is_array($data['compound_identifiers_match']) and (\array_key_exists('status', $data['compound_identifiers_match']) and $data['compound_identifiers_match']['status'] == 'pass')) && ($data['compound_identifiers_match']['status'] ?? null) === 'pass') {
+                $value_1 = $this->denormalizer->denormalize($data['compound_identifiers_match'], \Vouchsafe\OpenAPI\Model\CompoundIdentifiersCheckMrzPhotoIdFailedReasonAnyOf0::class, 'json', $context);
+            } elseif ((is_array($data['compound_identifiers_match']) and \array_key_exists('failed_reasons', $data['compound_identifiers_match']) and (\array_key_exists('status', $data['compound_identifiers_match']) and $data['compound_identifiers_match']['status'] == 'fail')) && ($data['compound_identifiers_match']['status'] ?? null) === 'fail') {
+                $value_1 = $this->denormalizer->denormalize($data['compound_identifiers_match'], \Vouchsafe\OpenAPI\Model\CompoundIdentifiersCheckMrzPhotoIdFailedReasonAnyOf1::class, 'json', $context);
             }
             $object->compoundIdentifiersMatch = $value_1;
         }
         if (\array_key_exists('has_not_expired', $data)) {
             $value_2 = $data['has_not_expired'];
-            if (is_array($data['has_not_expired']) and (\array_key_exists('status', $data['has_not_expired']) and $data['has_not_expired']['status'] == 'pass')) {
+            if ((is_array($data['has_not_expired']) and (\array_key_exists('status', $data['has_not_expired']) and $data['has_not_expired']['status'] == 'pass')) && ($data['has_not_expired']['status'] ?? null) === 'pass') {
                 $value_2 = $this->denormalizer->denormalize($data['has_not_expired'], \Vouchsafe\OpenAPI\Model\Pass::class, 'json', $context);
-            } elseif (is_array($data['has_not_expired']) and (\array_key_exists('status', $data['has_not_expired']) and $data['has_not_expired']['status'] == 'fail') and \array_key_exists('failed_reasons', $data['has_not_expired'])) {
+            } elseif ((is_array($data['has_not_expired']) and (\array_key_exists('status', $data['has_not_expired']) and $data['has_not_expired']['status'] == 'fail') and \array_key_exists('failed_reasons', $data['has_not_expired'])) && ($data['has_not_expired']['status'] ?? null) === 'fail') {
                 $value_2 = $this->denormalizer->denormalize($data['has_not_expired'], \Vouchsafe\OpenAPI\Model\FailMrzPhotoIdFailedReason::class, 'json', $context);
             }
             $object->hasNotExpired = $value_2;
         }
         if (\array_key_exists('not_specimen', $data)) {
             $value_3 = $data['not_specimen'];
-            if (is_array($data['not_specimen']) and (\array_key_exists('status', $data['not_specimen']) and $data['not_specimen']['status'] == 'pass')) {
+            if ((is_array($data['not_specimen']) and (\array_key_exists('status', $data['not_specimen']) and $data['not_specimen']['status'] == 'pass')) && ($data['not_specimen']['status'] ?? null) === 'pass') {
                 $value_3 = $this->denormalizer->denormalize($data['not_specimen'], \Vouchsafe\OpenAPI\Model\Pass::class, 'json', $context);
-            } elseif (is_array($data['not_specimen']) and (\array_key_exists('status', $data['not_specimen']) and $data['not_specimen']['status'] == 'fail') and \array_key_exists('failed_reasons', $data['not_specimen'])) {
+            } elseif ((is_array($data['not_specimen']) and (\array_key_exists('status', $data['not_specimen']) and $data['not_specimen']['status'] == 'fail') and \array_key_exists('failed_reasons', $data['not_specimen'])) && ($data['not_specimen']['status'] ?? null) === 'fail') {
                 $value_3 = $this->denormalizer->denormalize($data['not_specimen'], \Vouchsafe\OpenAPI\Model\FailSpecimenErrorCode::class, 'json', $context);
             }
             $object->notSpecimen = $value_3;
         }
         if (\array_key_exists('not_screenshot', $data)) {
             $value_4 = $data['not_screenshot'];
-            if (is_array($data['not_screenshot']) and (\array_key_exists('status', $data['not_screenshot']) and $data['not_screenshot']['status'] == 'pass')) {
+            if ((is_array($data['not_screenshot']) and (\array_key_exists('status', $data['not_screenshot']) and $data['not_screenshot']['status'] == 'pass')) && ($data['not_screenshot']['status'] ?? null) === 'pass') {
                 $value_4 = $this->denormalizer->denormalize($data['not_screenshot'], \Vouchsafe\OpenAPI\Model\Pass::class, 'json', $context);
-            } elseif (is_array($data['not_screenshot']) and (\array_key_exists('status', $data['not_screenshot']) and $data['not_screenshot']['status'] == 'fail') and \array_key_exists('failed_reasons', $data['not_screenshot'])) {
+            } elseif ((is_array($data['not_screenshot']) and (\array_key_exists('status', $data['not_screenshot']) and $data['not_screenshot']['status'] == 'fail') and \array_key_exists('failed_reasons', $data['not_screenshot'])) && ($data['not_screenshot']['status'] ?? null) === 'fail') {
                 $value_4 = $this->denormalizer->denormalize($data['not_screenshot'], \Vouchsafe\OpenAPI\Model\FailTamperingErrorCode::class, 'json', $context);
             }
             $object->notScreenshot = $value_4;
         }
         if (\array_key_exists('document_dimensions_matched', $data)) {
             $value_5 = $data['document_dimensions_matched'];
-            if (is_array($data['document_dimensions_matched']) and \array_key_exists('score', $data['document_dimensions_matched']) and (\array_key_exists('status', $data['document_dimensions_matched']) and $data['document_dimensions_matched']['status'] == 'pass')) {
-                $value_5 = $this->denormalizer->denormalize($data['document_dimensions_matched'], \Vouchsafe\OpenAPI\Model\ScoreCheckDocumentDimensionsErrorCodeAnyOf::class, 'json', $context);
-            } elseif (is_array($data['document_dimensions_matched']) and \array_key_exists('failed_reasons', $data['document_dimensions_matched']) and \array_key_exists('score', $data['document_dimensions_matched']) and (\array_key_exists('status', $data['document_dimensions_matched']) and $data['document_dimensions_matched']['status'] == 'fail')) {
-                $value_5 = $this->denormalizer->denormalize($data['document_dimensions_matched'], \Vouchsafe\OpenAPI\Model\ScoreCheckDocumentDimensionsErrorCodeAnyOf::class, 'json', $context);
+            if ((is_array($data['document_dimensions_matched']) and \array_key_exists('score', $data['document_dimensions_matched']) and (\array_key_exists('status', $data['document_dimensions_matched']) and $data['document_dimensions_matched']['status'] == 'pass')) && ($data['document_dimensions_matched']['status'] ?? null) === 'pass') {
+                $value_5 = $this->denormalizer->denormalize($data['document_dimensions_matched'], \Vouchsafe\OpenAPI\Model\ScoreCheckDocumentDimensionsErrorCodeAnyOf0::class, 'json', $context);
+            } elseif ((is_array($data['document_dimensions_matched']) and \array_key_exists('failed_reasons', $data['document_dimensions_matched']) and \array_key_exists('score', $data['document_dimensions_matched']) and (\array_key_exists('status', $data['document_dimensions_matched']) and $data['document_dimensions_matched']['status'] == 'fail')) && ($data['document_dimensions_matched']['status'] ?? null) === 'fail') {
+                $value_5 = $this->denormalizer->denormalize($data['document_dimensions_matched'], \Vouchsafe\OpenAPI\Model\ScoreCheckDocumentDimensionsErrorCodeAnyOf1::class, 'json', $context);
             }
             $object->documentDimensionsMatched = $value_5;
         }
         if (\array_key_exists('document_contains_face', $data)) {
             $value_6 = $data['document_contains_face'];
-            if (is_array($data['document_contains_face']) and (\array_key_exists('status', $data['document_contains_face']) and $data['document_contains_face']['status'] == 'pass')) {
+            if ((is_array($data['document_contains_face']) and (\array_key_exists('status', $data['document_contains_face']) and $data['document_contains_face']['status'] == 'pass')) && ($data['document_contains_face']['status'] ?? null) === 'pass') {
                 $value_6 = $this->denormalizer->denormalize($data['document_contains_face'], \Vouchsafe\OpenAPI\Model\Pass::class, 'json', $context);
-            } elseif (is_array($data['document_contains_face']) and (\array_key_exists('status', $data['document_contains_face']) and $data['document_contains_face']['status'] == 'fail') and \array_key_exists('failed_reasons', $data['document_contains_face'])) {
+            } elseif ((is_array($data['document_contains_face']) and (\array_key_exists('status', $data['document_contains_face']) and $data['document_contains_face']['status'] == 'fail') and \array_key_exists('failed_reasons', $data['document_contains_face'])) && ($data['document_contains_face']['status'] ?? null) === 'fail') {
                 $value_6 = $this->denormalizer->denormalize($data['document_contains_face'], \Vouchsafe\OpenAPI\Model\FailDocumentFaceErrorCode::class, 'json', $context);
             }
             $object->documentContainsFace = $value_6;
         }
         if (\array_key_exists('face_match', $data)) {
             $value_7 = $data['face_match'];
-            if (is_array($data['face_match']) and \array_key_exists('score', $data['face_match']) and (\array_key_exists('status', $data['face_match']) and $data['face_match']['status'] == 'pass')) {
-                $value_7 = $this->denormalizer->denormalize($data['face_match'], \Vouchsafe\OpenAPI\Model\ScoreCheckFaceMatchErrorCodeAnyOf::class, 'json', $context);
-            } elseif (is_array($data['face_match']) and \array_key_exists('failed_reasons', $data['face_match']) and \array_key_exists('score', $data['face_match']) and (\array_key_exists('status', $data['face_match']) and $data['face_match']['status'] == 'fail')) {
-                $value_7 = $this->denormalizer->denormalize($data['face_match'], \Vouchsafe\OpenAPI\Model\ScoreCheckFaceMatchErrorCodeAnyOf::class, 'json', $context);
+            if ((is_array($data['face_match']) and \array_key_exists('score', $data['face_match']) and (\array_key_exists('status', $data['face_match']) and $data['face_match']['status'] == 'pass')) && ($data['face_match']['status'] ?? null) === 'pass') {
+                $value_7 = $this->denormalizer->denormalize($data['face_match'], \Vouchsafe\OpenAPI\Model\ScoreCheckFaceMatchErrorCodeAnyOf0::class, 'json', $context);
+            } elseif ((is_array($data['face_match']) and \array_key_exists('failed_reasons', $data['face_match']) and \array_key_exists('score', $data['face_match']) and (\array_key_exists('status', $data['face_match']) and $data['face_match']['status'] == 'fail')) && ($data['face_match']['status'] ?? null) === 'fail') {
+                $value_7 = $this->denormalizer->denormalize($data['face_match'], \Vouchsafe\OpenAPI\Model\ScoreCheckFaceMatchErrorCodeAnyOf1::class, 'json', $context);
             }
             $object->faceMatch = $value_7;
         }
         if (\array_key_exists('icao_format_valid', $data)) {
             $value_8 = $data['icao_format_valid'];
-            if (is_array($data['icao_format_valid']) and (\array_key_exists('status', $data['icao_format_valid']) and $data['icao_format_valid']['status'] == 'pass')) {
+            if ((is_array($data['icao_format_valid']) and (\array_key_exists('status', $data['icao_format_valid']) and $data['icao_format_valid']['status'] == 'pass')) && ($data['icao_format_valid']['status'] ?? null) === 'pass') {
                 $value_8 = $this->denormalizer->denormalize($data['icao_format_valid'], \Vouchsafe\OpenAPI\Model\Pass::class, 'json', $context);
-            } elseif (is_array($data['icao_format_valid']) and (\array_key_exists('status', $data['icao_format_valid']) and $data['icao_format_valid']['status'] == 'fail') and \array_key_exists('failed_reasons', $data['icao_format_valid'])) {
+            } elseif ((is_array($data['icao_format_valid']) and (\array_key_exists('status', $data['icao_format_valid']) and $data['icao_format_valid']['status'] == 'fail') and \array_key_exists('failed_reasons', $data['icao_format_valid'])) && ($data['icao_format_valid']['status'] ?? null) === 'fail') {
                 $value_8 = $this->denormalizer->denormalize($data['icao_format_valid'], \Vouchsafe\OpenAPI\Model\FailFailedReasonMRZNOTTD1OrFailedReasonINCOMPLETEMRZDATA::class, 'json', $context);
             }
             $object->icaoFormatValid = $value_8;

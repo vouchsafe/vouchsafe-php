@@ -29,12 +29,15 @@ class VouchValidationsApiNormalizer implements DenormalizerInterface, Normalizer
     {
         $object = new \Vouchsafe\OpenAPI\Model\VouchValidationsApi();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Vouchsafe\OpenAPI\Model\VouchValidationsApi::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('relationship_minimum_duration_met', $data)) {
@@ -48,6 +51,9 @@ class VouchValidationsApiNormalizer implements DenormalizerInterface, Normalizer
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('relationshipMinimumDurationMet', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\VouchValidationsApi::class, 'relationshipMinimumDurationMet');
+        }
         $normalized = $data->relationshipMinimumDurationMet === null ? null : $this->normalizer->normalize($data->relationshipMinimumDurationMet, 'json', $context);
         $dataArray['relationship_minimum_duration_met'] = \is_iterable($normalized) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
         if (array_key_exists('approvedProfessionalDomain', get_object_vars($data)) && null !== ($data->approvedProfessionalDomain ?? null)) {

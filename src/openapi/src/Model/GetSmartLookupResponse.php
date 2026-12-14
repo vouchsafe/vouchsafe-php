@@ -39,9 +39,9 @@ class GetSmartLookupResponse
     /**
      * Structured address.
      *
-     * @var GetSmartLookupResponseAddress|null
+     * @var PublicAddress|null
      */
-    public ?GetSmartLookupResponseAddress $address;
+    public ?PublicAddress $address;
     /**
      * @var string
      */

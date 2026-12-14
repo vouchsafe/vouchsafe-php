@@ -9,7 +9,7 @@ class FailUnfamiliarPhotoIdFailedReason
      */
     public string $status;
     /**
-     * @var list<string>|list<string>|list<string>|list<string>
+     * @var list<string>
      */
     public array $failedReasons;
 }

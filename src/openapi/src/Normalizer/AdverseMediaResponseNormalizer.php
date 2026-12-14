@@ -29,12 +29,15 @@ class AdverseMediaResponseNormalizer implements DenormalizerInterface, Normalize
     {
         $object = new \Vouchsafe\OpenAPI\Model\AdverseMediaResponse();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Vouchsafe\OpenAPI\Model\AdverseMediaResponse::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('threshold', $data) && \is_int($data['threshold'])) {
@@ -65,8 +68,17 @@ class AdverseMediaResponseNormalizer implements DenormalizerInterface, Normalize
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('status', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\AdverseMediaResponse::class, 'status');
+        }
         $dataArray['status'] = $data->status;
+        if (!array_key_exists('threshold', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\AdverseMediaResponse::class, 'threshold');
+        }
         $dataArray['threshold'] = $data->threshold;
+        if (!array_key_exists('strongMatches', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\AdverseMediaResponse::class, 'strongMatches');
+        }
         $values = null;
         if (null !== $data->strongMatches) {
             $values = [];
@@ -76,6 +88,9 @@ class AdverseMediaResponseNormalizer implements DenormalizerInterface, Normalize
             }
         }
         $dataArray['strong_matches'] = $values;
+        if (!array_key_exists('allResults', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\AdverseMediaResponse::class, 'allResults');
+        }
         $values_1 = null;
         if (null !== $data->allResults) {
             $values_1 = [];

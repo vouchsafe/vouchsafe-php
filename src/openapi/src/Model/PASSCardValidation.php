@@ -13,7 +13,7 @@ class PASSCardValidation
      */
     public $requiredFieldsExtracted;
     /**
-     * @var CompoundIdentifiersCheckPASSCardFailedReasonAnyOf
+     * @var CompoundIdentifiersCheckPASSCardFailedReasonAnyOf0|CompoundIdentifiersCheckPASSCardFailedReasonAnyOf1
      */
     public $compoundIdentifiersMatch;
     /**
@@ -33,7 +33,7 @@ class PASSCardValidation
      */
     public $notScreenshot;
     /**
-     * @var ScoreCheckDocumentDimensionsErrorCodeAnyOf
+     * @var ScoreCheckDocumentDimensionsErrorCodeAnyOf0|ScoreCheckDocumentDimensionsErrorCodeAnyOf1
      */
     public $documentDimensionsMatched;
     /**
@@ -41,7 +41,7 @@ class PASSCardValidation
      */
     public $documentContainsFace;
     /**
-     * @var ScoreCheckFaceMatchErrorCodeAnyOf
+     * @var ScoreCheckFaceMatchErrorCodeAnyOf0|ScoreCheckFaceMatchErrorCodeAnyOf1
      */
     public $faceMatch;
 }

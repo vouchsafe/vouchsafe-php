@@ -29,12 +29,15 @@ class RightToWorkExtractedDetailsNormalizer implements DenormalizerInterface, No
     {
         $object = new \Vouchsafe\OpenAPI\Model\RightToWorkExtractedDetails();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Vouchsafe\OpenAPI\Model\RightToWorkExtractedDetails::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('first_name', $data)) {
@@ -60,9 +63,9 @@ class RightToWorkExtractedDetailsNormalizer implements DenormalizerInterface, No
         }
         if (\array_key_exists('evisa_conditions', $data)) {
             $value = $data['evisa_conditions'];
-            if (is_array($data['evisa_conditions']) and (\array_key_exists('extraction_success', $data['evisa_conditions']) and $data['evisa_conditions']['extraction_success'] == '1') and \array_key_exists('max_weekly_hours', $data['evisa_conditions']) and \array_key_exists('no_self_employment', $data['evisa_conditions'])) {
+            if ((is_array($data['evisa_conditions']) and (\array_key_exists('extraction_success', $data['evisa_conditions']) and $data['evisa_conditions']['extraction_success'] == '1') and \array_key_exists('max_weekly_hours', $data['evisa_conditions']) and \array_key_exists('no_self_employment', $data['evisa_conditions'])) && [] !== \array_intersect_key($data['evisa_conditions'], ['max_weekly_hours' => true, 'no_self_employment' => true])) {
                 $value = $this->denormalizer->denormalize($data['evisa_conditions'], \Vouchsafe\OpenAPI\Model\EvisaConditionsSuccess::class, 'json', $context);
-            } elseif (is_array($data['evisa_conditions']) and (\array_key_exists('extraction_success', $data['evisa_conditions']) and $data['evisa_conditions']['extraction_success'] == '')) {
+            } elseif ((is_array($data['evisa_conditions']) and (\array_key_exists('extraction_success', $data['evisa_conditions']) and $data['evisa_conditions']['extraction_success'] == '')) && [] === \array_intersect_key($data['evisa_conditions'], ['max_weekly_hours' => true, 'no_self_employment' => true])) {
                 $value = $this->denormalizer->denormalize($data['evisa_conditions'], \Vouchsafe\OpenAPI\Model\EvisaConditionsFailed::class, 'json', $context);
             }
             $object->evisaConditions = $value;

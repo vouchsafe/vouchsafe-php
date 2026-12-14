@@ -9,7 +9,7 @@ class FailFailedReasonMRZNOTTD3OrFailedReasonINCOMPLETEMRZDATA
      */
     public string $status;
     /**
-     * @var list<string>|list<string>
+     * @var list<string>
      */
     public array $failedReasons;
 }

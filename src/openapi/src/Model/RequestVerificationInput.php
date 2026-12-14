@@ -69,25 +69,19 @@ class RequestVerificationInput
      */
     public string $externalId;
     /**
-     * A generic or unique URL to send the user back to once they're verified.
-     * 
-     * If not provided, the verification flow default will be used.
+     * The URL to send the user to once they're verified. Defaults to the flow's URL.
      *
      * @var string
      */
     public string $redirectUrl;
     /**
-     * A generic or unique URL to send the user back to once they've submitted but aren't verified yet, e.g. awaiting review.
-     * 
-     * If not provided, the verification flow default will be used.
+     * The URL to send the user to when they've finished but there's no outcome yet, such as when the status is `ReadyForReview`. Defaults to the flow's URL.
      *
      * @var string
      */
     public string $pendingRedirectUrl;
     /**
-     * A generic or unique URL to send the user back to if they're refused.
-     * 
-     * If not provided, the verification flow default will be used.
+     * The URL to send the user to when the verification ends without them being verified, such as when the status is `Refused` or `LockedOut`. Not used for expired verifications. Defaults to the flow's URL.
      *
      * @var string
      */

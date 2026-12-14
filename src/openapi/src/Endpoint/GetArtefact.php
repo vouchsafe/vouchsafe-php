@@ -10,10 +10,8 @@ class GetArtefact extends \Vouchsafe\OpenAPI\Runtime\Client\BaseEndpoint impleme
      * For security reasons, other endpoints (e.g. `GET /verifications/{id}`) may return only an `artefact_key`.
      * Use this endpoint to exchange that key for a **time-limited pre-signed URL** that can be used
      * to download the file.
-     * You may also pass a **verification ID** in place of an artefact key. In that case
-     * Vouchsafe returns a pre-signed URL to that verification's downloadable **PDF report**.
-     * Reports are only available for fully-decided verifications (`Verified`, `ManuallyReviewed`, `Refused`, or `Blocked`); any other state returns
-     * `409 Report not available`.
+     * You can also pass a **verification ID** instead of an artefact key. Vouchsafe then returns a pre-signed URL to that verification's **PDF report**.
+     * Reports aren't available while a verification is in progress or awaiting review, and return `409 Report not available`.
      * Vouchsafe will respond with:
      * - the requested `artefact_key`
      * - a `download_url` (pre-signed and time-limited)
@@ -59,25 +57,25 @@ class GetArtefact extends \Vouchsafe\OpenAPI\Runtime\Client\BaseEndpoint impleme
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\GetArtefactsResponse', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Vouchsafe\OpenAPI\Model\GetArtefactsResponse', 'json');
         }
         if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Vouchsafe\OpenAPI\Exception\GetArtefactBadRequestException($serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
+            throw new \Vouchsafe\OpenAPI\Exception\GetArtefactBadRequestException($this->deserializeResponse($serializer, $body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
         }
         if ($contentType !== null && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Vouchsafe\OpenAPI\Exception\GetArtefactUnauthorizedException($serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
+            throw new \Vouchsafe\OpenAPI\Exception\GetArtefactUnauthorizedException($this->deserializeResponse($serializer, $body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
         }
         if ($contentType !== null && (404 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Vouchsafe\OpenAPI\Exception\GetArtefactNotFoundException($serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
+            throw new \Vouchsafe\OpenAPI\Exception\GetArtefactNotFoundException($this->deserializeResponse($serializer, $body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
         }
         if ($contentType !== null && (409 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Vouchsafe\OpenAPI\Exception\GetArtefactConflictException($serializer->deserialize($body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
+            throw new \Vouchsafe\OpenAPI\Exception\GetArtefactConflictException($this->deserializeResponse($serializer, $body, 'Vouchsafe\OpenAPI\Model\ApiErrorResponse', 'json'), $response);
         }
         throw new \Vouchsafe\OpenAPI\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearerAuth'];
+        return [['bearerAuth']];
     }
     public function getFetchMode(): string
     {

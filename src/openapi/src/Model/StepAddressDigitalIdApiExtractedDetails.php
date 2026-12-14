@@ -10,9 +10,9 @@ class StepAddressDigitalIdApiExtractedDetails implements AdditionalPropertiesInt
     /**
      * Structured address, or null for legacy records with only inline fields.
      *
-     * @var StepAddressDigitalIdApiExtractedDetailsAddress|null
+     * @var AddressDetailsApi|null
      */
-    public ?StepAddressDigitalIdApiExtractedDetailsAddress $address;
+    public ?AddressDetailsApi $address;
     /**
      * @var string|null
      */

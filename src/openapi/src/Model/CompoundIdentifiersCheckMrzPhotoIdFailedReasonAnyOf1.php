@@ -4,15 +4,15 @@ namespace Vouchsafe\OpenAPI\Model;
 
 use Vouchsafe\OpenAPI\Runtime\AdditionalAndPatternProperties;
 use Vouchsafe\OpenAPI\Runtime\AdditionalPropertiesInterface;
-class CompoundIdentifiersCheckPASSCardFailedReasonAnyOf implements AdditionalPropertiesInterface
+class CompoundIdentifiersCheckMrzPhotoIdFailedReasonAnyOf1 implements AdditionalPropertiesInterface
 {
     use AdditionalAndPatternProperties;
     /**
-     * @var CompoundIdentifiersCheckPASSCardFailedReasonAnyOfMetadata
+     * @var CompoundIdentifiersCheckMrzPhotoIdFailedReasonAnyOf1Metadata
      */
-    public CompoundIdentifiersCheckPASSCardFailedReasonAnyOfMetadata $metadata;
+    public CompoundIdentifiersCheckMrzPhotoIdFailedReasonAnyOf1Metadata $metadata;
     /**
-     * @var list<string>|list<string>|list<string>|list<string>|list<string>|list<string>|list<string>
+     * @var list<string>
      */
     public array $failedReasons;
     /**

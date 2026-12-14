@@ -145,7 +145,7 @@ class Client extends \Vouchsafe\OpenAPI\Runtime\Client\Client
      *   Covers both primary job caps (e.g. student term-time limit) and additional part-time caps (e.g. sponsored workers).
      * - `no_self_employment` (string | null): verbatim phrase prohibiting running a business or being self-employed,
      *   or `null` if no such prohibition is stated.
-     * @param mixed $requestBody
+     * @param \Vouchsafe\OpenAPI\Model\ImmigrationStatusInput|\Vouchsafe\OpenAPI\Model\RightToWorkInput|\Vouchsafe\OpenAPI\Model\RightToRentInput|array $requestBody
      * @throws \Vouchsafe\OpenAPI\Exception\VerifyEvisaBadRequestException
      * @throws \Vouchsafe\OpenAPI\Exception\VerifyEvisaUnauthorizedException
      * @throws \Vouchsafe\OpenAPI\Exception\VerifyEvisaForbiddenException
@@ -153,7 +153,7 @@ class Client extends \Vouchsafe\OpenAPI\Runtime\Client\Client
      * @throws \Vouchsafe\OpenAPI\Exception\VerifyEvisaServiceUnavailableException
      * @throws \Vouchsafe\OpenAPI\Exception\BadResponseException
      *
-     * @return null
+     * @return \Vouchsafe\OpenAPI\Model\ImmigrationStatusVerificationResponse|\Vouchsafe\OpenAPI\Model\RightToWorkVerificationResponse|\Vouchsafe\OpenAPI\Model\RightToRentVerificationResponse
      */
     public function verifyEvisa($requestBody)
     {
@@ -259,11 +259,14 @@ class Client extends \Vouchsafe\OpenAPI\Runtime\Client\Client
         return $this->executeEndpoint(new \Vouchsafe\OpenAPI\Endpoint\CancelVerification($id));
     }
     /**
+     * Get the currently authenticated team.
+     * Helpful for testing, especially when managing multiple client IDs and secrets.
+     * > This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
      * @throws \Vouchsafe\OpenAPI\Exception\GetTeamBadRequestException
      * @throws \Vouchsafe\OpenAPI\Exception\GetTeamUnauthorizedException
      * @throws \Vouchsafe\OpenAPI\Exception\BadResponseException
      *
-     * @return null
+     * @return \Vouchsafe\OpenAPI\Model\Team
      */
     public function getTeam()
     {
@@ -338,6 +341,10 @@ class Client extends \Vouchsafe\OpenAPI\Runtime\Client\Client
         return $this->executeEndpoint(new \Vouchsafe\OpenAPI\Endpoint\SearchPostcode($queryParameters));
     }
     /**
+     * Get a list of all the currently published verification flows.
+     * Use an ID from one of these flows to request verifications with the  [`POST /verifications` endpoint](https://app.vouchsafe.id/docs/operations/RequestVerification).
+     * Referee-specific verification flows cannot be started independently, so are not returned by this endpoint.
+     * > This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
      * @throws \Vouchsafe\OpenAPI\Exception\ListFlowsBadRequestException
      * @throws \Vouchsafe\OpenAPI\Exception\ListFlowsUnauthorizedException
      * @throws \Vouchsafe\OpenAPI\Exception\BadResponseException
@@ -358,7 +365,7 @@ class Client extends \Vouchsafe\OpenAPI\Runtime\Client\Client
      * @throws \Vouchsafe\OpenAPI\Exception\GetFlowNotFoundException
      * @throws \Vouchsafe\OpenAPI\Exception\BadResponseException
      *
-     * @return null
+     * @return \Vouchsafe\OpenAPI\Model\Flow
      */
     public function getFlow(string $id)
     {
@@ -405,10 +412,8 @@ class Client extends \Vouchsafe\OpenAPI\Runtime\Client\Client
      * For security reasons, other endpoints (e.g. `GET /verifications/{id}`) may return only an `artefact_key`.
      * Use this endpoint to exchange that key for a **time-limited pre-signed URL** that can be used
      * to download the file.
-     * You may also pass a **verification ID** in place of an artefact key. In that case
-     * Vouchsafe returns a pre-signed URL to that verification's downloadable **PDF report**.
-     * Reports are only available for fully-decided verifications (`Verified`, `ManuallyReviewed`, `Refused`, or `Blocked`); any other state returns
-     * `409 Report not available`.
+     * You can also pass a **verification ID** instead of an artefact key. Vouchsafe then returns a pre-signed URL to that verification's **PDF report**.
+     * Reports aren't available while a verification is in progress or awaiting review, and return `409 Report not available`.
      * Vouchsafe will respond with:
      * - the requested `artefact_key`
      * - a `download_url` (pre-signed and time-limited)
@@ -542,7 +547,7 @@ class Client extends \Vouchsafe\OpenAPI\Runtime\Client\Client
         foreach ($plugins as $plugin) {
             $httpClient = $plugin($httpClient);
         }
-        $normalizers = [new \Symfony\Component\Serializer\Normalizer\ArrayDenormalizer(), new \Vouchsafe\OpenAPI\Normalizer\JaneObjectNormalizer()];
+        $normalizers = [new \Symfony\Component\Serializer\Normalizer\ArrayDenormalizer(), new \Vouchsafe\OpenAPI\Normalizer\JaneObjectNormalizer(), new \Symfony\Component\Serializer\Normalizer\BackedEnumNormalizer(), new \Jane\Component\JsonSchemaRuntime\Normalizer\StdClassNormalizer()];
         if (count($additionalNormalizers) > 0) {
             $normalizers = array_merge($normalizers, $additionalNormalizers);
         }

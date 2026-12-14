@@ -37,9 +37,9 @@ class DigitalIdExtractedDetailsApi
     /**
      * Structured address, if available.
      *
-     * @var DigitalIdExtractedDetailsApiAddress|null
+     * @var AddressDetailsApi|null
      */
-    public ?DigitalIdExtractedDetailsApiAddress $address;
+    public ?AddressDetailsApi $address;
     /**
      * Phone number, if provided by the provider.
      *

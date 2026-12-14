@@ -29,12 +29,15 @@ class StepIdentityPhotoIdApiNormalizer implements DenormalizerInterface, Normali
     {
         $object = new \Vouchsafe\OpenAPI\Model\StepIdentityPhotoIdApi();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Vouchsafe\OpenAPI\Model\StepIdentityPhotoIdApi::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('step', $data)) {
@@ -61,19 +64,19 @@ class StepIdentityPhotoIdApiNormalizer implements DenormalizerInterface, Normali
         }
         if (\array_key_exists('extracted_details', $data)) {
             $value_1 = $data['extracted_details'];
-            if (is_array($data['extracted_details']) and \array_key_exists('first_name', $data['extracted_details']) and \array_key_exists('last_name', $data['extracted_details']) and \array_key_exists('date_of_birth', $data['extracted_details']) and \array_key_exists('document_number', $data['extracted_details']) and \array_key_exists('expiration_date', $data['extracted_details'])) {
-                $value_1 = $this->denormalizer->denormalize($data['extracted_details'], \Vouchsafe\OpenAPI\Model\CitizenCardDetailsApi::class, 'json', $context);
-            } elseif (is_array($data['extracted_details']) and \array_key_exists('first_name', $data['extracted_details']) and \array_key_exists('last_name', $data['extracted_details']) and \array_key_exists('date_of_birth', $data['extracted_details']) and \array_key_exists('document_number', $data['extracted_details']) and \array_key_exists('expiration_date', $data['extracted_details']) and \array_key_exists('issuing_country', $data['extracted_details']) and \array_key_exists('mrz_code', $data['extracted_details']) and \array_key_exists('icao_format', $data['extracted_details'])) {
-                $value_1 = $this->denormalizer->denormalize($data['extracted_details'], \Vouchsafe\OpenAPI\Model\PassportDetailsApi::class, 'json', $context);
-            } elseif (is_array($data['extracted_details']) and \array_key_exists('first_name', $data['extracted_details']) and \array_key_exists('last_name', $data['extracted_details']) and \array_key_exists('date_of_birth', $data['extracted_details']) and \array_key_exists('document_number', $data['extracted_details']) and \array_key_exists('expiration_date', $data['extracted_details']) and \array_key_exists('issuing_country', $data['extracted_details'])) {
-                $value_1 = $this->denormalizer->denormalize($data['extracted_details'], \Vouchsafe\OpenAPI\Model\DrivingLicenceDetailsApi::class, 'json', $context);
-            } elseif (is_array($data['extracted_details']) and \array_key_exists('first_name', $data['extracted_details']) and \array_key_exists('last_name', $data['extracted_details']) and \array_key_exists('date_of_birth', $data['extracted_details']) and \array_key_exists('document_number', $data['extracted_details']) and \array_key_exists('expiration_date', $data['extracted_details'])) {
-                $value_1 = $this->denormalizer->denormalize($data['extracted_details'], \Vouchsafe\OpenAPI\Model\YoungScotDetailsApi::class, 'json', $context);
-            } elseif (is_array($data['extracted_details']) and \array_key_exists('first_name', $data['extracted_details']) and \array_key_exists('last_name', $data['extracted_details']) and \array_key_exists('date_of_birth', $data['extracted_details']) and \array_key_exists('document_number', $data['extracted_details']) and \array_key_exists('smart_card_number', $data['extracted_details'])) {
+            if ((is_array($data['extracted_details']) and \array_key_exists('first_name', $data['extracted_details']) and \array_key_exists('last_name', $data['extracted_details']) and \array_key_exists('date_of_birth', $data['extracted_details']) and \array_key_exists('document_number', $data['extracted_details']) and \array_key_exists('smart_card_number', $data['extracted_details'])) && [] !== \array_intersect_key($data['extracted_details'], ['smart_card_number' => true])) {
                 $value_1 = $this->denormalizer->denormalize($data['extracted_details'], \Vouchsafe\OpenAPI\Model\NecDetailsApi::class, 'json', $context);
-            } elseif (is_array($data['extracted_details']) and \array_key_exists('first_name', $data['extracted_details']) and \array_key_exists('last_name', $data['extracted_details']) and \array_key_exists('date_of_birth', $data['extracted_details']) and \array_key_exists('document_number', $data['extracted_details']) and \array_key_exists('expiration_date', $data['extracted_details']) and \array_key_exists('issuing_country', $data['extracted_details']) and \array_key_exists('icao_format', $data['extracted_details']) and \array_key_exists('mrz_code', $data['extracted_details'])) {
+            } elseif ((is_array($data['extracted_details']) and \array_key_exists('first_name', $data['extracted_details']) and \array_key_exists('last_name', $data['extracted_details']) and \array_key_exists('date_of_birth', $data['extracted_details']) and \array_key_exists('document_number', $data['extracted_details']) and \array_key_exists('expiration_date', $data['extracted_details'])) && [] === \array_intersect_key($data['extracted_details'], ['smart_card_number' => true])) {
+                $value_1 = $this->denormalizer->denormalize($data['extracted_details'], \Vouchsafe\OpenAPI\Model\CitizenCardDetailsApi::class, 'json', $context);
+            } elseif ((is_array($data['extracted_details']) and \array_key_exists('first_name', $data['extracted_details']) and \array_key_exists('last_name', $data['extracted_details']) and \array_key_exists('date_of_birth', $data['extracted_details']) and \array_key_exists('document_number', $data['extracted_details']) and \array_key_exists('expiration_date', $data['extracted_details']) and \array_key_exists('issuing_country', $data['extracted_details']) and \array_key_exists('mrz_code', $data['extracted_details']) and \array_key_exists('icao_format', $data['extracted_details'])) && [] === \array_intersect_key($data['extracted_details'], ['smart_card_number' => true])) {
+                $value_1 = $this->denormalizer->denormalize($data['extracted_details'], \Vouchsafe\OpenAPI\Model\PassportDetailsApi::class, 'json', $context);
+            } elseif ((is_array($data['extracted_details']) and \array_key_exists('first_name', $data['extracted_details']) and \array_key_exists('last_name', $data['extracted_details']) and \array_key_exists('date_of_birth', $data['extracted_details']) and \array_key_exists('document_number', $data['extracted_details']) and \array_key_exists('expiration_date', $data['extracted_details']) and \array_key_exists('issuing_country', $data['extracted_details'])) && [] === \array_intersect_key($data['extracted_details'], ['smart_card_number' => true])) {
+                $value_1 = $this->denormalizer->denormalize($data['extracted_details'], \Vouchsafe\OpenAPI\Model\DrivingLicenceDetailsApi::class, 'json', $context);
+            } elseif ((is_array($data['extracted_details']) and \array_key_exists('first_name', $data['extracted_details']) and \array_key_exists('last_name', $data['extracted_details']) and \array_key_exists('date_of_birth', $data['extracted_details']) and \array_key_exists('document_number', $data['extracted_details']) and \array_key_exists('expiration_date', $data['extracted_details'])) && [] === \array_intersect_key($data['extracted_details'], ['smart_card_number' => true])) {
+                $value_1 = $this->denormalizer->denormalize($data['extracted_details'], \Vouchsafe\OpenAPI\Model\YoungScotDetailsApi::class, 'json', $context);
+            } elseif ((is_array($data['extracted_details']) and \array_key_exists('first_name', $data['extracted_details']) and \array_key_exists('last_name', $data['extracted_details']) and \array_key_exists('date_of_birth', $data['extracted_details']) and \array_key_exists('document_number', $data['extracted_details']) and \array_key_exists('expiration_date', $data['extracted_details']) and \array_key_exists('issuing_country', $data['extracted_details']) and \array_key_exists('icao_format', $data['extracted_details']) and \array_key_exists('mrz_code', $data['extracted_details'])) && [] === \array_intersect_key($data['extracted_details'], ['smart_card_number' => true])) {
                 $value_1 = $this->denormalizer->denormalize($data['extracted_details'], \Vouchsafe\OpenAPI\Model\NationalIdDetailsApi::class, 'json', $context);
-            } elseif (is_array($data['extracted_details']) and \array_key_exists('first_name', $data['extracted_details']) and \array_key_exists('last_name', $data['extracted_details']) and \array_key_exists('date_of_birth', $data['extracted_details']) and \array_key_exists('document_number', $data['extracted_details']) and \array_key_exists('expiration_date', $data['extracted_details'])) {
+            } elseif ((is_array($data['extracted_details']) and \array_key_exists('first_name', $data['extracted_details']) and \array_key_exists('last_name', $data['extracted_details']) and \array_key_exists('date_of_birth', $data['extracted_details']) and \array_key_exists('document_number', $data['extracted_details']) and \array_key_exists('expiration_date', $data['extracted_details'])) && [] === \array_intersect_key($data['extracted_details'], ['smart_card_number' => true])) {
                 $value_1 = $this->denormalizer->denormalize($data['extracted_details'], \Vouchsafe\OpenAPI\Model\UnfamiliarPhotoIdDetailsApi::class, 'json', $context);
             }
             $object->extractedDetails = $value_1;
@@ -90,11 +93,29 @@ class StepIdentityPhotoIdApiNormalizer implements DenormalizerInterface, Normali
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('step', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\StepIdentityPhotoIdApi::class, 'step');
+        }
         $dataArray['step'] = $data->step;
+        if (!array_key_exists('createdAt', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\StepIdentityPhotoIdApi::class, 'createdAt');
+        }
         $dataArray['created_at'] = $data->createdAt;
+        if (!array_key_exists('outcome', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\StepIdentityPhotoIdApi::class, 'outcome');
+        }
         $dataArray['outcome'] = $data->outcome;
+        if (!array_key_exists('method', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\StepIdentityPhotoIdApi::class, 'method');
+        }
         $dataArray['method'] = $data->method;
+        if (!array_key_exists('evidenceType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\StepIdentityPhotoIdApi::class, 'evidenceType');
+        }
         $dataArray['evidence_type'] = $data->evidenceType;
+        if (!array_key_exists('artefacts', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\StepIdentityPhotoIdApi::class, 'artefacts');
+        }
         $values = null;
         if (null !== $data->artefacts) {
             $values = [];
@@ -128,6 +149,9 @@ class StepIdentityPhotoIdApiNormalizer implements DenormalizerInterface, Normali
             $value_1 = \is_iterable($normalized_7) ? new \Vouchsafe\OpenAPI\Runtime\JsonObject($normalized_7) : $normalized_7;
         }
         $dataArray['extracted_details'] = $value_1;
+        if (!array_key_exists('validations', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\StepIdentityPhotoIdApi::class, 'validations');
+        }
         $value_2 = $data->validations;
         if (is_object($data->validations)) {
             $normalized_8 = $this->normalizer->normalize($data->validations, 'json', $context);

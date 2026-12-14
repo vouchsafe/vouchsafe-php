@@ -30,9 +30,9 @@ class ClaimDetails implements AdditionalPropertiesInterface
     /**
      * Structured address, or `null` for verifications with only the flat address fields.
      *
-     * @var ClaimDetailsAddress|null
+     * @var Address|null
      */
-    public ?ClaimDetailsAddress $address;
+    public ?Address $address;
     /**
      * To be deprecated. Use `address` instead.
      *

@@ -29,12 +29,15 @@ class VerifySupportingDocumentsPostBodyNormalizer implements DenormalizerInterfa
     {
         $object = new \Vouchsafe\OpenAPI\Model\VerifySupportingDocumentsPostBody();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Vouchsafe\OpenAPI\Model\VerifySupportingDocumentsPostBody::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('document', $data)) {
@@ -60,6 +63,9 @@ class VerifySupportingDocumentsPostBodyNormalizer implements DenormalizerInterfa
     {
         $dataArray = [];
         $dataArray['document'] = $data->document;
+        if (!array_key_exists('subType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\VerifySupportingDocumentsPostBody::class, 'subType');
+        }
         $dataArray['sub_type'] = $data->subType;
         if (array_key_exists('minimumDocumentLength', get_object_vars($data)) && null !== ($data->minimumDocumentLength ?? null)) {
             $dataArray['minimum_document_length'] = $data->minimumDocumentLength;

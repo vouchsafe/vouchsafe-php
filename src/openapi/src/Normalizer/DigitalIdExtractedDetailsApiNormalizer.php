@@ -29,12 +29,15 @@ class DigitalIdExtractedDetailsApiNormalizer implements DenormalizerInterface, N
     {
         $object = new \Vouchsafe\OpenAPI\Model\DigitalIdExtractedDetailsApi();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Vouchsafe\OpenAPI\Model\DigitalIdExtractedDetailsApi::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('first_name', $data) && $data['first_name'] !== null) {
@@ -68,7 +71,7 @@ class DigitalIdExtractedDetailsApiNormalizer implements DenormalizerInterface, N
             $object->postcode = null;
         }
         if (\array_key_exists('address', $data) && $data['address'] !== null) {
-            $object->address = $this->denormalizer->denormalize($data['address'], \Vouchsafe\OpenAPI\Model\DigitalIdExtractedDetailsApiAddress::class, 'json', $context);
+            $object->address = $this->denormalizer->denormalize($data['address'], \Vouchsafe\OpenAPI\Model\AddressDetailsApi::class, 'json', $context);
         }
         elseif (\array_key_exists('address', $data)) {
             $object->address = null;
@@ -108,9 +111,9 @@ class DigitalIdExtractedDetailsApiNormalizer implements DenormalizerInterface, N
         }
         if (\array_key_exists('evisa_conditions', $data)) {
             $value = $data['evisa_conditions'];
-            if (is_array($data['evisa_conditions']) and (\array_key_exists('extraction_success', $data['evisa_conditions']) and $data['evisa_conditions']['extraction_success'] == '1') and \array_key_exists('max_weekly_hours', $data['evisa_conditions']) and \array_key_exists('no_self_employment', $data['evisa_conditions'])) {
+            if ((is_array($data['evisa_conditions']) and (\array_key_exists('extraction_success', $data['evisa_conditions']) and $data['evisa_conditions']['extraction_success'] == '1') and \array_key_exists('max_weekly_hours', $data['evisa_conditions']) and \array_key_exists('no_self_employment', $data['evisa_conditions'])) && [] !== \array_intersect_key($data['evisa_conditions'], ['max_weekly_hours' => true, 'no_self_employment' => true])) {
                 $value = $this->denormalizer->denormalize($data['evisa_conditions'], \Vouchsafe\OpenAPI\Model\EvisaConditionsSuccessApi::class, 'json', $context);
-            } elseif (is_array($data['evisa_conditions']) and (\array_key_exists('extraction_success', $data['evisa_conditions']) and $data['evisa_conditions']['extraction_success'] == '')) {
+            } elseif ((is_array($data['evisa_conditions']) and (\array_key_exists('extraction_success', $data['evisa_conditions']) and $data['evisa_conditions']['extraction_success'] == '')) && [] === \array_intersect_key($data['evisa_conditions'], ['max_weekly_hours' => true, 'no_self_employment' => true])) {
                 $value = $this->denormalizer->denormalize($data['evisa_conditions'], \Vouchsafe\OpenAPI\Model\EvisaConditionsFailedApi::class, 'json', $context);
             }
             $object->evisaConditions = $value;
@@ -120,10 +123,25 @@ class DigitalIdExtractedDetailsApiNormalizer implements DenormalizerInterface, N
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('firstName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\DigitalIdExtractedDetailsApi::class, 'firstName');
+        }
         $dataArray['first_name'] = $data->firstName;
+        if (!array_key_exists('lastName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\DigitalIdExtractedDetailsApi::class, 'lastName');
+        }
         $dataArray['last_name'] = $data->lastName;
+        if (!array_key_exists('dateOfBirth', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\DigitalIdExtractedDetailsApi::class, 'dateOfBirth');
+        }
         $dataArray['date_of_birth'] = $data->dateOfBirth;
+        if (!array_key_exists('firstLineOfAddress', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\DigitalIdExtractedDetailsApi::class, 'firstLineOfAddress');
+        }
         $dataArray['first_line_of_address'] = $data->firstLineOfAddress;
+        if (!array_key_exists('postcode', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Vouchsafe\OpenAPI\Model\DigitalIdExtractedDetailsApi::class, 'postcode');
+        }
         $dataArray['postcode'] = $data->postcode;
         if (array_key_exists('address', get_object_vars($data)) && null !== ($data->address ?? null)) {
             $normalized = $this->normalizer->normalize($data->address, 'json', $context);

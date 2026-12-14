@@ -9,7 +9,7 @@ class PassportValidation
      */
     public $requiredFieldsExtracted;
     /**
-     * @var CompoundIdentifiersCheckMrzPhotoIdFailedReasonAnyOf
+     * @var CompoundIdentifiersCheckMrzPhotoIdFailedReasonAnyOf0|CompoundIdentifiersCheckMrzPhotoIdFailedReasonAnyOf1
      */
     public $compoundIdentifiersMatch;
     /**
@@ -25,7 +25,7 @@ class PassportValidation
      */
     public $notScreenshot;
     /**
-     * @var ScoreCheckDocumentDimensionsErrorCodeAnyOf
+     * @var ScoreCheckDocumentDimensionsErrorCodeAnyOf0|ScoreCheckDocumentDimensionsErrorCodeAnyOf1
      */
     public $documentDimensionsMatched;
     /**
@@ -33,7 +33,7 @@ class PassportValidation
      */
     public $documentContainsFace;
     /**
-     * @var ScoreCheckFaceMatchErrorCodeAnyOf
+     * @var ScoreCheckFaceMatchErrorCodeAnyOf0|ScoreCheckFaceMatchErrorCodeAnyOf1
      */
     public $faceMatch;
     /**
