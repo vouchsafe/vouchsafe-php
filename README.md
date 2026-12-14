@@ -148,30 +148,6 @@ $result = $client->verifySupportingDocument([
 ]);
 ```
 
-### Check identity risk
-
-Get an instant identity-fraud risk assessment, with a `risk_score` from 0 to 100 and a `CLEAR`, `REVIEW` or `REJECT` recommendation. `first_name`, `last_name`, `email` and `date_of_birth` are required:
-
-```php
-$result = $client->checkRisk([
-  'first_name'    => 'David',
-  'last_name'     => 'Webb',
-  'email'         => 'dwebb@example.com',
-  'date_of_birth' => '1996-12-12',
-  'enrichments'   => ['OFFICIAL_RECORDS', 'AML'], // optional
-  'address'       => [                           // optional
-    'residence_number' => '221B',
-    'street'           => 'Baker Street',
-    'city'             => 'London',
-    'postcode'         => 'NW1 6XE',
-    'country_code'     => 'GB',
-  ],
-  'face_scan'     => '/path/to/selfie.jpg',      // optional
-]);
-```
-
-In sandbox mode, `last_name` picks the result: `Webb` returns `CLEAR`, `Doe` returns `REVIEW` and `Roberts` returns `REJECT`.
-
 ### Sandbox mode
 
 Use a sandbox rather than a live client secret to activate [sandbox mode](https://help.vouchsafe.id/en/articles/11979598-how-does-sandbox-mode-work) on methods that support it.
@@ -203,7 +179,7 @@ if (isset($res['status_code'])) {
 ```
 
 **These throw `Vouchsafe\VouchsafeApiError`:**
-- `verifyPhotoId`, `verifySupportingDocument` and `checkRisk`, on a non-2xx response
+- `verifyPhotoId` and `verifySupportingDocument`, on a non-2xx response
 - any method, if authentication fails (for example, a wrong client ID or secret)
 - any method, if the request can't be completed (for example, a network error)
 
@@ -211,7 +187,7 @@ The exception includes the HTTP status code:
 
 ```php
 try {
-  $res = $client->checkRisk([/* ... */]);
+  $res = $client->verifyPhotoId([/* ... */]);
 } catch (\Vouchsafe\VouchsafeApiError $e) {
   echo $e->statusCode . ' ' . $e->getMessage();
 }
